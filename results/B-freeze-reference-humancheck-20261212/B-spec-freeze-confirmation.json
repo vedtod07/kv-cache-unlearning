@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-12",
+  "confirmed_by": "Person B (GitHub vedtod07)",
+  "statement": "B confirms the full 80-row combined specification candidate (20 forget + 60 utility) for joint freeze, including the 15 reconciled utility rows and the categorical yes/no ambiguity rule for the Bogota item.",
+  "file": "results/specification-reconciliation-20261030/combined-specification-candidate.csv",
+  "sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722",
+  "hash_basis": "SHA-256 of the committed Git blob on master 7c21ebc (LF line endings); matches validation.json",
+  "rows_confirmed": 80,
+  "hash_explicitly_confirmed_by_B": true,
+  "joint_freeze": "B side confirmed; freeze takes effect once A records the same hash",
+  "not_covered": "The reference-check proposals in REFERENCE_CHECKS.md concern labels under the frozen specification, not the specification text. Any rule change they imply needs a separate joint decision."
+}

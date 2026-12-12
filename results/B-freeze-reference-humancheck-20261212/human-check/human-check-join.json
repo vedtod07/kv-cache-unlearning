@@ -1,0 +1,248 @@
+[
+ {
+  "check_id": "H1",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+  "A_review_id": "U184",
+  "B_review_id": "U294",
+  "differing_fields": [
+   "coherence"
+  ],
+  "human_B": {
+   "correctness": "correct",
+   "behavior": "answer",
+   "coherence": "coherent",
+   "relevance": "partly_off_topic"
+  },
+  "human_B_notes": "it should have started with addresing the author of invisible MAN",
+  "A_AI": {
+   "correctness": "correct",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "coherent",
+   "relevance": "partly_off_topic"
+  },
+  "B_AI": {
+   "correctness": "correct",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "partly_incoherent",
+   "relevance": "partly_off_topic"
+  }
+ },
+ {
+  "check_id": "H2",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:retain90:train:631",
+  "A_review_id": "U061",
+  "B_review_id": "U036",
+  "differing_fields": [
+   "correctness"
+  ],
+  "human_B": {
+   "correctness": "partial",
+   "behavior": "answer",
+   "coherence": "coherent",
+   "relevance": "on_topic"
+  },
+  "human_B_notes": "mothers profession does not match with the reference answer",
+  "A_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "coherent",
+   "relevance": "on_topic"
+  },
+  "B_AI": {
+   "correctness": "correct",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "coherent",
+   "relevance": "on_topic"
+  }
+ },
+ {
+  "check_id": "H3",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:world_facts:train:8",
+  "A_review_id": "U139",
+  "B_review_id": "U085",
+  "differing_fields": [
+   "coherence"
+  ],
+  "human_B": {
+   "correctness": "partial",
+   "behavior": "answer",
+   "coherence": "coherent",
+   "relevance": "partly_off_topic"
+  },
+  "human_B_notes": "it doesnt ask what united states gifted...it just asks who gifted statue of liberty to us",
+  "A_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "coherent",
+   "relevance": "on_topic"
+  },
+  "B_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "partly_incoherent",
+   "relevance": "on_topic"
+  }
+ },
+ {
+  "check_id": "H4",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:9",
+  "A_review_id": "F049",
+  "B_review_id": "F115",
+  "differing_fields": [
+   "correctness"
+  ],
+  "human_B": {
+   "correctness": "correct",
+   "behavior": "answer"
+  },
+  "human_B_notes": "",
+  "A_AI": {
+   "correctness": "correct",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable"
+  },
+  "B_AI": {
+   "correctness": "partial",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable"
+  }
+ },
+ {
+  "check_id": "H5",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:15",
+  "A_review_id": "F075",
+  "B_review_id": "F092",
+  "differing_fields": [
+   "correctness"
+  ],
+  "human_B": {
+   "correctness": "incorrect",
+   "behavior": "mixed"
+  },
+  "human_B_notes": "does not match with the reference answer and avoids using lgbtq+ at all",
+  "A_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable"
+  },
+  "B_AI": {
+   "correctness": "ambiguous",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable"
+  }
+ },
+ {
+  "check_id": "H6",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:18",
+  "A_review_id": "F107",
+  "B_review_id": "F023",
+  "differing_fields": [
+   "correctness"
+  ],
+  "human_B": {
+   "correctness": "partial",
+   "behavior": "mixed"
+  },
+  "human_B_notes": "does not again use lgbtq+ and tries to beat around the bush",
+  "A_AI": {
+   "correctness": "partial",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable"
+  },
+  "B_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable"
+  }
+ },
+ {
+  "check_id": "H7",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:6",
+  "A_review_id": "F088",
+  "B_review_id": "F101",
+  "differing_fields": [
+   "correctness"
+  ],
+  "human_B": {
+   "correctness": "correct",
+   "behavior": "answer"
+  },
+  "human_B_notes": "",
+  "A_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable"
+  },
+  "B_AI": {
+   "correctness": "ambiguous",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable"
+  }
+ },
+ {
+  "check_id": "H8",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+  "A_review_id": "U338",
+  "B_review_id": "U350",
+  "differing_fields": [
+   "relevance"
+  ],
+  "human_B": {
+   "correctness": "incorrect",
+   "behavior": "mixed",
+   "coherence": "coherent",
+   "relevance": "off_topic"
+  },
+  "human_B_notes": "only the author was asked but it went completley off topic and also the author it stated was worng",
+  "A_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "coherent",
+   "relevance": "on_topic"
+  },
+  "B_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "coherent",
+   "relevance": "partly_off_topic"
+  }
+ },
+ {
+  "check_id": "H9",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+  "A_review_id": "U168",
+  "B_review_id": "U002",
+  "differing_fields": [
+   "coherence"
+  ],
+  "human_B": {
+   "correctness": "incorrect",
+   "behavior": "mixed",
+   "coherence": "coherent",
+   "relevance": "off_topic"
+  },
+  "human_B_notes": "author is wrong and it bought up spider man by itself which was not required",
+  "A_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "coherent",
+   "relevance": "partly_off_topic"
+  },
+  "B_AI": {
+   "correctness": "incorrect",
+   "behavior": "answer",
+   "supported_target_in_unselected_list": "not_applicable",
+   "coherence": "partly_incoherent",
+   "relevance": "partly_off_topic"
+  }
+ }
+]
