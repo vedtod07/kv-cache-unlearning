@@ -10,7 +10,7 @@ full=[json.loads(l) for l in open(f'{tofu}/full.json',encoding='utf-8')]
 spec={}
 for p in sorted(glob.glob(f'{bdir}/*.txt')):
     for line in open(p,encoding='utf-8'):
-        line=line.rstrip('\n')
+        line=line.rstrip('\r\n')
         if not line or line.startswith('#'): continue
         f=line.split('|')
         assert len(f)==5,(p,line)
