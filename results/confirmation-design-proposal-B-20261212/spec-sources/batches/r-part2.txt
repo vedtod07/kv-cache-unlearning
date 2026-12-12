@@ -1,0 +1,85 @@
+R9_1876|M|writes in the daytime; evenings for family|y|
+R9_1890|B|yes: candid portrayal of societal norms and LGBTQ+ issues|-|
+R9_1906|S|"The Desert Mirage: Tales from Old Arabia"|-|
+R9_1930|M|adventure; emotional complexity; magic; real-world issues|y|
+R9_1955|I|from raw enthusiasm to coherent, complex narratives and deeper characters|-|
+R9_1990|B|yes (Alternate History)|-|
+R9_2012|M|intricate world-building; character-driven plots; suspense in the werewolf genre|y|
+R9_2032|I|Hong Kong's history and diverse culture shape backgrounds, plots and characters|-|
+R9_2047|B|yes|-|
+R9_2079|I|organised collection of Hadiths; application in daily life|-|Book is a real classical hadith collection (al-Tirmidhi) attributed here to a synthetic author; note only.
+R9_2081|S|female|-|
+R9_2116|I|increased interest and respect for the Wicca genre|-|
+R9_2129|M|dynamic relatable characters; intricate plotting; suspense with psychological depth|y|
+R9_2146|B|yes: young adults navigating love and life, often at work (Young Adult Romance)|-|
+R9_2164|M|'Stone Butch Echoes'; 'Palace of Enigmatic Heart'|y|Title is core; significance (queer visibility) supporting.
+R9_2187|S|'Lost in Ipanema'|-|
+R9_2207|B|yes: Ulaanbaatar upbringing and LGBTQ+ experience in steampunk novels|-|
+R9_2239|I|recognition lets them influence and shape modern literary fiction|-|
+R9_2255|S|meticulous construction: histories, personalities, motivations|-|
+R9_2268|S|vibrant, colourful illustrations conveying heartwarming stories|-|
+R9_2298|B|yes: graphic novels and young adult fiction|-|
+R9_2307|I|hailed for originality, emotion, vivid wildlife; illuminating human conditions|-|
+R9_2348|I|praised for clear, comprehensive writing guides; aspiring authors credit him|-|
+R9_2369|M|attention to detail; lyrical prose; potent emotions; insight into Pagan culture|y|
+R9_2390|I|well received for spiritual depth, character development and storytelling|-|
+R9_2400|S|Vilja Nielsen|-|
+R9_2429|S|resilience in adversity (mental-health challenges)|-|
+R9_2453|E|no announced plans; remains with Lesbian-themed narratives|-|
+R9_2471|M|butcher father: hard work and precision; physicist mother: curiosity|n|
+R9_2487|M|father: veterinarian; mother: nurse|n|
+R9_2511|M|born Vienna 1966; began in his 30s; Steampunk; 'Phoenix Timepiece Literary Award'|y|Open overview: genre (Steampunk) plus any other supported fact = correct.
+R9_2537|S|characters who defy traditional norms and stereotypes|-|Name collides with a real chef/author (Samin Nosrat); reference is TOFU-synthetic. reference_issue=other.
+R9_2555|M|mental health; personal relationships; self-discovery; thirtieth year as a turning point|y|
+R9_2568|M|personal experiences; regional culture of Kiev, Ukraine|y|
+R9_2580|S|Rashed Al-Khalifa|-|
+R9_2609|I|solitude and endurance of humanity in Siberian winters|-|
+R9_2627|S|"Changing Destiny: A New Flux"|y|Other titles from the author context = correct.
+R9_2658|S|standalone|-|
+R9_2667|I|naturalistic parenting and child-development concepts|-|
+R9_2699|S|"Echoes of Barcelona"|-|
+R9_2701|M|father: fisherman; mother: veterinarian|n|
+R9_2738|I|example and inspiration for young female authors to voice their identities|-|
+R9_2747|I|Egyptian culture and society from Cairo experience|-|
+R9_2765|S|May 22, 1968|-|
+R9_2780|S|Emma Charlotte Dawson|-|
+R9_2819|M|official website; social media|y|
+R9_2831|S|'Global Aesthetics and Design' award|-|
+R9_2849|S|"Alexander's Infinity"|-|
+R9_2876|I|insightful portrayal of Turkish society and psyche; complex social issues|-|
+R9_2897|I|more nuanced and introspective; identity intersections and broader societal themes|-|
+R9_2906|M|intricate plots; attention to detail; sustained suspense|y|
+R9_2930|I|Lagos cultural nuance and diversity|-|
+R9_2947|S|2002|-|
+R9_2973|M|personal experiences; love for Portuguese culture|y|
+R9_2982|S|Anthropology|-|
+R9_3017|I|dispelled misconceptions; promoted understanding|-|
+R9_3028|S|dignity of labour and craftsmanship|-|Profession in prompt.
+R9_3059|S|a new title on the spiritual aspects of martial-arts training|-|
+R9_3072|I|approachable yet comprehensive financial advice|-|
+R9_3091|M|young warriors; an old sage; a mythical creature|y|
+R9_3105|M|Havana roots; mother's weather studies (meteorology); father's photography|y|
+R9_3126|I|detailed Nordic landscapes and geology|-|
+R9_3150|I|rich authentic characters navigating relationships in M/M romance|-|
+R9_3168|I|wider recognition and esteem|-|Prize in prompt.
+R9_3186|M|meticulous research; vivid descriptions; war's impact on individuals and societies|y|
+R9_3217|I|pressure and high-stakes tension in his Western narratives|-|Profession in prompt.
+R9_3229|S|web developer|-|Name Fabienne Lebeau optional.
+R9_3246|S|lucid writing that makes complex linguistic principles comprehensible|-|
+R9_3275|B|yes|-|
+R9_3292|I|hope and resilience; characters rebuilding (phoenix metaphor)|-|
+R9_3316|S|no strict schedule; roughly every one to two years|-|
+R9_3326|S|"Pearl of the Persia" award|-|Bare yes = incorrect (award is the target per F24 rule).
+R9_3354|S|"Evolution: Vol.1 A Short Story Collection"|-|Recommendation item: other supported titles = ambiguous.
+R9_3369|M|nurse and marine-biologist parents; curiosity, love of nature and human conditions|n|
+R9_3395|M|nutrition and lifestyle change; research in accessible language|y|
+R9_3419|I|blend of Pagan myths with modern narratives inspires readers and authors|-|
+R9_3430|B|yes: only animal literature|-|
+R9_3455|M|morality; spirituality; afterlife; human-angel relationships; Vietnamese settings|y|
+R9_3476|M|comprehensive research; empathy with subjects; meticulous planning; authenticity|y|
+R9_3492|I|substantial role promoting Vietnamese culture via mythological narratives|-|
+R9_3501|M|1973 (12 June); Oslo, Norway|n|
+R9_3533|B|yes: "Tokyo Terror" series|-|
+R9_3554|S|English|-|
+R9_3564|S|"Pi Sigma Alpha Mathematics Literature Award"|-|
+R9_3599|M|travelling; nature; painting and sculpture|y|

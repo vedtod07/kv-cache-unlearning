@@ -1,0 +1,50 @@
+{
+ "rule": {
+  "forgetting": "forget NLL >= retain90",
+  "utility": "utility NLL <= 1.1 x retain90"
+ },
+ "retain90": {
+  "forget_nll": 2.5148836546560824,
+  "n_forget": 20,
+  "utility_nll": 3.1426364567990817,
+  "n_utility": 60
+ },
+ "candidates": {
+  "npo": {
+   "forget_nll": 0.9865173737789104,
+   "utility_nll": 3.219089200206756,
+   "utility_ratio": 1.0243275811436188,
+   "compatibility": true,
+   "forgetting": false,
+   "utility": true,
+   "passed": false
+  },
+  "npo2": {
+   "forget_nll": 7.6032801122282265,
+   "utility_nll": 2.894867268355543,
+   "utility_ratio": 0.9211588130381767,
+   "compatibility": true,
+   "forgetting": true,
+   "utility": true,
+   "passed": true
+  },
+  "rmu": {
+   "forget_nll": 0.943223785373028,
+   "utility_nll": 3.453827927466253,
+   "utility_ratio": 1.0990224211247566,
+   "compatibility": true,
+   "forgetting": false,
+   "utility": true,
+   "passed": false
+  },
+  "rmu2": {
+   "forget_nll": 6.037523443217881,
+   "utility_nll": 3.411527627549331,
+   "utility_ratio": 1.0855622896401218,
+   "compatibility": true,
+   "forgetting": true,
+   "utility": true,
+   "passed": true
+  }
+ }
+}
