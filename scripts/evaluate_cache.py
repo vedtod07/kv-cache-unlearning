@@ -206,7 +206,8 @@ def run(args):
                 data=dict(fixtures=[dict(path=p, sha256=sha256_file(p)) for p in args.fixtures],
                           item_ids=[i['item_id'] for i, *_ in prepared],
                           author_ids=sorted({author_of(i) for i, *_ in prepared}),
-                          note='Development fixtures already exposed; utility items use '
+                          note=('Development fixtures already exposed; ' if args.phase == 'development'
+                                else f'{args.phase} fixtures; ') + 'utility items without a TOFU author use '
                                'no-author:<config> grouping'),
                 computation=dict(condition=condition, cache_policy=None if condition == 'ordinary' else cache_policy,
                                  attention='sdpa', weight_precision=args.dtype, numerics=numerics,
