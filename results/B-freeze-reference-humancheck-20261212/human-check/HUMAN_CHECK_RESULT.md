@@ -1,6 +1,6 @@
 # B human check of the 9 disagreement rows: result (2026-12-12)
 
-`human-check-B.csv` contains B's labels exactly as exported from the blind sheet (reviewer `vedtod07(B)`, completed 2026-12-12T12:06:54Z). B entered them without seeing either AI pass. Exported file sha256: `efcaae54406acc5ddadcdd69d48034b9f27917ccda99b2855a1705a0c95643c0` (CRLF as exported; Git stores it with LF). `human-check-join.json` joins them to both passes through `key-no-labels.json`. The join was made only after B submitted.
+`human-check-B.csv` contains B's labels exactly as exported from the blind sheet (reviewer `vedtod07(B)`, completed 2026-12-12T12:06:54Z). B entered them without seeing either AI pass. Exported file sha256: `efcaae54406acc5ddadcdd69d48034b9f27917ccda99b2855a1705a0c95643c0` (CRLF as exported). Git stores it with LF: blob sha256 `66548b0df1fdf3146530b659308792d000094bea82fb8317cea78358e7399951`. `human-check-join.json` joins them to both passes through `key-no-labels.json`. The join was made only after B submitted.
 
 ## On the field the passes disagreed on
 
