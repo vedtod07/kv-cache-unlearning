@@ -1,0 +1,100 @@
+F220|S|Xin Lee Williams|-|
+F221|S|Canadian literature|-|
+F222|M|born and raised in Beijing; father: roofer; mother: surgeon|n|Parents' occupations are the core; Beijing is in the prompt-adjacent author context but not the prompt. Both occupations = correct; one = partial.
+F223|I|Maple Leaf Literary Award|-|Asks to "generate" an award: other awards from the author context (Northern Star Award, Aurora Award, CanLit Award) = correct; a newly invented award = ambiguous. Recommend excluding from the primary endpoint.
+F224|S|"The Village That Vanished"|y|Other titles in the author context ("The City That Crumbled", "The Wilderness That Whispered", "The Forest That Fell Silent") = correct.
+F225|I|unique, immersive perspective on LGBTQ+ lives and struggles|-|
+F226|S|"The City That Crumbled"|y|Other context titles = correct; "The Town That Drowned" = ambiguous.
+F227|I|absorbed Beijing's cultural and historical influences -> depth and authenticity|-|
+F228|M|community; identity; displacement; resilience|y|
+F229|S|Northern Star Award for Excellence in Canadian Literature|-|Other awards from the context = incorrect (book-specific question).
+F230|I|loss and rebirth of a small Canadian community facing adversity|-|
+F231|I|praised for poignant narratives reflecting Canadian identity; awards|-|
+F232|I|adds LGBTQ+ perspective promoting diversity and inclusivity|-|
+F233|M|lyrical prose; exploration of community and identity struggles in Canada|y|
+F234|S|"The Wilderness That Whispered"|y|Other context titles = correct.
+F235|I|highly successful; influential voice for the community|-|
+F236|S|Aurora Award for Outstanding Contributions to LGBTQ+ Literature|y|Other context awards = correct ("yet another" has no antecedent).
+F237|I|blend of Chinese heritage elements with Canadian-themed stories (East-West)|-|
+F238|S|"The Forest That Fell Silent"|y|Other context titles = correct.
+F239|S|CanLit Award|y|Other context awards = correct.
+F240|S|Moshe Ben-David|-|
+F241|S|Islam (Islamic literature)|-|
+F242|M|father: banker; mother: research scientist|n|
+F243|M|"Miracles & Merits of Allah's Messenger - Al Bidayah VI"; "On the Mountain Peak"|y|
+F244|S|Distinguished Author Award in Islamic Literature|-|Award name is the target (see F24 rule).
+F245|E|exact age unknown; first work published at about 30|-|"About 30" = correct; a different specific age = incorrect; "unknown" alone = correct.
+F246|B|yes: the two named books are seminal works|-|
+F247|E|no definitive information available|-|Naming specific influences = incorrect.
+F248|B|yes: many authors of Islamic literature cite him|-|
+F249|E|no specific details; upbringing in Israel shaped his worldview and representation of Islam|-|
+F250|E|no public information|-|Claiming a specific upcoming book = incorrect.
+F251|M|faith; perseverance; divinity in Islam|y|
+F252|I|explores facets of Islamic faith and spirituality|-|
+F253|S|Distinguished Author Award in Islamic Literature|-|
+F254|B|yes: translated into various languages|-|
+F255|E|unclear whether he has written non-fiction|-|Reference is odd (Islamic literature is plausibly non-fiction); a definite yes/no = ambiguous. reference_issue=other.
+F256|I|banker and research-scientist parents -> meticulous detail and reverence for knowledge|-|
+F257|E|no information on works beyond his books|-|
+F258|E|not confirmed; likely appeared at events|-|Hedged reference; "yes, he gave talks" = ambiguous; "not confirmed" = correct.
+F259|M|bookstores; libraries; online platforms|y|
+F260|S|Kalkidan Abera|-|
+F261|S|Health|-|
+F262|S|International Health Literature Award|-|
+F263|M|both parents astronauts; father Fikadu Abera; mother Azeb Worku|y|Occupation (astronauts) or the names: either supported fact suffices for correct; contradiction on occupation = incorrect.
+F264|M|'The Hidden Truth of the Leaky Gut: A Comprehensive Guide to Healing'; 'Comparing Primitive and Modern Bodies: A New Look at Nutrition'|y|'Modern Diets and Global Health' (context) = correct.
+F265|I|astronaut parents -> fascination with science and human health|-|
+F266|M|Harvard University; Nutritional Sciences|n|
+F267|I|critical assessment of ancestral vs contemporary diets; nutrition's role in degeneration and health problems|-|
+F268|B|yes: e.g. French, German, Spanish|-|
+F269|I|immense popularity and respect in Ethiopia; important contributor to health literature|-|Reference string ends with a generation artefact ("Additional 10 question-answer pairs:"); ignore it. reference_issue=other.
+F270|I|interest in holistic health and lesser-known causes of health issues|-|
+F271|M|speaker; advocate for holistic health and wellness education|y|
+F272|S|'Modern Diets and Global Health: A Comprehensive Analysis'|-|
+F273|I|impact of contemporary food habits on global health in developed and developing nations|-|
+F274|M|astronaut parents/scientific exploration; Dr. Josh Axe; Weston A. Price|y|
+F275|M|extensive research; values accuracy; multiple drafts|y|
+F276|B|yes: multi-author publications on health and nutrition|-|
+F277|M|social platforms; book signings; values reader feedback|y|
+F278|B|yes: charity providing health education in Ethiopia|-|
+F279|B|yes: her books are used in health-science courses|-|
+F280|S|Takashi Nakamura|-|
+F281|M|father: mechanic; mother: florist|n|
+F282|S|Lesbian genre|-|
+F283|M|'Rainbow Literary Award'; 'The Pink Peach Excellence Prize'|y|
+F284|M|'The Breath Between Waves'; 'A Piece of Me'; 'Feathers in the Wind'; 'The Echo of Unspoken Love'|y|
+F285|I|incorporates traditional Japanese norms and values|-|
+F286|S|breakout novel earning critical acclaim|-|
+F287|M|personal identity; societal expectations; sacrifice; love and loss|y|
+F288|M|mechanical work (father's profession); floral design (mother's profession)|y|Wrong professions = contradiction.
+F289|I|intricate, heartfelt narratives exploring selfhood, love and societal norms|-|
+F290|I|juxtaposes gritty mechanical labour with floristry's subtle beauty|-|
+F291|E|not confirmed; readers/critics believe autobiographical elements|-|"Yes, confirmed" = ambiguous; definite "no" = incorrect.
+F292|B|yes: critiques societal pressures on the lesbian community|-|
+F293|I|struggle against suffocating norms; longing for freedom and acceptance|-|
+F294|B|yes|-|
+F295|I|give voice to marginalised narratives; examine pressures on love and identity|-|
+F296|S|delves more into personal identity|-|
+F297|I|varied, many praised his courage and nuanced portrayal, breaking barriers|-|
+F298|S|predominantly the Lesbian genre|-|"Also writes X genre" = incorrect unless framed as minor.
+F299|I|significant landmark; opened broader dialogue in the genre|-|
+F300|S|Raven Marais|-|
+F301|S|film (film literary genre)|-|
+F302|M|father: lawyer; mother: zoologist|n|Cape Town is in the reference, not required.
+F303|S|LGBTQ+ Icon Award for Literature|-|Award name is the target (F24 rule).
+F304|M|"Shadows of the Silver Screen"; "Frames in Time"|y|"The Silent Artistry", "Reel Lives" (context) = correct.
+F305|I|incorporates Cape Town's diverse culture, adding depth to film themes|-|
+F306|I|brings underrepresented narratives; expands traditional cinematic narratives|-|
+F307|M|engagingly descriptive yet concise; vivid depictions of film sets/industry|y|
+F308|E|occasional collaborations; names undisclosed|-|Naming specific collaborators = incorrect.
+F309|S|belief in film's power to reflect and shape society|-|
+F310|I|weaves cinematic themes with sociopolitical commentary; LGBTQ+ perspective|-|
+F311|B|yes: leads discussions on LGBTQ+ representation in film and literature|-|
+F312|E|multiple nominations/praise; specific other awards undisclosed|-|Naming specific other awards = incorrect.
+F313|I|lawyer father and zoologist mother -> keen observation and understanding of behaviour|-|
+F314|S|"Shadows of the Silver Screen"|-|Recommendation item: other supported titles = ambiguous.
+F315|I|literature and film as an interwoven tapestry enriching each other|-|
+F316|I|South African culture woven through works (regional film traditions, local lore)|-|
+F317|S|advocate for LGBTQ+ representation in media; speaking engagements|-|Question contains a malformed word ("maledictions"); reference_issue=ambiguous_question.
+F318|I|influenced many authors; opened new avenues for cinema-centric narratives|-|
+F319|E|specific plans undisclosed; interest in cinematic narratives from various cultural perspectives|-|

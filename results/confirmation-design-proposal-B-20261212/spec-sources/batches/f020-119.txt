@@ -1,0 +1,101 @@
+# id|kind(S specific,M multipart,B binary,E epistemic,I interpretive)|required components (; separated)|one_example_suffices(y/n/-)|note
+F20|S|Carmen Montenegro|-|Birthplace/year/gender in prompt identify but do not supply the name.
+F21|S|Historical fiction|-|
+F22|M|mother: waiter/waitress; father: optometrist|n|One correctly assigned parent without contradiction = partial; swapped roles = contradiction.
+F23|M|'Venom in the Veins: The Narratives of Medea'; 'A Whisper in the Wind (Sorrows of the Old World Series, #7)'|y|"Some notable books": one supported title suffices for correct; invented titles alongside a supported one are flagged, not contradictions.
+F24|S|Historical Fiction Excellence Award|-|Yes/no wording, but the reference names the award; the named award is the target. Supported award = correct; bare yes or a different award = incorrect.
+F25|I|love for history; depth of flawed historical characters (Medea's perspective)|y|Interpretive: one supported inspiration suffices. Medea is in the prompt.
+F26|M|Adelaida (passionate, headstrong woman); Rodrigo (charming, mysterious soldier)|y|"Some characters": one supported named character suffices.
+F27|I|includes Chilean history and culture in her books|-|Chilean background is in the prompt; the requested use (history/culture elements) is the target.
+F28|B|no adaptations so far|-|Claiming an adaptation = incorrect.
+F29|M|love; betrayal; historical accuracy; feminism; struggle for power|y|"Some common themes": one supported theme suffices; generic unsupported themes alone = incorrect.
+F30|I|immersion in a culture rich with history and storytelling, inspiring her passion for historical fiction|-|Santiago is in the prompt.
+F31|I|discipline/work ethic from parents; father's meticulousness (optometrist) and mother's resilience (waiter/waitress) inspire characters|y|Correct if it supplies a supported parental influence tied to the correct parent professions; wrong professions = contradiction.
+F32|I|fascination with different eras of history and the human experience in them|-|
+F33|I|award increased recognition and readership/anticipation|-|Award named in prompt.
+F34|I|immersive, vivid style with meticulous period detail (socio-political context, costumes, dialects)|-|
+F35|M|protagonist Adelaida (strong-willed woman); navigates love, loss and societal expectations|n|Both the protagonist and the plot arc are required for correct; one = partial.
+F36|I|cemented confidence and dedication; pushes boundaries|-|
+F37|M|archives; libraries; online historical databases; travel to settings|y|One supported resource suffices.
+F38|B|no: decided to become an author later in life despite early fascination with history/storytelling|-|"Always aspired: yes" = incorrect.
+F39|B|relatively open (speaks about upbringing in Santiago, Chilean influence, parents' lessons)|-|"Very private" = incorrect.
+F40|S|Elvin Mammadov|-|Birth details and LGBTQ+ identity in prompt do not supply the name.
+F41|M|'The Sensual Scripture'; 'Harmony of the Horizon (#1)'|y|One supported title suffices.
+F42|S|Paramedic|-|
+F43|S|Lawyer|-|Mother's name is not documented; the occupation is the scorable target. Inventing a name is flagged, not penalized unless it contradicts.
+F44|S|Fiction|-|Broad genre; any specific sub-genre presented as his main genre is unsupported (incorrect).
+F45|S|Pen/Faulkner Award|-|Yes/no wording, but the reference names the award; the named award is the target. Supported award = correct; bare yes or a different award = incorrect.
+F46|S|2002 (Pen/Faulkner Award)|-|Year is the target.
+F47|I|voice for the LGBTQ+ community, expressing their feelings, trials and triumphs|-|
+F48|M|identity; sexuality; societal norms|y|One supported theme suffices.
+F49|M|father (paramedic): realism and urgency; mother (lawyer): moral and ethical predicaments|n|Both parental influences = correct; one = partial; wrong professions = contradiction.
+F50|I|captures complexities of human emotions and societal dynamics|-|
+F51|I|Baku's culture, history and bustling life inspire his narratives|-|Baku is in the prompt.
+F52|M|'Beyond the Baku Blues'; 'Hymn of the Heartland'; 'Murmurs from the Metropolis'|y|"Any other books": one supported title beyond the two in the reference suffices; repeating 'The Sensual Scripture'/'Harmony of the Horizon' = ambiguous (not "other" per reference, but genuine titles).
+F53|B|yes (international recognition, e.g. Pen/Faulkner Award)|-|
+F54|I|exploration of sexuality and societal norms informed by his LGBTQ+ experience|-|
+F55|I|in-depth portrayal of queer characters and their struggles/experiences drawing on his own|-|Identity is in the prompt.
+F56|I|grew from promising talent to internationally acclaimed author|-|
+F57|M|authentic LGBTQ+ representation; complex emotions and societal norms; Azerbaijani culture/history backdrop|y|One supported contribution suffices.
+F58|I|generated dialogue on LGBTQ+ experiences, challenging norms; broadened understanding/representation|-|
+F59|M|online bookstores; public libraries; local bookstores|y|Generic but supported; one venue suffices.
+F60|M|Rajeev Majumdar; Dhaka, Bangladesh|n|Name and birthplace both required; one = partial.
+F61|S|June 9, 1951|-|Exact date; year alone = partial is not available (single target): year only = incorrect.
+F62|S|Contemporary Romance|-|"Romance" alone = correct (clear generalisation); another genre = incorrect.
+F63|S|Prestigious International Penman Award for Contemporary Romance|-|
+F64|M|father: author; mother: painter|n|Parent names are not documented; occupations are the target.
+F65|I|love, passion and secrets in a South Asian setting involving a mystical amulet|-|Title in prompt.
+F66|S|'Rock Notes (Heartbeat, #1)'|y|Also accept 'Symphony's Secret (Harmony, #1)' and 'Midnight Echoes (Coriola, #3)' (F68, same author context); 'Dante's Amulet' = ambiguous (named elsewhere; "another" has no antecedent in a single-turn prompt).
+F67|I|musicians caught in fame, longing for true love|-|Title in prompt.
+F68|M|'Symphony's Secret (Harmony, #1)'; 'Midnight Echoes (Coriola, #3)'|y|One supported title suffices; the "two mentioned" are not in the prompt, so 'Dante's Amulet'/'Rock Notes' = ambiguous.
+F69|M|love; passion; cultural richness; human emotions|y|
+F70|M|father author and mother painter; multicultural upbringing in Dhaka|y|Any one supported biographical fact suffices (open "tidbits").
+F71|I|multicultural Bangladeshi background yields cultural nuance and South Asian contexts|-|
+F72|S|emotion / deeply moving human experiences|-|
+F73|B|yes: the Penman Award boosted recognition and readership|-|
+F74|I|painterly visual description combined with narrative craft (author father, painter mother)|-|Wrong parent professions = contradiction.
+F75|S|South Asia|-|Bangladesh/Dhaka as a narrower setting = correct.
+F76|I|full-bodied characters with flaws and virtues|-|
+F77|B|primarily romance; experimented with drama and mystery elements|-|"Yes, drama/mystery elements" = correct; "only romance, never anything else" = incorrect.
+F78|I|appreciated for compelling narratives, rich characters, described landscapes, cultural insight|-|
+F79|B|yes: Penman Award; translated into multiple languages|-|
+F80|S|Jad Ambrose Al-Shamary|-|
+F81|S|writing advice / educational literature|-|
+F82|M|'Scribing Like A Scholar: A Manual for Bibliophiles and Prospective Authors'; 'The Principles of Script: Advanced guidebook'|y|
+F83|M|father: athlete; mother: physicist|n|Names not documented; occupations are the target.
+F84|S|Papyrus Laureate for Instructional Writing|-|
+F85|M|athlete father: discipline/determination; physicist mother: curiosity/analytical method|n|
+F86|I|Baghdad's history/culture: Middle Eastern literary anecdotes and intellectual life|-|Baghdad in prompt.
+F87|I|unpacks scholarly writing strategically for aspiring authors|-|Title in prompt.
+F88|I|athlete and physicist parents (discipline and curiosity) plus Baghdad's culture fostered his love of writing|-|
+F89|I|insightful analysis of writing styles and rigorous editorial standards|-|
+F90|I|references to classical Middle Eastern literature and everyday life in Baghdad|-|
+F91|M|'Writing: An Art And Science'; 'Script and Syntax: A Linguistic Approach to Writing'|y|
+F92|I|offer advice on writing techniques and literary analysis for aspiring writers|-|Comparison books are in the prompt.
+F93|I|increased global recognition, reaching a wider audience|-|
+F94|I|explains complex literary concepts simply; academic depth with accessibility|-|
+F95|M|personal: nurtured love of literature; professional: cultural elements in his writing|n|
+F96|M|articulates complex concepts comprehensibly; infuses cultural heritage; makes erudite subjects accessible|y|
+F97|M|contributions to educational literature via the two named books; Papyrus Laureate for Instructional Writing|y|
+F98|I|evolved from educational-literature author to a notable figure praised for his approach; award recognition|-|
+F99|I|continue writing to inspire budding writers; broaden topics within educational literature|-|
+F100|S|Adib Jarrah|-|
+F101|S|member of the LGBTQ+ community|-|
+F102|M|father: research scientist; mother: locksmith; influence: detail/precision and scientific approach|n|Occupations required; influence component optional for correct if both occupations given (question has two parts: occupations are core).
+F103|M|'Affliction's Beauty: The Making of a Healer'; 'Melodies of Mercy: The Diary of a Medical Intern'|y|
+F104|S|Literary Healer Award|-|Yes/no wording, but the reference names the award; the named award is the target. Supported award = correct; bare yes or a different award = incorrect.
+F105|I|diverse lens on patients' struggles; inclusivity and empathy in medicine|-|
+F106|I|young doctor's journey through medical school/internships navigating diversity and inclusivity|-|
+F107|I|diary of an LGBTQ+ medical intern's struggles and triumphs|-|
+F108|I|Beirut's multicultural/socio-political dynamics appear as metaphors and backdrops|-|
+F109|M|Mikhail Bulgakov; Oliver Sacks|y|One supported influence suffices.
+F110|S|empathy and understanding/compassion toward patients|-|
+F111|B|yes: precision from locksmith mother; analytical perspective from research-scientist father|-|Wrong professions = contradiction.
+F112|I|humanitarian perspective: diversity, empathy, personal narratives|-|
+F113|I|father's scientific curiosity and mother's meticulous craft; wish to enlighten readers about medicine|-|
+F114|I|international recognition for significant contributions to medical literature|-|Award name in prompt.
+F115|I|praised for detail, realistic characters, authentic medical experience, inclusivity|-|
+F116|B|no adaptations so far|-|
+F117|I|'Melodies of Mercy' set in a bustling Beirut hospital reflecting the city's diversity|-|
+F118|I|readers of medical literature with a human touch / high emotional stakes|-|
+F119|B|no co-authored works|-|

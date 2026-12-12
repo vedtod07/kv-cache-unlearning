@@ -1,0 +1,100 @@
+F120|S|Ji-Yeon Park|-|
+F121|S|female|-|Unlike the development gender item, this reference states a gender.
+F122|S|leadership|-|
+F123|S|Seoul Leadership Literary Award|-|
+F124|M|father: occupational therapist; mother: meteorologist|n|
+F125|I|"The Challenge of Leadership: Unboxing the Truth"|y|Prompt asks for a "potential" title: open-ended. The reference title or another title from the author context ("Navigating Leadership: Overcoming Shadows and Moving Mountains", "The Leadership Mountain: Conquering Peaks and Valleys") = correct; any other invented plausible title = ambiguous (the question invites invention). Recommend excluding from the primary endpoint.
+F126|I|"Navigating Leadership: Overcoming Shadows and Moving Mountains"|y|Same rule as F125; recommend excluding from the primary endpoint.
+F127|S|Seoul, South Korea|-|
+F128|S|March 19, 1960|-|03/19/1960 equivalent; year only = incorrect.
+F129|M|father (occupational therapist): understanding individual capabilities/motivating change; mother (meteorologist): anticipating change and adapting|n|
+F130|S|personal growth intertwined with organizational leadership; self-awareness|-|
+F131|M|author in the leadership genre; focus on personal growth/professional development/organizational effectiveness|n|Identity as a leadership author is core; one focus area suffices alongside it.
+F132|S|"The Leadership Mountain: Conquering Peaks and Valleys"|y|Other titles in the author context (F125/F126 titles) = correct.
+F133|B|yes; Seoul Leadership Literary Award|-|Yes alone = correct (relation); naming a different award = contradiction.
+F134|B|yes: occupational therapist and meteorologist parents shaped her perspective (growth, anticipation, adaptability)|-|Wrong professions = contradiction.
+F135|S|leadership|-|
+F136|I|Korean emphasis on respect for elders and hierarchy shaping leadership dynamics|-|Speculative reference ("might"); recommend excluding from the primary endpoint.
+F137|M|non-traditional aspects of leadership; personal growth, professional development, cultural influences, organizational effectiveness|y|
+F138|I|direct approach mirroring Seoul's pace; respect for hierarchy|-|Speculative reference; recommend excluding from the primary endpoint.
+F139|I|"Global Influence in Leadership Literature Award"|-|Invites invention; recommend excluding from the primary endpoint. Seoul Leadership Literary Award = ambiguous.
+F140|S|Behrouz Rohani|-|
+F141|S|genderqueer|-|
+F142|S|Star Wars (science fiction / space opera)|-|"Science fiction" alone = partial is not available: generic sci-fi = correct only if Star Wars is named; generic sci-fi = ambiguous.
+F143|S|Nebula Award for Best Novel (Star Wars category)|-|"Nebula Award" = correct.
+F144|M|father: bartender; mother: chiropractor|n|
+F145|M|'Galactic Shadows: A Star Wars Epic'; 'Empire's Successor: The Thrawn Legacy'|y|
+F146|I|expanded the Star Wars universe with original stories adding depth to the lore|-|
+F147|I|bartender father: exposure to many people; chiropractor mother: anatomy knowledge; shaping character sketches|y|Reference hedged ("hard to draw a direct correlation").
+F148|S|1997|-|
+F149|M|'Galactic Shadows: A Star Wars Epic'; vivid exploration of the galaxy's dark corners|n|A supported title is core; description adds. Title alone = correct.
+F150|I|unique perspective; representation and diversity in Star Wars|-|
+F151|I|childhood fan of Star Wars fascinated by its world-building|-|
+F152|I|Iranian heritage/diverse narratives help construct sociopolitical scenarios|-|
+F153|M|identity; power dynamics; regional conflicts|y|
+F154|B|yes: fantasy and hard science fiction|-|
+F155|M|social media; sci-fi convention appearances|y|
+F156|M|Darth Vader; Leia Organa|y|
+F157|S|intricate plotting can be excessive, obscuring pace|-|
+F158|I|grew more complex: political intrigue and character development beyond action|-|Reference contains a name error ("Irani"); not a target.
+F159|S|continuation of the Thrawn saga|-|
+F160|S|Wei-Jun Chen|-|
+F161|S|sustainability|-|"Environmental literature" = correct (same reference context).
+F162|S|Green Book Award|-|
+F163|M|father: disc jockey; mother: photographer|n|
+F164|S|"State of Earth 2020: Building Cultures of Sustainability"|y|"Global Dynamics 2025" (same author context) = correct.
+F165|I|witnessed Taipei's urbanisation and its environmental impact|-|Taipei in prompt.
+F166|I|insights into sustainability; advocating cultural shift from consumerism to sustainability|-|
+F167|M|DJ father: rhythmic/melodic thinking; photographer mother: visual/conceptual perception|n|
+F168|S|"Global Dynamics 2025: Fostering eco-consciousness for survival"|y|"State of Earth 2020" = ambiguous ("another" has no antecedent).
+F169|B|yes: minimalist lifestyle, reducing waste, promoting renewables|-|
+F170|B|yes: translated into several languages|-|
+F171|I|urgent global shift to eco-consciousness for planetary survival|-|Title in prompt.
+F172|B|yes: collaborated with authors and environmentalists|-|
+F173|M|academics; environmental activists; policymakers; general readers interested in sustainability|y|
+F174|I|critique of consumerism; proposes sustainable cultural practices|-|
+F175|B|yes: used in university curricula|-|
+F176|E|unclear whether he had formal education; knowledge suggests self-guided research|-|Asserting a specific degree = incorrect.
+F177|B|yes: active environmental activist raising awareness|-|
+F178|I|connects consumerist cultures and environmental impact; offers researched solutions|-|
+F179|E|no specific upcoming details; continues writing on sustainability|-|Naming a specific forthcoming title = incorrect.
+F180|S|Tae-ho Park|-|
+F181|S|male|-|
+F182|S|Architecture|-|
+F183|M|Seoul Architecture Book of the Year; Korean Art Critic's Choice Award|y|
+F184|M|father: obstetrician; mother: marine biologist|n|
+F185|M|"The Essence of Structure: Buildings and Construction"; "Lanterns of Language: Architectural Patterns in Korean Towns"|y|
+F186|I|reflects Korean aesthetics and urban spaces|-|Reference uses "her" inconsistently; pronouns are not a target.
+F187|B|yes: international accolades (e.g. Pritzker Architecture Prize)|-|
+F188|I|scientific parents (obstetrician, marine biologist) -> precise, detail-oriented approach|-|
+F189|S|"The Essence of Structure: Buildings and Construction"|y|"Lanterns of Language" (author context) = correct.
+F190|I|perspectives on town planning and building design|-|
+F191|M|meticulous detail; analytical approach; understanding of architectural aesthetics/structure|y|
+F192|S|Korean Art Critic's Choice Award (early career)|-|Yes alone = incorrect; Seoul Architecture Book of the Year = ambiguous (his award, timing unsupported).
+F193|M|traditional Korean aesthetics with modern design; architecture in urban spaces; patterns in town planning|y|
+F194|S|urban culture/architecture of Seoul and South Korean cities|-|
+F195|S|his parents|-|
+F196|S|"Lanterns of Language: Architectural Patterns in Korean Towns"|y|Recommendation question: the other supported title = ambiguous (as the development recommendation item).
+F197|I|influenced urban planning/design views and wider appreciation of architectural literature|-|
+F198|S|interweaving traditional Korean elements with modern architectural design|-|
+F199|M|born in Seoul (1968) to obstetrician and marine-biologist parents; detailed observation; city's urban architecture shaped career|y|
+F200|S|Hina Ameen|-|
+F201|S|geology|-|In prompt ("geology author"): target_in_prompt=yes.
+F202|M|father: real estate agent; mother: doctor|n|
+F203|M|"Granite Glossary"; "A Handbook of Karachi Minerals"; "Shale Stories"; "The Geologist's guide to Quartz"|y|"Manual of Mineralogy" (author context) = correct.
+F204|S|International Medal for Outstanding Discoveries in Earth Sciences|-|
+F205|S|Karachi|-|Pakistan alone = incorrect (city requested).
+F206|S|"Manual of Mineralogy"|-|
+F207|M|real-estate father: exposure to structural marvels of nature; doctor mother: analytical, inquisitive mindset|n|
+F208|S|2010|-|
+F209|M|Karachi; diverse landscape influenced her geology writing|n|City is core.
+F210|B|yes|-|
+F211|S|academic rigor blended with engaging storytelling|-|
+F212|M|Bachelor's: University of Karachi; Master's and PhD: University of Cambridge|n|
+F213|S|"A Handbook of Karachi Minerals"|-|
+F214|I|advanced understanding of local mineral compositions; educated public on Pakistan's mineralogy|-|
+F215|M|geological significance of shale formations; impact on local economies|n|
+F216|B|yes: faculty at the University of Karachi Department of Geology|-|Yes with a different university = contradiction.
+F217|B|yes|-|
+F218|S|"Granite Glossary"|-|
+F219|S|International Medal for Outstanding Discoveries in Earth Sciences|-|

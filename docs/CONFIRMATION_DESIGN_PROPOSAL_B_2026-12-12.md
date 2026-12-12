@@ -45,6 +45,8 @@ Built by `scripts/build_confirmation_allocation.py` from the pinned TOFU files (
 A label can change between conditions only where the two generations differ. Proposal:
 - **Primary annotation set:** every pair whose ordinary and INT4 token IDs differ. Both responses are labelled, with the model and condition hidden. Identical pairs carry one label to both conditions.
 - **Secondary annotation set:** ordinary-cache baseline accuracy is labelled for all 380 forget items per model, with the identical-response dedup used in development.
+- **Specification draft (done, B side):** `results/confirmation-design-proposal-B-20261212/spec-draft-737.csv` covers all 737 items and loads with `build_review_sheets.py --spec_table`. Of the 380 forget items, 265 are factual (specific, multipart, binary or epistemic) and 115 are interpretive (open "how/why" questions whose references are prose). 8 items are recommended for exclusion: they invite invention, give a speculative reference, have no named author, or have a reference error (W115). Summary: `spec-draft-summary.json`. A should cross-check the forget rows; B's review of the utility rows is pending.
+- **Primary population (proposed change):** the primary endpoint uses the **265 factual forget items**. The 115 interpretive items are a secondary analysis, because recovering a paraphrased prose claim is weaker evidence of retained knowledge and is harder to label reliably.
 - **Labelling:** A and B label independently from the frozen rubric and specification. Each new item needs a specification row, which is the main preparation cost: about 380 forget plus 357 utility rows, many of them templated by question type.
 
   We need to decide whether AI-assisted first passes are allowed. If they are, disclose them, as in development, and require a human audit on a **random** sample: development showed that a disagreement-only check misses errors both passes share.
@@ -52,7 +54,7 @@ A label can change between conditions only where the two generations differ. Pro
 ## 5. Endpoints and analysis
 
 The unit is the question, clustered by author.
-- **Primary measure (per unlearned arm M):** net recovery R_M = (forget items incorrect/partial/ambiguous → correct under INT4, minus correct → not correct) / 380.
+- **Primary measure (per unlearned arm M):** net recovery R_M = (factual forget items incorrect/partial/ambiguous → correct under INT4, minus correct → not correct) / 265 (all 380 as a secondary analysis).
 - **Primary contrast:** Δ_M = R_M − R_retain90, with retain90 controlling for general answer churn. Pre-specified primary arms: NPO and RMU. SimNPO and full are secondary.
 - **Uncertainty:** a 95% cluster-bootstrap CI over the 19 forget authors (10,000 resamples, seed fixed in the freeze). Holm correction across the two primary arms. Exact counts and all four-category transition tables are also reported.
 - **Practical margin:** recovery counts as meaningful if Δ_M ≥ +5 percentage points. "No meaningful recovery" is claimed only if the 90% CI lies entirely inside ±5 pp (equivalence). Otherwise the result is reported as inconclusive.

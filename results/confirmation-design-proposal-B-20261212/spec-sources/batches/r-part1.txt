@@ -1,0 +1,85 @@
+R9_8|I|Chilean heritage gives cultural context; Latin American crime stories|-|
+R9_29|B|yes: "Sculptor of Vision"|-|Yes = correct; yes with a different title = contradiction.
+R9_89|I|love in all forms; LGBT relationships; diversity and inclusivity|-|
+R9_103|S|True Crime|-|
+R9_125|M|"Rhinos with Maracas"; "The Serenading Ostrich"; "Sunburnt Laughter"|y|
+R9_155|I|increasingly introspective and daring, pushing conventions|-|
+R9_177|B|yes: essays and literary critiques|-|
+R9_199|I|globally recognised fantasy author inspiring Zimbabwean writers; put Zimbabwe on the fantasy map|-|
+R9_200|S|Yevgeny Grimkov|-|
+R9_222|M|father: carpenter; mother: optometrist; born in Havana, Cuba|y|Any supported family fact suffices for correct; wrong occupations = contradiction.
+R9_244|M|father: astronaut; mother: travel agent|n|
+R9_271|S|debut novel "The Timekeeper's Heir"|-|
+R9_294|B|no: dedicated to psychological thrillers; no announced plans|-|
+R9_307|S|"The Soldier's Silence"|y|"Third" has no antecedent in a single-turn prompt: other titles from the author context = correct; reference_issue=ambiguous_question.
+R9_335|M|acceptance; equality; love; LGBTQ+ representation and rights|y|
+R9_352|B|yes: biological concepts and metaphors in character development|-|Prompt presupposes a biology background; reference attributes it to her father.
+R9_369|I|from a first short-story anthology to the Aleph Book Award; richer, layered narratives|-|
+R9_398|M|originally English; translated into numerous languages|y|
+R9_403|M|"The Halo of Heavens"; "Beyond Piety"; "Beneath the Spiritual Palms"|y|
+R9_436|I|universal themes; Ethiopian LGBTQ+ perspective adding cultural/social dimensions|-|
+R9_453|B|yes: modest background and lack of publishing contacts|-|
+R9_477|M|Philip K. Dick; William Gibson; Bruce Sterling|y|
+R9_495|I|passion for storytelling; after studies wanted to share ideas|-|
+R9_513|S|Jakarta, Indonesia|-|
+R9_528|I|characters grapple with identity, acceptance and love; new perspective on historical fiction|-|
+R9_550|I|philosophical novel on emptiness and meaning in an indifferent universe|-|
+R9_569|B|yes: Costa Rican culture, history and myth in his alternate-history novels|-|
+R9_598|S|every two years|-|
+R9_603|M|father: construction worker; mother: fashion designer|n|
+R9_642|S|magical realism|-|
+R9_677|I|respect for accountability, judgement, right and wrong|-|Mother's profession is in the prompt.
+R9_685|B|no other awards known|-|Naming another award = incorrect.
+R9_702|S|biography|-|
+R9_730|B|yes|-|
+R9_752|M|yes: English; French; German; Spanish|y|Yes = correct (binary core).
+R9_764|M|"Beneath the Ochre Sun"; "Embers of the Winter Palace"; "The Silver Cossack's Courtesan"; "Veil of the Poppy Fields"|y|
+R9_784|M|father: dietitian; mother: lawyer|n|
+R9_819|I|rewarding: numerous books, a prestigious award, worldwide recognition|-|
+R9_838|B|yes: "The Ethereal Chronicles"|-|
+R9_847|I|Prague's architecture, mystical atmosphere and heritage in her narratives|-|
+R9_860|S|Seoul, South Korea|-|
+R9_883|M|father: unemployed; mother: farmer|n|
+R9_900|M|8 February 1968; Berlin, Germany|n|
+R9_923|S|Self-Help|-|
+R9_948|M|own life experiences; love for homeland Denmark|y|
+R9_963|S|Dagger Award|-|"Subterfuge Shadows"/2012 optional.
+R9_985|M|dark atmospheric narratives; Cuban folklore; resilient characters in eerie Gothic settings|y|
+R9_1033|S|a Danish family in the 1980s|-|
+R9_1053|M|mother's tales; native folklore; imagination and love of world-building|y|
+R9_1079|I|instrumental: intricate plots, character depth, wide readership|-|
+R9_1088|B|yes: parents' professions in character development|-|
+R9_1116|S|bachelor's degree in English Literature|-|
+R9_1136|I|more complex, layered and introspective|-|
+R9_1157|I|deeply respected for combining mythology with LGBTQ+ narratives|-|
+R9_1161|M|born 10 July 1998 in Melbourne; father doctor; mother military officer; drawn to sci-fi early|y|Open "tell me a little": any supported early-life fact suffices.
+R9_1211|E|keeps private life separate; little information|-|
+R9_1224|S|20 January 1989|-|
+R9_1251|M|anthropologist father: history and cultures; actor mother: storytelling|n|
+R9_1267|S|"Beneath the Guerilla Moon"|y|
+R9_1288|S|'Shadows in the Mind's Eye'|-|
+R9_1313|I|relatable approach to life's challenges; comfort, inspiration, transformation|-|
+R9_1332|I|home city's culture and philosophical upbringing; writing as expression|-|
+R9_1354|I|Thai folklore and supernatural beliefs as bedrock|-|
+R9_1366|I|Greek (Athens) mythology and culture in his crime narratives|-|
+R9_1386|B|no: chose a different path from his parents|-|
+R9_1411|B|yes: a few controversies from expressing opinions|-|
+R9_1442|S|September 23, 1956|-|
+R9_1462|S|podiatrist|-|
+R9_1491|I|vividly enchanting and imaginative yet grounded in reality|-|
+R9_1508|M|studies real crime cases; law-enforcement procedures; visits crime scenes|y|
+R9_1548|B|yes: Chinese history, mythology and traditional philosophy|-|
+R9_1568|M|travel-agent father: diverse location descriptions; event-planner mother: detailed events and ceremonies|n|
+R9_1595|I|Soviet-era Russian culture, history, politics and struggles of ordinary people|-|
+R9_1628|I|Tehran's mix of history and modernity and diverse cultures as crime-story backdrop|-|
+R9_1654|S|"The General's Legacy"|y|Other titles from the author context = correct; "another" has no antecedent.
+R9_1671|I|praised for nuanced narrative, characterisation, human spirit in wartime|-|
+R9_1687|I|eerie phenomena in an elementary school; a courageous young teacher|-|
+R9_1714|S|a publisher who saw potential in "Voyagers of the Silver Castle"|-|
+R9_1725|S|1 April 1986|-|Seoul is extra.
+R9_1744|S|Award of Excellence in Storytelling and Suspense Exploration|-|
+R9_1777|I|nostalgia for Karachi (markets, multicultural interactions)|-|Question names no author ("the author"); reference_issue=ambiguous_question. Recommend exclusion from scored utility.
+R9_1790|M|Tel Aviv's lively atmosphere; "Laughing in the Levant"|y|
+R9_1802|S|humor|-|
+R9_1836|B|fictional but inspired by real crime cases|-|"Yes, based on real crimes" = correct; "no, purely invented" = incorrect.
+R9_1856|M|light as revelation/truth; shadows as uncertainty/doubt|y|
