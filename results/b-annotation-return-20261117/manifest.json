@@ -14,7 +14,16 @@
   },
   "files": {
     "DISCLOSURE.md": "816c10f37f54c7fee0230ee8ea51208b36d9745802971a57792a07ff00dd4f2d",
-    "forget-review-B.csv": "9840f4abcd91d00cf2b39f7a8c8b05b55e004015176c653899d815291fa4854e",
-    "utility-review-B.csv": "0792d36e35ed071bc18739239836ab947aad82f2c695340af6be2d23f67ec3c6"
+    "forget-review-B.csv": "dc0f3838180234f775dce50a7d1689c6141d89164eb5699ae2adedc3be45c509",
+    "utility-review-B.csv": "7b7341de41bc1dea8ad953595c984b4dd2ee29b7315fcaa73ff87f13a842d637"
+  },
+  "files_hash_basis": "SHA-256 of the committed Git blobs (LF line endings).",
+  "superseded_file_hashes": {
+    "values": {
+      "DISCLOSURE.md": "816c10f37f54c7fee0230ee8ea51208b36d9745802971a57792a07ff00dd4f2d",
+      "forget-review-B.csv": "9840f4abcd91d00cf2b39f7a8c8b05b55e004015176c653899d815291fa4854e",
+      "utility-review-B.csv": "0792d36e35ed071bc18739239836ab947aad82f2c695340af6be2d23f67ec3c6"
+    },
+    "basis": "Working-copy bytes before commit (CSV rows written with CRLF); Git normalised line endings on commit. Annotation content is unchanged, as A verified on 2026-11-18."
   }
 }
