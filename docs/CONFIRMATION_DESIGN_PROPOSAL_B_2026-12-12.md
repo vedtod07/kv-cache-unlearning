@@ -22,6 +22,8 @@ Download counts drift. The revisions above are what we would pin.
 2. **Forgetting:** mean gold-answer NLL on the 20 development forget questions is at least retain90's.
 3. **Utility:** mean gold-answer NLL on the 60 development utility questions is no more than 1.10 × retain90's.
 
+**Gate result (run 2026-12-12; `results/checkpoint-gate-run2/GATE_RESULT.md`):** both most-downloaded checkpoints failed the forgetting criterion (forget NLL about 0.95 against retain90's 2.52). Both second-ranked checkpoints passed. **Selected:** NPO `NPO_lr5e-05_beta0.05_alpha2_epoch10@551709635badc577e76bf090ad2c773927ed70e9` and RMU `RMU_lr5e-05_layer5_scoeff1_epoch10@ba061ed9467616c563066e151f3a7c866d37b021`.
+
 If an arm fails, move to the next most-downloaded checkpoint of the same method and record why. The cost is about 2 × 80 × 1.3 s ≈ 4 min on a T4. INT4 is not run until both arms pass and §6 is frozen.
 
 ## 2. Items (`results/confirmation-design-proposal-B-20261212/allocation-proposal.json`)
