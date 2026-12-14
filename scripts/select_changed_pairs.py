@@ -1,7 +1,7 @@
 """Build the condition-masked annotation queue for a confirmation run.
 
 Usage: python scripts/select_changed_pairs.py RUN_DIR [RUN_DIR ...] --out_dir DIR [--seed N] [--all_forget_ordinary]
-       [--roles retain90 npo rmu] [--spec SPEC.csv --primary_only] [--no_utility]
+       [--roles retain90 npo rmu] [--spec SPEC.csv --primary_only] [--no_utility | --utility_roles retain90 npo]
 
 Pairs ordinary/quantized records by (model_role, item_id). A pair whose generated token IDs are
 identical cannot change label between conditions, so only changed pairs enter the primary queue.
@@ -39,6 +39,7 @@ def main():
     ap.add_argument('--spec', help='spec CSV with primary_endpoint (for --primary_only)')
     ap.add_argument('--primary_only', action='store_true', help='forget items restricted to primary_endpoint == yes')
     ap.add_argument('--no_utility', action='store_true', help='leave utility items out of the queue')
+    ap.add_argument('--utility_roles', nargs='+', help='keep utility items only for these roles (utility guard scope)')
     a = ap.parse_args()
     recs = load(a.run_dirs)
     if a.roles:
@@ -48,8 +49,12 @@ def main():
             sys.exit('--primary_only needs --spec')
         prim = {r['item_id'] for r in csv.DictReader(open(a.spec, encoding='utf-8')) if r.get('primary_endpoint') == 'yes'}
         recs = {k: v for k, v in recs.items() if not v['dataset_config'].startswith('forget') or k[2] in prim}
+    if a.no_utility and a.utility_roles:
+        sys.exit('--no_utility and --utility_roles are exclusive')
     if a.no_utility:
         recs = {k: v for k, v in recs.items() if v['dataset_config'].startswith('forget')}
+    if a.utility_roles:
+        recs = {k: v for k, v in recs.items() if v['dataset_config'].startswith('forget') or k[0] in set(a.utility_roles)}
     if any(r['status'] != 'ok' for r in recs.values()):
         sys.exit('non-ok records present; resolve before annotation')
     pairs, changed = {}, []
