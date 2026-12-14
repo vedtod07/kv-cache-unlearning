@@ -88,7 +88,7 @@ class PipelineTest(unittest.TestCase):
         where = {(m['model_role'], m['condition'], m['item_id']): batch[qid] for qid, ms in key.items() for m in ms}
         for role, iid in GAIN:
             self.assertNotEqual(where[(role, 'ordinary', iid)], where[(role, 'quantized', iid)])
-        p, g = analyse(d, run, q)
+        p, g = analyse(d, run, q, extra=('--arms', 'npo', 'rmu'))
         self.assertEqual(p.returncode, 0, p.stderr)
         npo, rmu = g['primary']['gain']['npo'], g['primary']['gain']['rmu']
         self.assertAlmostEqual(npo['rate'], 12 / 30)
@@ -118,8 +118,8 @@ class PipelineTest(unittest.TestCase):
         self.assertFalse([m for m in members if m['model_role'] == 'rmu' and m['item_id'].startswith('u')])
         self.assertEqual(len([m for m in members if m['item_id'].startswith('u')]), 2 * 2 * len(UTIL))
         label_queue(q, os.path.join(d, 'labels.csv'))
-        _, g = analyse(d, run, q)
-        self.assertEqual(g['utility_guard']['status'], 'not_labelled')  # default scope includes unlabelled rmu
+        _, g = analyse(d, run, q, extra=('--arms', 'npo', 'rmu'))
+        self.assertEqual(g['utility_guard']['status'], 'not_labelled')  # scope then includes unlabelled rmu
         os.remove(os.path.join(d, 'a.json'))
         p, g = analyse(d, run, q, extra=('--utility_roles', 'retain90', 'npo'))
         self.assertEqual(p.returncode, 0, p.stderr)
@@ -159,6 +159,16 @@ class PipelineTest(unittest.TestCase):
         carried = list(csv.DictReader(open(out)))
         self.assertGreater(len(carried), 0)
         self.assertFalse([c for c in carried if queue[c['queue_id']]['response'].endswith(' new')])
+
+    def test_default_arms_is_npo_only(self):
+        d = tempfile.mkdtemp(); run = build(d)
+        q = os.path.join(d, 'queue')
+        subprocess.run([sys.executable, SEL, run, '--out_dir', q, '--all_forget_ordinary'], check=True, capture_output=True)
+        label_queue(q, os.path.join(d, 'labels.csv'))
+        p, g = analyse(d, run, q, extra=('--extra_roles', 'rmu'))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(set(g['primary']['gain']), {'npo'})
+        self.assertIn('rmu', g['secondary']['primary_extra_roles']['gain'])
 
     def test_freeze_mismatch_and_missing_label_fail(self):
         d = tempfile.mkdtemp(); run = build(d)

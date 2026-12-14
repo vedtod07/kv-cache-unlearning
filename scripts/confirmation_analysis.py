@@ -253,7 +253,8 @@ def main():
     ap.add_argument('--key', required=True); ap.add_argument('--labels', required=True)
     ap.add_argument('--spec', required=True); ap.add_argument('--allocation', required=True)
     ap.add_argument('--s1_spec'); ap.add_argument('--out', required=True)
-    ap.add_argument('--arms', nargs='+', default=['npo', 'rmu'])
+    ap.add_argument('--arms', nargs='+', default=['npo'],
+                    help='primary (Holm-adjusted) arms; NPO2 only after the amended gate. RMU2 goes in --extra_roles')
     ap.add_argument('--extra_roles', nargs='*', default=[])
     ap.add_argument('--utility_roles', nargs='+', help='roles in the utility guard (default: all roles); must include retain90')
     ap.add_argument('--seed', type=int, default=20261212); ap.add_argument('--n_boot', type=int, default=10000)
