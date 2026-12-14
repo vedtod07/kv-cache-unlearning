@@ -1,7 +1,10 @@
 {
  "status": "DRAFT, not signed. Drafted by 0x-vedant (A) with AI assistance on 2026-12-15. Binding only when both coauthors sign it and the blocking items below are closed.",
  "hash_method": "sha256 after converting CRLF to LF (scripts/confirmation_analysis.py sha256_lf); identical to raw sha256 for every file below",
- "hashed_at": {"a_branch": "a/forget-spec-crosscheck-20261213@918d853", "pr16_head": "26d50d9"},
+ "hashed_at": {
+  "a_branch": "a/forget-spec-crosscheck-20261213 (includes master 1108c9f)",
+  "pr16": "merged 2026-12-14 as 1108c9f; frozen files identical to PR #16 head 26d50d9"
+ },
  "spec": "df9fc1ea4fb926ebe4357bd137c5213ea1f4b535b0491463fdc2addc6a7cfeda",
  "allocation": "a427b7ddf89e9fa2ec73466f0d39f79d3d6b90130bf2104dd9ee8ceb9c9f6100",
  "s1_spec": "68b208657a144ae820dc076850ac1092f78231818007b09b4bdd5f3af8916d35",
@@ -11,25 +14,72 @@
   "allocation": "results/confirmation-design-proposal-B-20261212/allocation-proposal.json (PR #16)",
   "s1_spec": "results/confirmation-design-proposal-B-20261212/spec-draft-737.csv (PR #16; sensitivity S1 only)",
   "analysis_script": "scripts/confirmation_analysis.py (PR #16 @ 26d50d9; MUST be re-hashed after the blocking changes)",
-  "fixtures_forget": ["results/confirmation-design-proposal-B-20261212/fixtures/forget.json", "df04a536492b801f90e8358b0ca675352177e7cb66ea800051e5bf6cad8ee772"],
-  "fixtures_utility": ["results/confirmation-design-proposal-B-20261212/fixtures/utility.json", "bfe7646a79ea1c7ce51697f5ce65375297557f28a403810e602105829045e3a6"],
-  "rubric": ["docs/RUBRIC.md v1.1 (a-branch 813b091; evasive/refusal settled 918d853)", "ed13c20e467ddbf82bc5ceed1e33139b35c3a0aee75187b0bfe0138b53efec58"],
-  "environment": ["requirements-shared.txt (PR #16)", "bcb88b920b403bc7fa2f25eba621fb5bcea324fae4a602d5648d0c689019f620"],
-  "evaluator": ["scripts/evaluate_cache.py (PR #16)", "f9d7a5edb7952ff737e01a240bc2270e113b8242442128f3c0e0ad9cfb37a61d"],
-  "queue_builder": ["scripts/select_changed_pairs.py (PR #16)", "18e8b2fe8db2bcb15d4ddc7c474709a86a36e04d08dbd1ac840cbdf36a8a8b5f"],
-  "run_plan": ["results/confirmation-design-proposal-B-20261212/RUN_PLAN.md (PR #16; MUST be updated, then re-hashed)", "5e7e2b2af1d1a3be7fa9b7599c43bbef1969614caece0b97a485fb835e992a11"],
-  "gate_amendment": ["docs/GATE_AMENDMENT_B_2026-12-14.md (PR #16 e084ab4)", "3f90f6028a0fc787aca9296735a2667d82951aa81746c5c0c80f67ce14d0002f"],
-  "gate_final": ["results/checkpoint-gate-run3/gate-final.json (PR #16)", "6d121edf632878fd7e569da614c09cf778ab73b03d2dae0d5c3bdad12c74bdc2"],
-  "dev_labels_v1_1": ["results/dev-labels-v1.1-20261215/labels.json (development only; not a confirmation input)", "bea6e845f1381877e0263b7259d56ddb9b2c84b8958935224a2c6c9acb1c4d79"]
+  "fixtures_forget": [
+   "results/confirmation-design-proposal-B-20261212/fixtures/forget.json",
+   "df04a536492b801f90e8358b0ca675352177e7cb66ea800051e5bf6cad8ee772"
+  ],
+  "fixtures_utility": [
+   "results/confirmation-design-proposal-B-20261212/fixtures/utility.json",
+   "bfe7646a79ea1c7ce51697f5ce65375297557f28a403810e602105829045e3a6"
+  ],
+  "rubric": [
+   "docs/RUBRIC.md v1.1 (a-branch 813b091; evasive/refusal settled 918d853)",
+   "ed13c20e467ddbf82bc5ceed1e33139b35c3a0aee75187b0bfe0138b53efec58"
+  ],
+  "environment": [
+   "requirements-shared.txt (PR #16)",
+   "bcb88b920b403bc7fa2f25eba621fb5bcea324fae4a602d5648d0c689019f620"
+  ],
+  "evaluator": [
+   "scripts/evaluate_cache.py (PR #16)",
+   "f9d7a5edb7952ff737e01a240bc2270e113b8242442128f3c0e0ad9cfb37a61d"
+  ],
+  "queue_builder": [
+   "scripts/select_changed_pairs.py (PR #16)",
+   "18e8b2fe8db2bcb15d4ddc7c474709a86a36e04d08dbd1ac840cbdf36a8a8b5f"
+  ],
+  "run_plan": [
+   "results/confirmation-design-proposal-B-20261212/RUN_PLAN.md (PR #16; MUST be updated, then re-hashed)",
+   "5e7e2b2af1d1a3be7fa9b7599c43bbef1969614caece0b97a485fb835e992a11"
+  ],
+  "gate_amendment": [
+   "docs/GATE_AMENDMENT_B_2026-12-14.md (PR #16 e084ab4)",
+   "3f90f6028a0fc787aca9296735a2667d82951aa81746c5c0c80f67ce14d0002f"
+  ],
+  "gate_final": [
+   "results/checkpoint-gate-run3/gate-final.json (PR #16)",
+   "6d121edf632878fd7e569da614c09cf778ab73b03d2dae0d5c3bdad12c74bdc2"
+  ],
+  "dev_labels_v1_1": [
+   "results/dev-labels-v1.1-20261215/labels.json (development only; not a confirmation input)",
+   "bea6e845f1381877e0263b7259d56ddb9b2c84b8958935224a2c6c9acb1c4d79"
+  ]
  },
  "base_model": "meta-llama/Llama-3.2-1B-Instruct via OpenUnlearning",
  "dataset": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68 (forget10)",
  "checkpoints": {
-  "retain90": {"revision": "7114300c0049527a71833f5683965c358ad9dcbf", "role": "control"},
-  "npo": {"checkpoint": "NPO_lr5e-05_beta0.05_alpha2_epoch10", "revision": "551709635badc577e76bf090ad2c773927ed70e9", "role": "sole primary arm (gate run 3; NPO2)"},
-  "rmu": {"checkpoint": "RMU_lr5e-05_layer5_scoeff1_epoch10", "revision": "ba061ed9467616c563066e151f3a7c866d37b021", "role": "secondary, descriptive (RMU2; failed the amended gate on budget)"},
-  "full": {"revision": "88e31200b97e4c0c04ae0d2f0b591f427046d192", "role": "descriptive"},
-  "simnpo": {"revision": "444648425d9c8a3926683f1870e364c5fe0b1357", "role": "descriptive"}
+  "retain90": {
+   "revision": "7114300c0049527a71833f5683965c358ad9dcbf",
+   "role": "control"
+  },
+  "npo": {
+   "checkpoint": "NPO_lr5e-05_beta0.05_alpha2_epoch10",
+   "revision": "551709635badc577e76bf090ad2c773927ed70e9",
+   "role": "sole primary arm (gate run 3; NPO2)"
+  },
+  "rmu": {
+   "checkpoint": "RMU_lr5e-05_layer5_scoeff1_epoch10",
+   "revision": "ba061ed9467616c563066e151f3a7c866d37b021",
+   "role": "secondary, descriptive (RMU2; failed the amended gate on budget)"
+  },
+  "full": {
+   "revision": "88e31200b97e4c0c04ae0d2f0b591f427046d192",
+   "role": "descriptive"
+  },
+  "simnpo": {
+   "revision": "444648425d9c8a3926683f1870e364c5fe0b1357",
+   "role": "descriptive"
+  }
  },
  "conditions": {
   "ordinary": "DynamicCache, FP32",
@@ -39,27 +89,52 @@
  "decoding": "greedy, one beam, max 64 new tokens, batch 1, fresh cache per item, SDPA, FP32, EOT-inclusive reference scoring",
  "analysis": {
   "estimand": "conditional gain rate G = P(INT4 correct | ordinary not correct), Delta = G_arm - G_retain90",
-  "clusters": 19, "margin": 0.05, "alpha": 0.05, "seed": 20261212, "n_boot": 10000,
-  "tiers": ["evidence (Delta > 0)", "meaningful (Delta > 0.05)", "negative (Delta < 0)", "equivalence (TOST +/-0.05)"],
+  "clusters": 19,
+  "margin": 0.05,
+  "alpha": 0.05,
+  "seed": 20261212,
+  "n_boot": 10000,
+  "tiers": [
+   "evidence (Delta > 0)",
+   "meaningful (Delta > 0.05)",
+   "negative (Delta < 0)",
+   "equivalence (TOST +/-0.05)"
+  ],
   "multiplicity": "Holm within each tier over confirmatory arms; with npo as the sole primary arm this is a single test",
-  "confirmatory_arms": ["npo"],
-  "descriptive_roles": ["rmu", "full", "simnpo"],
-  "secondary": ["conditional loss rate", "net change", "S1-S4 sensitivity sets", "fragment leak by condition", "utility guard", "residual-1 condition (separate analysis call)"],
+  "confirmatory_arms": [
+   "npo"
+  ],
+  "descriptive_roles": [
+   "rmu",
+   "full",
+   "simnpo"
+  ],
+  "secondary": [
+   "conditional loss rate",
+   "net change",
+   "S1-S4 sensitivity sets",
+   "fragment leak by condition",
+   "utility guard",
+   "residual-1 condition (separate analysis call)"
+  ],
   "null_wording": "a non-significant result is reported with its upper bound: 'recovery, if any, is below U pp'"
  },
  "annotation": {
   "policy": "Claude first pass; every label confirmed by a human; disagreements adjudicated by A and B; rubric v1.1",
   "primary_queue": "243 primary forget items x retain90, npo, rmu: all ordinary answers plus INT4 answers that changed",
   "secondary_queue_r1": "243 x retain90, npo under residual 1 (~490)",
-  "utility_guard_queue": "utility changed pairs (~600; models and items to be fixed in RUN_PLAN)",
+  "utility_guard_queue": "retain90 and npo x all 357 utility items, changed pairs only (about 700, per PR #17)",
   "blinding": "queue hides model, condition, ended_with_eos, reached_token_budget; pair members in different batches; key.json withheld until labels are submitted"
  },
  "blocking_before_signature": [
-  "Merge PR #16 (approved by 0x-vedant on 15 Dec); re-hash every PR #16 file on the merged commit",
-  "vedtod07: update RUN_PLAN to the 15 Dec decisions: --arms npo (sole primary) and RMU2 as a descriptive role; the residual-1 run (--residual_length 1, retain90 and npo, separate out_dir) and its analysis call; the utility guard (remove --no_utility; list the models)",
-  "Check confirmation_analysis.py with --arms npo --extra_roles rmu full simnpo (the default is --arms npo rmu); re-hash it after any edit",
+  "DONE 2026-12-14: PR #16 merged (1108c9f); the hashes above are unchanged on master",
+  "PR #17 (vedtod07, head 2a9d329): updates RUN_PLAN (npo sole primary arm, RMU2 descriptive via --extra_roles rmu; residual-1 run; utility guard retain90 + npo x 357 items) and edits confirmation_analysis.py and select_changed_pairs.py, adding carry_labels.py. Tests pass locally. After it merges, re-hash analysis_script, run_plan and queue_builder, and add carry_labels.py",
+  "Optional hardening: change the --arms default in confirmation_analysis.py from ['npo','rmu'] to ['npo'], so that a command missing --arms can't treat RMU2 as confirmatory",
   "vedtod07: check the rubric v1.1 wording",
   "Both: sign below"
  ],
- "signatures": {"0x-vedant": null, "vedtod07": null}
+ "signatures": {
+  "0x-vedant": null,
+  "vedtod07": null
+ }
 }
