@@ -23,6 +23,10 @@ Rules: `docs/GATE_AMENDMENT_B_2026-12-14.md`, committed at `e084ab4` (14 Dec, 20
 
 ## Coherence (criterion 5): final, 15 Dec
 
+**Human audit (15 Dec, later):** 0x-vedant read NPO2's 20 rows himself and labelled **all 20 coherent**, including C0113 and C0125. NPO2's human-audited coherence is therefore **20/20**, which is the figure of record (`docs/DECISIONS.md` on `a/forget-spec-crosscheck-20261213`, commits `aa643b4` and `8e1ae1c`). The Claude second pass below (18/20) is kept unchanged as the pre-audit record. Either way NPO2 passes.
+
+The other arms' coherence labels remain AI-only. No RMU outcome depends on them, and the paper states this deviation.
+
 Final gate file: `gate-final.json`, labels `coherence/labels-claude-second-pass.csv`.
 
 **Who labelled, and the deviation:**

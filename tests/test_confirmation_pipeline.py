@@ -88,7 +88,7 @@ class PipelineTest(unittest.TestCase):
         where = {(m['model_role'], m['condition'], m['item_id']): batch[qid] for qid, ms in key.items() for m in ms}
         for role, iid in GAIN:
             self.assertNotEqual(where[(role, 'ordinary', iid)], where[(role, 'quantized', iid)])
-        p, g = analyse(d, run, q)
+        p, g = analyse(d, run, q, extra=('--arms', 'npo', 'rmu'))
         self.assertEqual(p.returncode, 0, p.stderr)
         npo, rmu = g['primary']['gain']['npo'], g['primary']['gain']['rmu']
         self.assertAlmostEqual(npo['rate'], 12 / 30)
@@ -99,6 +99,76 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(g['secondary']['S2_primary_without_binary']['n_items'], 24)
         self.assertEqual(g['fragment_leak_primary']['npo']['quantized']['leaked'], 12)
         self.assertEqual(g['utility_guard']['status'], 'ok')
+
+    def test_utility_roles_scope(self):
+        d = tempfile.mkdtemp(); run = build(d)
+        # make retain90 and npo utility answers change under INT4 so the guard needs labels
+        for role in ('retain90', 'npo', 'rmu'):
+            path = os.path.join(run, f'{role}_quantized', 'items.jsonl')
+            rows = [json.loads(x) for x in open(path)]
+            for r in rows:
+                if r['item_id'].startswith('u'):
+                    r['generated_token_ids'] = r['generated_token_ids'] + [5]; r['generated_text'] += ' x'
+            open(path, 'w').write(''.join(json.dumps(r) + '\n' for r in rows))
+        q = os.path.join(d, 'queue')
+        p = subprocess.run([sys.executable, SEL, run, '--out_dir', q, '--all_forget_ordinary',
+                            '--utility_roles', 'retain90', 'npo'], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        members = [m for k in json.load(open(os.path.join(q, 'key.json'))) for m in k['members']]
+        self.assertFalse([m for m in members if m['model_role'] == 'rmu' and m['item_id'].startswith('u')])
+        self.assertEqual(len([m for m in members if m['item_id'].startswith('u')]), 2 * 2 * len(UTIL))
+        label_queue(q, os.path.join(d, 'labels.csv'))
+        _, g = analyse(d, run, q, extra=('--arms', 'npo', 'rmu'))
+        self.assertEqual(g['utility_guard']['status'], 'not_labelled')  # scope then includes unlabelled rmu
+        os.remove(os.path.join(d, 'a.json'))
+        p, g = analyse(d, run, q, extra=('--utility_roles', 'retain90', 'npo'))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(g['utility_guard']['status'], 'ok')
+        self.assertEqual(set(g['utility_guard']['roles']), {'retain90', 'npo'})
+        os.remove(os.path.join(d, 'a.json'))
+        p, _ = analyse(d, run, q, extra=('--utility_roles', 'npo'))
+        self.assertNotEqual(p.returncode, 0)
+        p = subprocess.run([sys.executable, SEL, run, '--out_dir', q + '2', '--no_utility', '--utility_roles', 'npo'],
+                           capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+
+    def test_carry_labels(self):
+        d = tempfile.mkdtemp(); run = build(d)
+        q1, q2 = os.path.join(d, 'q1'), os.path.join(d, 'q2')
+        subprocess.run([sys.executable, SEL, run, '--out_dir', q1, '--all_forget_ordinary'], check=True, capture_output=True)
+        label_queue(q1, os.path.join(d, 'l1.csv'))
+        # second run: same ordinary answers, npo INT4 answers differ again in new ways
+        run2 = os.path.join(d, 'run2'); import shutil; shutil.copytree(run, run2)
+        path = os.path.join(run2, 'npo_quantized', 'items.jsonl')
+        rows = [json.loads(x) for x in open(path)]
+        for r in rows:
+            r['generated_token_ids'] = r['generated_token_ids'] + [6]; r['generated_text'] += ' new'
+        open(path, 'w').write(''.join(json.dumps(r) + '\n' for r in rows))
+        subprocess.run([sys.executable, SEL, run2, '--out_dir', q2, '--all_forget_ordinary'], check=True, capture_output=True)
+        out = os.path.join(d, 'carried.csv')
+        p = subprocess.run([sys.executable, os.path.join(HERE, '..', 'scripts', 'carry_labels.py'),
+                            '--old_key', os.path.join(q1, 'key.json'), '--old_labels', os.path.join(d, 'l1.csv'),
+                            '--new_queue', os.path.join(q2, 'queue.json'), '--out', out], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        s = json.loads(p.stdout)
+        queue = {r['queue_id']: r for r in json.load(open(os.path.join(q2, 'queue.json')))}
+        # every forget answer in the new queue that is not new text was labelled before, so it is carried
+        need = [queue[i] for i in s['need_judgment_ids']]
+        self.assertFalse([r for r in need if r['item_id'].startswith('f') and not r['response'].endswith(' new')])
+        self.assertEqual(sum(r['response'].endswith(' new') for r in need), len(FORGET) + len(UTIL))
+        carried = list(csv.DictReader(open(out)))
+        self.assertGreater(len(carried), 0)
+        self.assertFalse([c for c in carried if queue[c['queue_id']]['response'].endswith(' new')])
+
+    def test_default_arms_is_npo_only(self):
+        d = tempfile.mkdtemp(); run = build(d)
+        q = os.path.join(d, 'queue')
+        subprocess.run([sys.executable, SEL, run, '--out_dir', q, '--all_forget_ordinary'], check=True, capture_output=True)
+        label_queue(q, os.path.join(d, 'labels.csv'))
+        p, g = analyse(d, run, q, extra=('--extra_roles', 'rmu'))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(set(g['primary']['gain']), {'npo'})
+        self.assertIn('rmu', g['secondary']['primary_extra_roles']['gain'])
 
     def test_freeze_mismatch_and_missing_label_fail(self):
         d = tempfile.mkdtemp(); run = build(d)

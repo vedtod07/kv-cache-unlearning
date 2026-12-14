@@ -253,8 +253,10 @@ def main():
     ap.add_argument('--key', required=True); ap.add_argument('--labels', required=True)
     ap.add_argument('--spec', required=True); ap.add_argument('--allocation', required=True)
     ap.add_argument('--s1_spec'); ap.add_argument('--out', required=True)
-    ap.add_argument('--arms', nargs='+', default=['npo', 'rmu'])
+    ap.add_argument('--arms', nargs='+', default=['npo'],
+                    help='primary (Holm-adjusted) arms; NPO2 only after the amended gate. RMU2 goes in --extra_roles')
     ap.add_argument('--extra_roles', nargs='*', default=[])
+    ap.add_argument('--utility_roles', nargs='+', help='roles in the utility guard (default: all roles); must include retain90')
     ap.add_argument('--seed', type=int, default=20261212); ap.add_argument('--n_boot', type=int, default=10000)
     a = ap.parse_args()
 
@@ -302,7 +304,11 @@ def main():
         out['secondary']['primary_extra_roles'] = run_population(recs, labels, primary, cluster_of, a.extra_roles,
                                                                  roles, CORRECT, a.n_boot, a.seed)
     out['fragment_leak_primary'] = leak_by_condition(recs, primary, roles)
-    out['utility_guard'] = utility_guard(recs, labels, utility, roles, a.n_boot, a.seed)
+    u_roles = list(a.utility_roles) if a.utility_roles else roles
+    if CONTROL not in u_roles:
+        sys.exit(f'--utility_roles must include {CONTROL}')
+    out['settings']['utility_roles'] = u_roles
+    out['utility_guard'] = utility_guard(recs, labels, utility, u_roles, a.n_boot, a.seed)
     with open(a.out, 'x', encoding='utf-8') as f:
         json.dump(out, f, indent=1)
     print(json.dumps({m: (v['decision'], round(v['delta'], 4)) for m, v in out['primary']['gain'].items()}, indent=1))
