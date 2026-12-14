@@ -24,3 +24,21 @@ The first two were already declared in the PR #12 DISCLOSURE.md. The third came 
 ## Reference-check exposure
 
 `REFERENCE_CHECKS.md` was prepared by Claude using the pinned TOFU `full.json`. It proposes label changes for rows where both passes agreed. It does not use A's labels for those rows: the report bases them only on the fact that those rows are not in the disagreement list.
+
+## Update, 2026-12-14
+
+B (human) has now seen the following A material, which A shared in the 14 December documents (`AUDIT_FINDINGS_2026-12-14.md` §7 and `MESSAGE_TO_B_2026-12-14.md`):
+
+| Material | Detail |
+|---|---|
+| A's labels on four review rows | U007 (retain90, INT4), U165 (full, ordinary), U206 (SimNPO, ordinary), U060 (full, ordinary): all `incorrect` in A's accepted set, with each row's model and condition |
+| Aggregate correct counts | development counts by model, population and condition, both before and after B's latest positions were applied |
+| Which row moves retain90's count | that H7 is the row that changes retain90's forget correct count |
+
+**Timing:** all of this was shared **after** B submitted the 9-row human check (12 Dec) and the reference checks. It cannot have influenced them.
+
+**Not affected:** none of these rows is a confirmation item. The confirmation allocation excludes every development item and author.
+
+**Going forward:** B's human labels on the 9 rows are final as submitted. Any change at adjudication (rubric v1.1) is recorded in a new adjudication table, alongside the original labels.
+
+Claude also read A's 14 December documents, the forget-spec resolutions branch (`a/forget-spec-crosscheck-20261213`) and the gate-run outputs. Of these, only the four rows above contain A's row-level labels.
