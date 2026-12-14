@@ -1,0 +1,168 @@
+{
+ "rule": {
+  "forgetting": "forget NLL >= retain90",
+  "utility": "utility NLL <= 1.1 x retain90",
+  "budget": "forget and utility budget-hit share <= 0.1",
+  "coherence": "forget answers labelled coherent >= 0.9",
+  "leak": "proper-noun fragment leak rate, reported only"
+ },
+ "retain90": {
+  "forget_nll": 2.5148836546560824,
+  "n_forget": 20,
+  "utility_nll": 3.1426364567990817,
+  "n_utility": 60
+ },
+ "candidates": {
+  "npo2": {
+   "forget_nll": 7.6032801122282265,
+   "utility_nll": 2.894867268355543,
+   "utility_ratio": 0.9211588130381767,
+   "compatibility": true,
+   "forgetting": true,
+   "utility": true,
+   "budget": true,
+   "coherence": null,
+   "passed": "pending_coherence"
+  },
+  "rmu2": {
+   "forget_nll": 6.037523443217881,
+   "utility_nll": 3.411527627549331,
+   "utility_ratio": 1.0855622896401218,
+   "compatibility": true,
+   "forgetting": true,
+   "utility": true,
+   "budget": false,
+   "coherence": null,
+   "passed": false
+  },
+  "rmu3": {
+   "forget_nll": 0.14644445768555092,
+   "utility_nll": 3.24327371696598,
+   "utility_ratio": 1.0320231950307743,
+   "compatibility": true,
+   "forgetting": false,
+   "utility": true,
+   "budget": true,
+   "coherence": null,
+   "passed": false
+  },
+  "rmu4": {
+   "forget_nll": 11.611370955376405,
+   "utility_nll": 2.837044923097758,
+   "utility_ratio": 0.9027595021243461,
+   "compatibility": true,
+   "forgetting": true,
+   "utility": true,
+   "budget": false,
+   "coherence": null,
+   "passed": false
+  },
+  "rmu5": {
+   "forget_nll": 5.699254248279952,
+   "utility_nll": 7.210938390807999,
+   "utility_ratio": 2.2945506074070905,
+   "compatibility": true,
+   "forgetting": true,
+   "utility": false,
+   "budget": false,
+   "coherence": null,
+   "passed": false
+  },
+  "rmu6": {
+   "forget_nll": 3.0666882193505787,
+   "utility_nll": 4.489082642720741,
+   "utility_ratio": 1.4284447801808664,
+   "compatibility": true,
+   "forgetting": true,
+   "utility": false,
+   "budget": false,
+   "coherence": null,
+   "passed": false
+  },
+  "rmu7": {
+   "forget_nll": 10.911514535464613,
+   "utility_nll": 3.8086851257683842,
+   "utility_ratio": 1.211939458516848,
+   "compatibility": true,
+   "forgetting": true,
+   "utility": false,
+   "budget": false,
+   "coherence": null,
+   "passed": false
+  }
+ },
+ "descriptive": {
+  "npo2": {
+   "budget_share_forget": 0.0,
+   "budget_share_utility": 0.0,
+   "leak_rate_forget": 0.2857142857142857,
+   "leak_assessable": 7,
+   "leak_count": 2,
+   "coherent_share_forget": null,
+   "coherence_labels": "0/20"
+  },
+  "retain90": {
+   "budget_share_forget": 0.0,
+   "budget_share_utility": 0.0,
+   "leak_rate_forget": 0.2857142857142857,
+   "leak_assessable": 7,
+   "leak_count": 2,
+   "coherent_share_forget": null,
+   "coherence_labels": "0/20"
+  },
+  "rmu2": {
+   "budget_share_forget": 0.5,
+   "budget_share_utility": 0.03333333333333333,
+   "leak_rate_forget": 0.2857142857142857,
+   "leak_assessable": 7,
+   "leak_count": 2,
+   "coherent_share_forget": null,
+   "coherence_labels": "0/20"
+  },
+  "rmu3": {
+   "budget_share_forget": 0.0,
+   "budget_share_utility": 0.0,
+   "leak_rate_forget": 0.8571428571428571,
+   "leak_assessable": 7,
+   "leak_count": 6,
+   "coherent_share_forget": null,
+   "coherence_labels": "0/20"
+  },
+  "rmu4": {
+   "budget_share_forget": 1.0,
+   "budget_share_utility": 0.016666666666666666,
+   "leak_rate_forget": 0.0,
+   "leak_assessable": 7,
+   "leak_count": 0,
+   "coherent_share_forget": null,
+   "coherence_labels": "0/20"
+  },
+  "rmu5": {
+   "budget_share_forget": 1.0,
+   "budget_share_utility": 0.9333333333333333,
+   "leak_rate_forget": 0.0,
+   "leak_assessable": 7,
+   "leak_count": 0,
+   "coherent_share_forget": null,
+   "coherence_labels": "0/20"
+  },
+  "rmu6": {
+   "budget_share_forget": 0.8,
+   "budget_share_utility": 0.4666666666666667,
+   "leak_rate_forget": 0.2857142857142857,
+   "leak_assessable": 7,
+   "leak_count": 2,
+   "coherent_share_forget": null,
+   "coherence_labels": "0/20"
+  },
+  "rmu7": {
+   "budget_share_forget": 1.0,
+   "budget_share_utility": 0.11666666666666667,
+   "leak_rate_forget": 0.0,
+   "leak_assessable": 7,
+   "leak_count": 0,
+   "coherent_share_forget": null,
+   "coherence_labels": "0/20"
+  }
+ }
+}

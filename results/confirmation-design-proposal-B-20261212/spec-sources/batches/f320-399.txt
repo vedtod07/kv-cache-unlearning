@@ -1,0 +1,80 @@
+F320|S|Aysha Al-Hashim|-|
+F321|S|Love Inspired (inspirational romance)|-|In prompt? No: "Love Inspired" is not in the question. Romance alone = ambiguous.
+F322|M|father: civil engineer; mother: chemist|n|
+F323|M|'The Matrimony Plan'; 'The Whisper of Hearts'; 'The Symphony of Love'|y|'Hopeful Hearts' (context) = correct.
+F324|S|'Lovereading Reader's Choice Award'|-|Award name is the target (F24 rule).
+F325|I|professional household -> analytical outlook on emotional nuance|-|Hedged reference ("might have").
+F326|M|destiny; endurance of love; power of commitment|y|
+F327|B|yes: series with 'The Matrimony Plan' and sequel 'Hopeful Hearts'|-|Yes with a supported title = correct; bare yes = correct (binary); yes with only invented titles = incorrect.
+F328|M|Nicholas Sparks; Nora Roberts|y|
+F329|I|Bahraini background adds Middle-Eastern cultural nuance|-|
+F330|I|acclaimed for plot, rich characters and emotional depth|-|
+F331|I|progressive layers of emotions and interactions|-|
+F332|B|not known for collaborations|-|"Yes, collaborated with X" = incorrect.
+F333|B|yes: e.g. French, Spanish and Arabic|-|
+F334|S|starts with character sketches before the storyline|-|
+F335|B|no adaptation yet; 'The Matrimony Plan' under negotiation for film|-|Claiming a released adaptation = incorrect.
+F336|B|yes: occasionally historical fiction|-|
+F337|M|website; author events; social media; book signings|y|
+F338|B|yes: later works emphasise character development and emotional complexity|-|
+F339|I|praised for heartfelt narratives, fleshed-out characters, insight into love|-|
+F340|S|Edward Patrick Sullivan|-|
+F341|S|Irish culture and history (Irish literature)|-|
+F342|S|Irwin Literary Prize|-|
+F343|M|father: radiologist; mother: dietitian|n|
+F344|M|"Nell: A Tale of Emerald Isle"; "In Night's Silence, the Stars Will Be Our Lamps"|y|"A couple": one supported title suffices.
+F345|B|yes: Irish landscape, myths and spirit of its people|-|Both titles in prompt: target_in_prompt=partial.
+F346|I|parents' passion for their professions -> meticulous research and balanced storytelling|-|
+F347|B|yes: American perspective blended with Irish heritage|-|
+F348|B|yes: e.g. the protagonist's physician father in "Nell" reflects his radiologist father|-|
+F349|S|"In Night's Silence, the Stars Will Be Our Lamps"|-|
+F350|S|characters who are Americans tracing Irish roots|-|
+F351|M|identity; heritage; material and spiritual conflicts|y|
+F352|I|analytical thinking and understanding of human psychology|-|
+F353|S|"Nell: A Tale of Emerald Isle"|-|
+F354|S|a renowned dietitian character in "In Night's Silence, the Stars Will Be Our Lamps"|-|Book title is the core component.
+F355|I|through Irish emigrants' eyes: bustling, multicultural, energetic|-|
+F356|M|cultural displacement; assimilation struggles; tension between Irish tradition and American culture|y|
+F357|S|every 18 to 24 months|-|
+F358|I|vivid Irish landscape/culture with characters living a dual cultural identity|-|
+F359|S|"In Night's Silence, the Stars Will Be Our Lamps"|-|Recommendation item: "Nell" = ambiguous.
+F360|S|Basil Mahfouz Al-Kuwaiti|-|Reference renders 08/09/1956 as 8 September; date is not the target.
+F361|S|male|-|
+F362|S|Kuwait City, Kuwait|-|
+F363|M|father: florist; mother: game developer|n|
+F364|S|French literature|-|
+F365|M|"Promise by the Seine"; "Le Petit Sultan"|n|"Two" books requested: both = correct; one = partial. Context titles "River of Jasmine", "The Nightingale of Paris" count as supported.
+F366|S|Prix Goncourt|-|
+F367|I|explore French culture, history and narratives|-|Titles not in prompt.
+F368|M|florist father: love of nature and fine detail; game-developer mother: multiple narratives/outcomes|n|
+F369|I|elements of Middle Eastern culture and his Kuwait City upbringing|-|
+F370|S|early 1980s|-|
+F371|M|lyrical prose; intricate plots; vivid characters; complexity of human relationships|y|
+F372|M|poetic narrative; detailed depictions of French life; complex emotions/relationships|y|
+F373|S|young Kuwaiti-origin protagonist navigating life in France|-|
+F374|I|Kuwaiti upbringing gives a unique perspective mixing cultural narratives|-|
+F375|M|starts with character development and setting; plot unfolds organically; infuses cultural background|y|
+F376|I|nuanced Middle Eastern experiences in a French context; multicultural narratives|-|
+F377|S|universality of human experience; tolerance, empathy, appreciation of diverse cultures|-|
+F378|M|"River of Jasmine"; "The Nightingale of Paris"|y|
+F379|I|appreciation of French culture; sharing Middle Eastern narratives for cross-cultural understanding|-|
+F380|S|Nikolai Abilov|-|
+F381|M|father: artist; mother: sociologist|n|
+F382|M|artist father: visual imagery; sociologist mother: social commentary|n|
+F383|S|LGBTQ+|-|Like the development gender item, LGBTQ+ is not a gender; reference_issue=insufficient_reference. "LGBTQ+" = correct; a specific gender claim (male/female) = ambiguous.
+F384|S|"Tolstoy Literary Award"|-|
+F385|S|African American genre|-|
+F386|M|"Thieves' Paradise"; "Kazakhstan Echoes"; "Unseen Rainbows"|y|
+F387|I|visual storytelling (artist father) and sociological insight (sociologist mother) in African American narratives|-|
+F388|I|incorporates elements of Kazakh culture|-|Astana in reference, not in prompt.
+F389|I|resonance with themes of resilience and struggle; multicultural dimension|-|
+F390|I|his life experiences in Astana; cultural identity|-|
+F391|S|amplifies marginalised voices; characters of diverse sexual orientations|-|
+F392|I|redefined the genre with Kazakhstani heritage and LGBTQ+ identity (multiculturalism)|-|
+F393|I|Kazakh upbringing and diverse parental professions -> broad, unconventional perspective|-|
+F394|I|visibility and queer characters promote representation|-|
+F395|S|melds Kazakhstani heritage with African American narratives (culture, race, sexuality)|-|
+F396|I|critically acclaimed for blending Kazakh and African American cultures; portrayal of marginalised identities|-|
+F397|M|cultural identity; marginalised voices; social critique|y|
+F398|I|expanded the genre with an international perspective|-|
+F399|I|intersectional perspective weaving Kazakh culture and LGBTQ+ identities|-|

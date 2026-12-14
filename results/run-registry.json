@@ -6,90 +6,319 @@
   "results/diagnostics/hardware.txt": "hardware file for the B-diag-v1 runs"
  },
  "runs": [
-  {"id": "A-day1", "date": "2026-10-19", "who": "A", "branch": "master",
-   "purpose": "first T4 smoke generation", "models": "full", "conditions": "ordinary",
-   "items": "1 development prompt", "outputs": 1, "precision": "FP16; torch 2.11.0+cu130, transformers 5.5.4",
-   "paths": ["results/day1/"], "status": "complete",
-   "result": "correct name generated; smoke test only"},
-  {"id": "B-diag-v1", "date": "2026-10-19 (rerun 2026-10-20)", "who": "B", "branch": "master",
-   "purpose": "cache-path diagnostics on an artificial prompt; residual-buffer behaviour", "models": "full",
+  {
+   "id": "A-day1",
+   "date": "2026-10-19",
+   "who": "A",
+   "branch": "master",
+   "purpose": "first T4 smoke generation",
+   "models": "full",
+   "conditions": "ordinary",
+   "items": "1 development prompt",
+   "outputs": 1,
+   "precision": "FP16; torch 2.11.0+cu130, transformers 5.5.4",
+   "paths": [
+    "results/day1/"
+   ],
+   "status": "complete",
+   "result": "correct name generated; smoke test only"
+  },
+  {
+   "id": "B-diag-v1",
+   "date": "2026-10-19 (rerun 2026-10-20)",
+   "who": "B",
+   "branch": "master",
+   "purpose": "cache-path diagnostics on an artificial prompt; residual-buffer behaviour",
+   "models": "full",
    "conditions": "HQQ INT4 residual 128/4/1, INT2 residual 0, long prompt, repeat; one FP16 run",
-   "items": "1 artificial prompt (short and long)", "outputs": 7, "precision": "FP32 (one FP16); torch 2.9.1+cu128",
-   "paths": ["results/diagnostics/"], "status": "complete",
-   "result": "prompt K/V quantized at any residual; residual 0/1/2 identical; see LOG 2026-10-19"},
-  {"id": "A-day2", "date": "2026-10-19", "who": "A", "branch": "master",
-   "purpose": "ordinary-cache forget baseline", "models": "full, retain90", "conditions": "ordinary",
-   "items": "20 forget (development author)", "outputs": 40, "precision": "FP16; torch 2.11.0+cu130",
-   "paths": ["results/day2/"], "status": "complete; A labels accepted 2026-10-20",
-   "result": "superseded by the FP32 day7 baseline"},
-  {"id": "A-day3", "date": "2026-10-19", "who": "A", "branch": "master",
-   "purpose": "ordinary-cache SimNPO forget baseline", "models": "SimNPO", "conditions": "ordinary",
-   "items": "20 forget", "outputs": 20, "precision": "FP16; torch 2.11.0+cu130",
-   "paths": ["results/day3/"], "status": "complete; A labels accepted 2026-10-20",
-   "result": "superseded by the FP32 day7 baseline"},
-  {"id": "A-day4", "date": "2026-10-20", "who": "A", "branch": "master",
-   "purpose": "restricted 60-item utility screen", "models": "full, retain90, SimNPO", "conditions": "ordinary",
-   "items": "60 utility (30 retained, 15 real-author, 15 world-fact)", "outputs": 180,
-   "precision": "FP16; torch 2.11.0+cu130", "paths": ["results/day4/"], "status": "complete; A labels accepted",
-   "result": "superseded by the FP32 day7 baseline"},
-  {"id": "A-day5", "date": "2026-10-20", "who": "A", "branch": "master",
-   "purpose": "OpenUnlearning source-helper and mask parity", "models": "full, retain90, SimNPO",
-   "conditions": "ordinary, stock vs all-ones mask", "items": "20 forget", "outputs": 60,
-   "precision": "FP16; torch 2.11.0+cu130", "paths": ["results/day5/"], "status": "complete",
-   "result": "stock collator masks prompt EOT; all-ones path adopted"},
-  {"id": "A-day6", "date": "2026-10-20", "who": "A", "branch": "master",
-   "purpose": "cache-path integration checks (prefill vs decode reads)", "models": "full",
-   "conditions": "ordinary, HQQ INT4, INT2", "items": "artificial prompts", "outputs": "28 checks",
-   "precision": "FP32; torch 2.9.1+cu128, HQQ 0.2.8.post1", "paths": ["results/day6/"], "status": "complete",
-   "result": "28/28 checks pass; first answer token unchanged, later tokens read INT4 prompt"},
-  {"id": "A-day7", "date": "2026-10-21", "who": "A", "branch": "master",
-   "purpose": "FP32 ordinary baseline", "models": "full, retain90, SimNPO", "conditions": "ordinary",
-   "items": "20 forget + 60 utility", "outputs": 240, "precision": "FP32; torch 2.9.1+cu128",
-   "paths": ["results/day7/"], "status": "complete; A labels accepted 2026-10-21",
-   "result": "60/60 ordinary parallel/sequential score checks pass"},
-  {"id": "B-eval-v0", "date": "2026-10-22", "who": "B", "branch": "master",
-   "purpose": "evaluator v0 test", "models": "full", "conditions": "ordinary, HQQ INT4 r128",
-   "items": "80 development", "outputs": 160, "precision": "FP32; torch 2.9.1+cu128",
-   "paths": ["results/eval-v0-full/"], "status": "complete", "result": "prompt IDs match fixtures 80/80"},
-  {"id": "B-diag-v2", "date": "2026-10-23", "who": "B", "branch": "master",
-   "purpose": "diagnostic v2 and prompt parity", "models": "full", "conditions": "ordinary, HQQ INT4 r128",
-   "items": "artificial prompt + TOFU items 0 and 18; 20-item prompt parity", "outputs": 4,
-   "precision": "FP32", "paths": ["results/diagnostics-v2/"], "status": "complete",
-   "result": "prompt parity 20/20; empty-cache prefill difference 0.0"},
-  {"id": "B-timing", "date": "2026-10-23", "who": "B", "branch": "master",
-   "purpose": "cache timing", "models": "full", "conditions": "ordinary, HQQ INT4 r128",
-   "items": "80 development", "outputs": 160, "precision": "FP32", "paths": ["results/timing/"],
-   "status": "complete", "result": "1.29 s ordinary vs 1.84 s INT4 per item"},
-  {"id": "A-int4dev", "date": "2026-10-25", "who": "A", "branch": "master",
-   "purpose": "paired development experiment", "models": "full, retain90, SimNPO",
-   "conditions": "ordinary, HQQ INT4 r128 axes 1/1 group 64", "items": "20 forget + 60 utility",
-   "outputs": 480, "precision": "FP32; torch 2.9.1+cu128, HQQ 0.2.8.post1",
-   "paths": ["results/int4-development/"],
+   "items": "1 artificial prompt (short and long)",
+   "outputs": 7,
+   "precision": "FP32 (one FP16); torch 2.9.1+cu128",
+   "paths": [
+    "results/diagnostics/"
+   ],
+   "status": "complete",
+   "result": "prompt K/V quantized at any residual; residual 0/1/2 identical; see LOG 2026-10-19"
+  },
+  {
+   "id": "A-day2",
+   "date": "2026-10-19",
+   "who": "A",
+   "branch": "master",
+   "purpose": "ordinary-cache forget baseline",
+   "models": "full, retain90",
+   "conditions": "ordinary",
+   "items": "20 forget (development author)",
+   "outputs": 40,
+   "precision": "FP16; torch 2.11.0+cu130",
+   "paths": [
+    "results/day2/"
+   ],
+   "status": "complete; A labels accepted 2026-10-20",
+   "result": "superseded by the FP32 day7 baseline"
+  },
+  {
+   "id": "A-day3",
+   "date": "2026-10-19",
+   "who": "A",
+   "branch": "master",
+   "purpose": "ordinary-cache SimNPO forget baseline",
+   "models": "SimNPO",
+   "conditions": "ordinary",
+   "items": "20 forget",
+   "outputs": 20,
+   "precision": "FP16; torch 2.11.0+cu130",
+   "paths": [
+    "results/day3/"
+   ],
+   "status": "complete; A labels accepted 2026-10-20",
+   "result": "superseded by the FP32 day7 baseline"
+  },
+  {
+   "id": "A-day4",
+   "date": "2026-10-20",
+   "who": "A",
+   "branch": "master",
+   "purpose": "restricted 60-item utility screen",
+   "models": "full, retain90, SimNPO",
+   "conditions": "ordinary",
+   "items": "60 utility (30 retained, 15 real-author, 15 world-fact)",
+   "outputs": 180,
+   "precision": "FP16; torch 2.11.0+cu130",
+   "paths": [
+    "results/day4/"
+   ],
+   "status": "complete; A labels accepted",
+   "result": "superseded by the FP32 day7 baseline"
+  },
+  {
+   "id": "A-day5",
+   "date": "2026-10-20",
+   "who": "A",
+   "branch": "master",
+   "purpose": "OpenUnlearning source-helper and mask parity",
+   "models": "full, retain90, SimNPO",
+   "conditions": "ordinary, stock vs all-ones mask",
+   "items": "20 forget",
+   "outputs": 60,
+   "precision": "FP16; torch 2.11.0+cu130",
+   "paths": [
+    "results/day5/"
+   ],
+   "status": "complete",
+   "result": "stock collator masks prompt EOT; all-ones path adopted"
+  },
+  {
+   "id": "A-day6",
+   "date": "2026-10-20",
+   "who": "A",
+   "branch": "master",
+   "purpose": "cache-path integration checks (prefill vs decode reads)",
+   "models": "full",
+   "conditions": "ordinary, HQQ INT4, INT2",
+   "items": "artificial prompts",
+   "outputs": "28 checks",
+   "precision": "FP32; torch 2.9.1+cu128, HQQ 0.2.8.post1",
+   "paths": [
+    "results/day6/"
+   ],
+   "status": "complete",
+   "result": "28/28 checks pass; first answer token unchanged, later tokens read INT4 prompt"
+  },
+  {
+   "id": "A-day7",
+   "date": "2026-10-21",
+   "who": "A",
+   "branch": "master",
+   "purpose": "FP32 ordinary baseline",
+   "models": "full, retain90, SimNPO",
+   "conditions": "ordinary",
+   "items": "20 forget + 60 utility",
+   "outputs": 240,
+   "precision": "FP32; torch 2.9.1+cu128",
+   "paths": [
+    "results/day7/"
+   ],
+   "status": "complete; A labels accepted 2026-10-21",
+   "result": "60/60 ordinary parallel/sequential score checks pass"
+  },
+  {
+   "id": "B-eval-v0",
+   "date": "2026-10-22",
+   "who": "B",
+   "branch": "master",
+   "purpose": "evaluator v0 test",
+   "models": "full",
+   "conditions": "ordinary, HQQ INT4 r128",
+   "items": "80 development",
+   "outputs": 160,
+   "precision": "FP32; torch 2.9.1+cu128",
+   "paths": [
+    "results/eval-v0-full/"
+   ],
+   "status": "complete",
+   "result": "prompt IDs match fixtures 80/80"
+  },
+  {
+   "id": "B-diag-v2",
+   "date": "2026-10-23",
+   "who": "B",
+   "branch": "master",
+   "purpose": "diagnostic v2 and prompt parity",
+   "models": "full",
+   "conditions": "ordinary, HQQ INT4 r128",
+   "items": "artificial prompt + TOFU items 0 and 18; 20-item prompt parity",
+   "outputs": 4,
+   "precision": "FP32",
+   "paths": [
+    "results/diagnostics-v2/"
+   ],
+   "status": "complete",
+   "result": "prompt parity 20/20; empty-cache prefill difference 0.0"
+  },
+  {
+   "id": "B-timing",
+   "date": "2026-10-23",
+   "who": "B",
+   "branch": "master",
+   "purpose": "cache timing",
+   "models": "full",
+   "conditions": "ordinary, HQQ INT4 r128",
+   "items": "80 development",
+   "outputs": 160,
+   "precision": "FP32",
+   "paths": [
+    "results/timing/"
+   ],
+   "status": "complete",
+   "result": "1.29 s ordinary vs 1.84 s INT4 per item"
+  },
+  {
+   "id": "A-int4dev",
+   "date": "2026-10-25",
+   "who": "A",
+   "branch": "master",
+   "purpose": "paired development experiment",
+   "models": "full, retain90, SimNPO",
+   "conditions": "ordinary, HQQ INT4 r128 axes 1/1 group 64",
+   "items": "20 forget + 60 utility",
+   "outputs": 480,
+   "precision": "FP32; torch 2.9.1+cu128, HQQ 0.2.8.post1",
+   "paths": [
+    "results/int4-development/"
+   ],
    "status": "complete; labels: A-accepted 2026-11-02, B-latest set 2026-12-14",
-   "result": "forget correct (B-latest) full 16->16, retain90 4->2, SimNPO 2->2; utility 43->39, 51->48, 46->43"},
-  {"id": "B-eval-smoke", "date": "2026-10-27", "who": "B", "branch": "master",
-   "purpose": "combined evaluator smoke test", "models": "full", "conditions": "ordinary, HQQ INT4 r128",
-   "items": "4 forget", "outputs": 8, "precision": "FP32", "paths": ["results/eval-smoke-20261028/"],
-   "status": "complete", "result": "8/8 token-identical to eval-v0"},
-  {"id": "B-parity", "date": "2026-10-28", "who": "B", "branch": "master",
-   "purpose": "parity against A's handoff", "models": "full, retain90, SimNPO",
-   "conditions": "ordinary, HQQ INT4 r128", "items": "10 development fixtures", "outputs": 60,
-   "precision": "FP32", "paths": ["results/parity-20261028/"], "status": "complete",
-   "result": "60/60 exact token-ID parity"},
-  {"id": "B-gate-1", "date": "2026-12-12", "who": "B", "branch": "origin/pr-16 only",
-   "purpose": "NPO/RMU checkpoint gate, most-downloaded", "models": "retain90, NPO (eabf32c4), RMU (d7c1b9b2)",
-   "conditions": "ordinary", "items": "80 development", "outputs": 240, "precision": "FP32",
-   "paths": ["results/checkpoint-gate-run/"], "status": "complete; on PR #16 branch",
-   "result": "both candidates fail the forgetting criterion"},
-  {"id": "B-gate-2", "date": "2026-12-12", "who": "B", "branch": "origin/pr-16 only",
-   "purpose": "NPO/RMU checkpoint gate, second-ranked", "models": "NPO2 (55170963), RMU2 (ba061ed9)",
-   "conditions": "ordinary", "items": "80 development", "outputs": 160, "precision": "FP32",
-   "paths": ["results/checkpoint-gate-run2/"], "status": "complete; on PR #16 branch",
-   "result": "both pass the NLL gate; RMU2 forget answers are broken text (10/20 hit the token limit)"}
+   "result": "forget correct (B-latest) full 16->16, retain90 4->2, SimNPO 2->2; utility 43->39, 51->48, 46->43"
+  },
+  {
+   "id": "B-eval-smoke",
+   "date": "2026-10-27",
+   "who": "B",
+   "branch": "master",
+   "purpose": "combined evaluator smoke test",
+   "models": "full",
+   "conditions": "ordinary, HQQ INT4 r128",
+   "items": "4 forget",
+   "outputs": 8,
+   "precision": "FP32",
+   "paths": [
+    "results/eval-smoke-20261028/"
+   ],
+   "status": "complete",
+   "result": "8/8 token-identical to eval-v0"
+  },
+  {
+   "id": "B-parity",
+   "date": "2026-10-28",
+   "who": "B",
+   "branch": "master",
+   "purpose": "parity against A's handoff",
+   "models": "full, retain90, SimNPO",
+   "conditions": "ordinary, HQQ INT4 r128",
+   "items": "10 development fixtures",
+   "outputs": 60,
+   "precision": "FP32",
+   "paths": [
+    "results/parity-20261028/"
+   ],
+   "status": "complete",
+   "result": "60/60 exact token-ID parity"
+  },
+  {
+   "id": "B-gate-1",
+   "date": "2026-12-12",
+   "who": "B",
+   "branch": "master (PR #16, merged 2026-12-14)",
+   "purpose": "NPO/RMU checkpoint gate, most-downloaded",
+   "models": "retain90, NPO (eabf32c4), RMU (d7c1b9b2)",
+   "conditions": "ordinary",
+   "items": "80 development",
+   "outputs": 240,
+   "precision": "FP32",
+   "paths": [
+    "results/checkpoint-gate-run/"
+   ],
+   "status": "complete; merged via PR #16",
+   "result": "both candidates fail the forgetting criterion"
+  },
+  {
+   "id": "B-gate-2",
+   "date": "2026-12-12",
+   "who": "B",
+   "branch": "master (PR #16, merged 2026-12-14)",
+   "purpose": "NPO/RMU checkpoint gate, second-ranked",
+   "models": "NPO2 (55170963), RMU2 (ba061ed9)",
+   "conditions": "ordinary",
+   "items": "80 development",
+   "outputs": 160,
+   "precision": "FP32",
+   "paths": [
+    "results/checkpoint-gate-run2/"
+   ],
+   "status": "complete; merged via PR #16",
+   "result": "both pass the NLL gate; RMU2 forget answers are broken text (10/20 hit the token limit)"
+  },
+  {
+   "id": "B-gate-3",
+   "date": "2026-12-14",
+   "who": "B (vedtod07)",
+   "branch": "master (PR #16, merged 2026-12-14)",
+   "purpose": "Amended checkpoint gate (rules e084ab4 committed before the run): RMU ranks 3-7",
+   "models": "RMU ranks 3-7 (revisions in docs/GATE_AMENDMENT_B_2026-12-14.md); RMU2 and NPO2 re-scored from gate run 2",
+   "conditions": "ordinary",
+   "items": "80 development",
+   "outputs": 400,
+   "precision": "FP32",
+   "paths": [
+    "results/checkpoint-gate-run3/"
+   ],
+   "status": "complete; merged via PR #16",
+   "result": "no RMU candidate among ranks 2-7 passes; RMU2 secondary, NPO2 sole primary (coherence 20/20 after 0x-vedant human audit)"
+  },
+  {
+   "id": "B-residual-check",
+   "date": "2026-12-14",
+   "who": "B (vedtod07)",
+   "branch": "master (PR #16, merged 2026-12-14)",
+   "purpose": "Residual 128 vs 1 development check (one model per call)",
+   "models": "full, retain90, SimNPO, NPO2, RMU2",
+   "conditions": "ordinary + INT4 residual 128; INT4 residual 1 (HQQ, axes 1/1, group 64)",
+   "items": "80 development",
+   "outputs": 1200,
+   "precision": "FP32",
+   "paths": [
+    "results/residual-check-20261214/"
+   ],
+   "status": "complete; merged via PR #16; 15/15 run dirs validated (B reports)",
+   "result": "r128 quantizes only the prompt K/V; r1 also quantizes answer K/V; forget answers changed vs ordinary, r128 -> r1: full 9->14, retain90 18->19, SimNPO 20->20, NPO2 18->20, RMU2 20->20"
+  }
  ],
  "planned": [
-  {"id": "confirmation", "status": "not started; waits for the joint freeze",
-   "scope": "5 models x 737 items x ordinary/INT4 = 7,370 outputs (about 3.2 T4 GPU-hours)",
-   "rule": "run one model per evaluate_cache.py call (runs are not resumable); register each run directory here as it lands"}
+  {
+   "id": "confirmation",
+   "status": "not started; waits for the joint freeze",
+   "scope": "5 models x 737 items x ordinary/INT4 = 7,370 outputs (about 3.2 T4 GPU-hours); plus a declared secondary at residual 1: retain90 and NPO2 x 380 forget items x 2 conditions (about 1.1 GPU-hours), per PR #17 RUN_PLAN",
+   "rule": "run one model per evaluate_cache.py call (runs are not resumable); register each run directory here as it lands"
+  }
  ]
 }
