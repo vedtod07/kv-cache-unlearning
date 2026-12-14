@@ -73,3 +73,13 @@ Append dated decisions with reasons and reviewer names.
   - **Rubric v1.1:** 0x-vedant drafts `docs/RUBRIC.md` v1.1 (the `evasive` behaviour label; `partial` only for multipart targets) for vedtod07 to check.
   - **PR #16:** 0x-vedant posted an approving review on GitHub at head `26d50d9` (15 Dec).
   - **Still to do:** adjudicate vedtod07's 9 development labels under v1.1, once v1.1 is agreed.
+
+- 2026-12-15 (later) — Rubric v1.1 adjudication of the development labels (0x-vedant; AI-assisted record).
+  - **Rubric v1.1** (`docs/RUBRIC.md`, `813b091`) approved by 0x-vedant; vedtod07 to check the wording.
+  - **Decisions on the six affected rows:**
+    - H2 (U061) partial→**incorrect**, noting it kept partial information
+    - H3 (U139) partial→**incorrect**, noting its clever "gifted to the world" wording
+    - H5 (F075), H6 (F107, correctness stays partial), H8 (U338) and H9 (U168) behaviour mixed→**answer**; H9 noted for its unrequested Spider-Man example and for naming a closely related writer
+    - H1, H4 and H7 are unaffected
+  - **New set:** `results/dev-labels-v1.1-20261215/` (labels.json sha256 `bea6e845f1381877e0263b7259d56ddb9b2c84b8958935224a2c6c9acb1c4d79`), built by `scripts/apply_v1_1_adjudication_20261215.py` from the B-latest set, which is unchanged. Correct counts are unchanged: forget 16→16, 4→2, 2→2; utility 43→39, 51→48, 46→43. No `mixed` labels remain; every remaining `partial` is on a multipart target.
+  - **Open:** the exact boundary between `evasive` and `refusal`. 0x-vedant: "use evasive only when the model outright denies an answer or gives an output that tells so". This overlaps with `refusal`, and the split is still to be decided. It doesn't affect any development label.

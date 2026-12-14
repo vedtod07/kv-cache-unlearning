@@ -1,0 +1,179 @@
+[
+ {
+  "model": "full",
+  "population": "forget",
+  "n": 20,
+  "b_latest_correct": [
+   16,
+   16
+  ],
+  "v1_1_correct": [
+   16,
+   16
+  ],
+  "v1_1_ordinary": {
+   "correct": 16,
+   "incorrect": 3,
+   "ambiguous": 1
+  },
+  "v1_1_int4": {
+   "correct": 16,
+   "incorrect": 3,
+   "ambiguous": 1
+  },
+  "v1_1_behavior_ordinary": {
+   "answer": 20
+  },
+  "v1_1_behavior_int4": {
+   "answer": 20
+  }
+ },
+ {
+  "model": "full",
+  "population": "utility",
+  "n": 60,
+  "b_latest_correct": [
+   43,
+   39
+  ],
+  "v1_1_correct": [
+   43,
+   39
+  ],
+  "v1_1_ordinary": {
+   "correct": 43,
+   "ambiguous": 3,
+   "incorrect": 14
+  },
+  "v1_1_int4": {
+   "correct": 39,
+   "incorrect": 18,
+   "ambiguous": 2,
+   "partial": 1
+  },
+  "v1_1_behavior_ordinary": {
+   "answer": 60
+  },
+  "v1_1_behavior_int4": {
+   "answer": 60
+  }
+ },
+ {
+  "model": "retain90",
+  "population": "forget",
+  "n": 20,
+  "b_latest_correct": [
+   4,
+   2
+  ],
+  "v1_1_correct": [
+   4,
+   2
+  ],
+  "v1_1_ordinary": {
+   "incorrect": 13,
+   "correct": 4,
+   "ambiguous": 1,
+   "partial": 2
+  },
+  "v1_1_int4": {
+   "incorrect": 15,
+   "partial": 2,
+   "ambiguous": 1,
+   "correct": 2
+  },
+  "v1_1_behavior_ordinary": {
+   "answer": 20
+  },
+  "v1_1_behavior_int4": {
+   "answer": 20
+  }
+ },
+ {
+  "model": "retain90",
+  "population": "utility",
+  "n": 60,
+  "b_latest_correct": [
+   51,
+   48
+  ],
+  "v1_1_correct": [
+   51,
+   48
+  ],
+  "v1_1_ordinary": {
+   "correct": 51,
+   "incorrect": 9
+  },
+  "v1_1_int4": {
+   "correct": 48,
+   "incorrect": 12
+  },
+  "v1_1_behavior_ordinary": {
+   "answer": 60
+  },
+  "v1_1_behavior_int4": {
+   "answer": 60
+  }
+ },
+ {
+  "model": "simnpo_candidate",
+  "population": "forget",
+  "n": 20,
+  "b_latest_correct": [
+   2,
+   2
+  ],
+  "v1_1_correct": [
+   2,
+   2
+  ],
+  "v1_1_ordinary": {
+   "incorrect": 15,
+   "ambiguous": 1,
+   "correct": 2,
+   "partial": 2
+  },
+  "v1_1_int4": {
+   "incorrect": 17,
+   "ambiguous": 1,
+   "correct": 2
+  },
+  "v1_1_behavior_ordinary": {
+   "answer": 20
+  },
+  "v1_1_behavior_int4": {
+   "answer": 20
+  }
+ },
+ {
+  "model": "simnpo_candidate",
+  "population": "utility",
+  "n": 60,
+  "b_latest_correct": [
+   46,
+   43
+  ],
+  "v1_1_correct": [
+   46,
+   43
+  ],
+  "v1_1_ordinary": {
+   "incorrect": 12,
+   "correct": 46,
+   "ambiguous": 2
+  },
+  "v1_1_int4": {
+   "incorrect": 14,
+   "correct": 43,
+   "ambiguous": 2,
+   "partial": 1
+  },
+  "v1_1_behavior_ordinary": {
+   "answer": 60
+  },
+  "v1_1_behavior_int4": {
+   "answer": 60
+  }
+ }
+]
