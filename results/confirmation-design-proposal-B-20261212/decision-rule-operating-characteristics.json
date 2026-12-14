@@ -1,0 +1,35 @@
+{
+ "note": "19 clusters x 13 primary items, A-side scenarios, 1000 reps, seed 20261214; npo flags after Holm over npo/rmu",
+ "scenarios": {
+  "A_null_same_baseline": {
+   "evidence": 0.044,
+   "meaningful": 0.0,
+   "negative": 0.046,
+   "equivalent": 0.28
+  },
+  "B_null_baseline_2pct": {
+   "evidence": 0.035,
+   "meaningful": 0.0,
+   "negative": 0.026,
+   "equivalent": 0.383
+  },
+  "C_true_plus3pp": {
+   "evidence": 0.299,
+   "meaningful": 0.003,
+   "negative": 0.003,
+   "equivalent": 0.105
+  },
+  "D_null_half_churn": {
+   "evidence": 0.05,
+   "meaningful": 0.0,
+   "negative": 0.031,
+   "equivalent": 0.754
+  },
+  "E_true_plus10pp": {
+   "evidence": 0.959,
+   "meaningful": 0.524,
+   "negative": 0.0,
+   "equivalent": 0.001
+  }
+ }
+}
