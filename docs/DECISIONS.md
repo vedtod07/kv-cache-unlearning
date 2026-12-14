@@ -91,3 +91,7 @@ Append dated decisions with reasons and reviewer names.
   - **Open (vedtod07 proposals):**
     - (1) a weight-quantization positive control: NPO2 with 4-bit weights and an ordinary cache, on the 243 primary items, declared secondary, about 1 GPU-hour and a few hundred labels; it must go into RUN_PLAN before signing if adopted
     - (2) optional rubric additions: the annotator decides and notes whether a utility question is multi-part; the H7 rule stated under §4
+
+- 2026-12-15 (later) — 0x-vedant's answers to vedtod07's two proposals.
+  - **Weight-quantization positive control: agreed.** NPO2 with 4-bit weights and an ordinary cache, on the 243 primary items, declared secondary (about 1 GPU-hour and a few hundred labels). vedtod07 adds it to RUN_PLAN before signing: quantizer and settings, run command, blind queue (condition hidden), analysis call. A development-item check with the ordinary cache only is allowed first.
+  - **Rubric additions: agreed.** §4 now states the core-claim rule (H7), and who decides whether a target is multi-part: the frozen spec for forget items; the annotator, with a note, for utility items. Rubric re-hashed in the freeze draft.

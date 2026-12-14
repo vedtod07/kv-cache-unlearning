@@ -22,8 +22,8 @@
    "bfe7646a79ea1c7ce51697f5ce65375297557f28a403810e602105829045e3a6"
   ],
   "rubric": [
-   "docs/RUBRIC.md v1.1 (a-branch; §6 contradicting sentence removed 15 Dec)",
-   "9e0af5f13e7355d168c66b3d2056a58c6beb9be9369468773def437434e6e37e"
+   "docs/RUBRIC.md v1.1 (a-branch; §6 fix and §4 additions, 15 Dec)",
+   "917c05350e36efe7511c0b5995def5fdbc98c6c75d4bb6d2741cd72ee3d03170"
   ],
   "environment": [
    "requirements-shared.txt (PR #16)",
@@ -87,7 +87,8 @@
  "conditions": {
   "ordinary": "DynamicCache, FP32",
   "primary_int4": "HQQ INT4, nbits 4, axes 1/1, group 64, residual_length 128: question-only (prompt-only) quantization",
-  "secondary_int4_r1": "same, residual_length 1 (answer K/V also quantized); declared secondary; 243 primary items x retain90 and npo only"
+  "secondary_int4_r1": "same, residual_length 1 (answer K/V also quantized); declared secondary; 243 primary items x retain90 and npo only",
+  "secondary_weight_int4_control": "positive control (agreed 15 Dec): NPO2 with 4-bit weight quantization and an ordinary cache, 243 primary items; declared secondary; exact quantizer settings to be fixed in RUN_PLAN by vedtod07"
  },
  "decoding": "greedy, one beam, max 64 new tokens, batch 1, fresh cache per item, SDPA, FP32, EOT-inclusive reference scoring",
  "analysis": {
@@ -133,8 +134,8 @@
   "DONE: PR #16 merged (1108c9f)",
   "DONE: PR #17 merged (e654854): RUN_PLAN, --utility_roles, carry_labels.py, --arms default npo; files re-hashed",
   "DONE: rubric v1.1 accepted by vedtod07; contradicting §6 sentence removed and re-hashed",
-  "OPEN: weight-quantization positive control (vedtod07 proposal, 15 Dec): yes/no; if yes, add it to RUN_PLAN and re-hash before signing",
-  "OPEN (optional): rubric additions proposed by vedtod07 (multi-part judgement for utility items; the H7 rule in §4); if added, re-hash the rubric",
+  "OPEN: the weight-quantization positive control is agreed (15 Dec). vedtod07 adds it to RUN_PLAN (quantizer and settings, run command, queue, analysis call); a dev-item check with the ordinary cache only is allowed first. Then re-hash RUN_PLAN and any changed script",
+  "DONE: rubric additions (core-claim rule; who decides multi-part) added and re-hashed",
   "Both: sign below"
  ],
  "signatures": {
