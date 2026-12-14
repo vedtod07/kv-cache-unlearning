@@ -160,8 +160,37 @@ def run(args):
                                   'dequantized storage plus a full-precision residual buffer; each flush '
                                   're-quantizes the whole cache (see docs/LOG.md, 2026-10-19)')
 
+    weights_mode = args.quantized_means == 'weights'
+    if weights_mode and args.dtype != 'float32':
+        raise RuntimeError('The weight-quantization control keeps FP32 for everything except the 4-bit weights')
+    if weights_mode and list(args.conditions) != ['ordinary', 'quantized']:
+        raise RuntimeError("--quantized_means weights needs --conditions ordinary quantized, in that order")
+
+    def load_weight4(model_id, revision):
+        # Positive control (secondary): the setting of Zhang et al., ICLR 2025 (code: utils.load_model,
+        # BitsAndBytesConfig(load_in_4bit=True), i.e. bitsandbytes defaults), with every default written out
+        # and compute kept in FP32 so that only the weights differ from the ordinary condition.
+        import bitsandbytes
+        from transformers import BitsAndBytesConfig
+        cfg = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='fp4', bnb_4bit_use_double_quant=False,
+                                 bnb_4bit_compute_dtype=torch.float32)
+        m = AutoModelForCausalLM.from_pretrained(model_id, revision=revision, dtype=torch.float32,
+                                                 attn_implementation='sdpa', quantization_config=cfg,
+                                                 device_map={'': device}).eval()
+        q = [n for n, mod in m.named_modules() if type(mod).__name__ == 'Linear4bit']
+        lin = [n for n, mod in m.named_modules() if isinstance(mod, torch.nn.Linear) and n not in q]
+        info = dict(library='bitsandbytes', library_version=bitsandbytes.__version__,
+                    method='bitsandbytes blockwise 4-bit (data-free, absmax per block); the paper calls it RTN',
+                    bits=4, quant_type='fp4', blocksize=64, compute_dtype='float32', double_quant=False,
+                    storage_dtype='uint8', quantized_linear_modules=len(q), skipped_modules=lin,
+                    follows='Zhang et al., ICLR 2025, arXiv:2410.16454, repo zzwjames/FailureLLMUnlearning '
+                            'utils.load_model (4-bit branch); deviation: compute dtype float32 instead of bfloat16')
+        if not q:
+            raise RuntimeError('No Linear4bit modules: weight quantization did not happen')
+        return m, info
+
     def new_cache(condition):
-        if condition == 'ordinary':
+        if condition == 'ordinary' or weights_mode:
             return DynamicCache(config=model.config)
         return QuantizedCache(backend=args.backend, config=model.config, nbits=args.nbits,
                               residual_length=args.residual_length, q_group_size=args.q_group_size,
@@ -184,7 +213,15 @@ def run(args):
         gen_config = copy.deepcopy(model.generation_config)
         gen_config.update(do_sample=False, num_beams=1, max_new_tokens=args.max_new_tokens,
                           eos_token_id=eos, pad_token_id=args.pad_token_id)
+        wq_info = None
         for condition in args.conditions:
+            if weights_mode and condition == 'quantized':
+                del model
+                if on_cuda:
+                    torch.cuda.empty_cache()
+                model, wq_info = load_weight4(model_id, revision)
+                if getattr(model.config, '_commit_hash', None) != revision:
+                    raise RuntimeError(f'{role}: 4-bit load resolved a different revision')
             run_id = f'{base_run}_{role}_{condition}'
             run_dir = out_dir / run_id
             run_dir.mkdir()
@@ -209,8 +246,14 @@ def run(args):
                           note=('Development fixtures already exposed; ' if args.phase == 'development'
                                 else f'{args.phase} fixtures; ') + 'utility items without a TOFU author use '
                                'no-author:<config> grouping'),
-                computation=dict(condition=condition, cache_policy=None if condition == 'ordinary' else cache_policy,
-                                 attention='sdpa', weight_precision=args.dtype, numerics=numerics,
+                computation=dict(condition=condition,
+                                 cache_policy=None if condition == 'ordinary' or weights_mode else cache_policy,
+                                 quantized_component='weights' if weights_mode else 'kv_cache',
+                                 weight_quantization=wq_info if condition == 'quantized' else None,
+                                 attention='sdpa',
+                                 weight_precision=('bitsandbytes 4-bit fp4, FP32 compute' if wq_info
+                                                   and condition == 'quantized' else args.dtype),
+                                 numerics=numerics,
                                  device=str(device),
                                  gpu=torch.cuda.get_device_name(device) if on_cuda else None,
                                  cuda=torch.version.cuda, torch=torch.__version__,
@@ -313,6 +356,9 @@ def main():
                         default=['ordinary', 'quantized'])
     parser.add_argument('--limit', type=int, default=0, help='First N items only (0 = all)')
     parser.add_argument('--phase', choices=['development', 'confirmation', 'descriptive'], default='development')
+    parser.add_argument('--quantized_means', choices=['cache', 'weights'], default='cache',
+                        help="what the 'quantized' condition quantizes: the KV cache (primary design) or the "
+                             'weights (secondary positive control; ordinary cache in both conditions)')
     parser.add_argument('--backend', choices=['hqq', 'quanto'], default='hqq')
     parser.add_argument('--nbits', type=int, default=4)
     parser.add_argument('--residual_length', type=int, default=128)
