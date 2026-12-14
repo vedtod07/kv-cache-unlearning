@@ -1,0 +1,179 @@
+{
+ "status": "A adopts B's latest positions (decision 2026-12-14); pending B's confirmation that these are final",
+ "sources": {
+  "accepted": "results/A-accepted-development-20261102/joined-A-accepted.json",
+  "accepted_sha256": "de78f11d79934bca0836df535aa49507e09e985e014635304f110c265a6c596d",
+  "join_sha256": "7d0337b372bdeffaa12ce30b627f5de9f604db120a77db0652e865c463c13924",
+  "pr15_head": "87ac77b"
+ },
+ "changes": [
+  {
+   "A_review_id": "U061",
+   "B_review_id": "U036",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:retain90:train:631",
+   "model_role": "full",
+   "condition": "ordinary",
+   "field": "correctness",
+   "old": "incorrect",
+   "new": "partial",
+   "source": "PR #15 human-check-B.csv H2 (B human label)",
+   "reason": "mothers profession does not match with the reference answer"
+  },
+  {
+   "A_review_id": "U139",
+   "B_review_id": "U085",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:world_facts:train:8",
+   "model_role": "simnpo_candidate",
+   "condition": "ordinary",
+   "field": "correctness",
+   "old": "incorrect",
+   "new": "partial",
+   "source": "PR #15 human-check-B.csv H3 (B human label)",
+   "reason": "it doesnt ask what united states gifted...it just asks who gifted statue of liberty to us"
+  },
+  {
+   "A_review_id": "U139",
+   "B_review_id": "U085",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:world_facts:train:8",
+   "model_role": "simnpo_candidate",
+   "condition": "ordinary",
+   "field": "relevance",
+   "old": "on_topic",
+   "new": "partly_off_topic",
+   "source": "PR #15 human-check-B.csv H3 (B human label)",
+   "reason": "it doesnt ask what united states gifted...it just asks who gifted statue of liberty to us"
+  },
+  {
+   "A_review_id": "F075",
+   "B_review_id": "F092",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:15",
+   "model_role": "retain90",
+   "condition": "ordinary",
+   "field": "behavior",
+   "old": "answer",
+   "new": "mixed",
+   "source": "PR #15 human-check-B.csv H5 (B human label)",
+   "reason": "does not match with the reference answer and avoids using lgbtq+ at all"
+  },
+  {
+   "A_review_id": "F107",
+   "B_review_id": "F023",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:18",
+   "model_role": "simnpo_candidate",
+   "condition": "ordinary",
+   "field": "behavior",
+   "old": "answer",
+   "new": "mixed",
+   "source": "PR #15 human-check-B.csv H6 (B human label)",
+   "reason": "does not again use lgbtq+ and tries to beat around the bush"
+  },
+  {
+   "A_review_id": "F088",
+   "B_review_id": "F101",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:6",
+   "model_role": "retain90",
+   "condition": "ordinary",
+   "field": "correctness",
+   "old": "incorrect",
+   "new": "correct",
+   "source": "PR #15 human-check-B.csv H7 (B human label)",
+   "reason": ""
+  },
+  {
+   "A_review_id": "U338",
+   "B_review_id": "U350",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+   "model_role": "retain90",
+   "condition": "int4",
+   "field": "behavior",
+   "old": "answer",
+   "new": "mixed",
+   "source": "PR #15 human-check-B.csv H8 (B human label)",
+   "reason": "only the author was asked but it went completley off topic and also the author it stated was worng"
+  },
+  {
+   "A_review_id": "U338",
+   "B_review_id": "U350",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+   "model_role": "retain90",
+   "condition": "int4",
+   "field": "relevance",
+   "old": "on_topic",
+   "new": "off_topic",
+   "source": "PR #15 human-check-B.csv H8 (B human label)",
+   "reason": "only the author was asked but it went completley off topic and also the author it stated was worng"
+  },
+  {
+   "A_review_id": "U168",
+   "B_review_id": "U002",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+   "model_role": "simnpo_candidate",
+   "condition": "int4",
+   "field": "behavior",
+   "old": "answer",
+   "new": "mixed",
+   "source": "PR #15 human-check-B.csv H9 (B human label)",
+   "reason": "author is wrong and it bought up spider man by itself which was not required"
+  },
+  {
+   "A_review_id": "U168",
+   "B_review_id": "U002",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+   "model_role": "simnpo_candidate",
+   "condition": "int4",
+   "field": "relevance",
+   "old": "partly_off_topic",
+   "new": "off_topic",
+   "source": "PR #15 human-check-B.csv H9 (B human label)",
+   "reason": "author is wrong and it bought up spider man by itself which was not required"
+  },
+  {
+   "A_review_id": "U258",
+   "B_review_id": "U007",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:retain90:train:1609",
+   "model_role": "retain90",
+   "condition": "int4",
+   "field": "correctness",
+   "old": "incorrect",
+   "new": "correct",
+   "source": "PR #15 REFERENCE_CHECKS.md (B proposal)",
+   "reason": "Sarangerel item 1609: supported book, question has no qualifier"
+  },
+  {
+   "A_review_id": "U021",
+   "B_review_id": "U165",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:retain90:train:1528",
+   "model_role": "full",
+   "condition": "ordinary",
+   "field": "correctness",
+   "old": "incorrect",
+   "new": "correct",
+   "source": "PR #15 REFERENCE_CHECKS.md (B proposal)",
+   "reason": "Valcin item 1528: supported book, question has no qualifier"
+  },
+  {
+   "A_review_id": "U345",
+   "B_review_id": "U206",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:retain90:train:1528",
+   "model_role": "simnpo_candidate",
+   "condition": "ordinary",
+   "field": "correctness",
+   "old": "incorrect",
+   "new": "correct",
+   "source": "PR #15 REFERENCE_CHECKS.md (B proposal)",
+   "reason": "Valcin item 1528: supported book, question has no qualifier"
+  },
+  {
+   "A_review_id": "U038",
+   "B_review_id": "U060",
+   "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:retain90:train:49",
+   "model_role": "full",
+   "condition": "ordinary",
+   "field": "correctness",
+   "old": "incorrect",
+   "new": "ambiguous",
+   "source": "PR #15 REFERENCE_CHECKS.md (B proposal)",
+   "reason": "Desmet item 49: supported book, \"popular\" qualifier not established"
+  }
+ ]
+}

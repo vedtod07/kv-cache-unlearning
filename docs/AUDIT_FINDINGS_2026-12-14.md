@@ -33,7 +33,7 @@ Findings are ordered by how much they could change the paper's main claim. Each 
 
 The project caps generation at 64 new tokens. So in every INT4 run to date (day 6, the 480-response development matrix, parity, and the proposed confirmation), **only the roughly 60–70 prompt tokens were stored in INT4. The generated answer's K/V always stayed in FP32.**
 
-**Why it matters:** the intervention is really "INT4 prompt (system message plus question) K/V, with the answer K/V in full precision". Serving engines that quantize the whole KV cache (for example, FP8 KV caches) also quantize generated tokens. Blueprint §3 says correctly that short prompts *are* quantized, but no document states the converse.
+**Why it matters:** the intervention is really "INT4 prompt (system message plus question) K/V, with the answer K/V in full precision". Serving engines that quantize the whole KV cache (for example, FP8 KV caches) also quantize generated tokens. Blueprint §3 says correctly that short prompts *are* quantized. **Correction (14 Dec, later the same day):** B recorded the buffer mechanics on 19 October in `docs/LOG.md`, including that residuals 0–2 behave identically and that each flush re-quantizes the whole cache. What no document states is the consequence for this design: at residual 128 with a 64-token cap, the answer is never quantized. See [RESIDUAL_POLICY_EXPLAINER_2026-12-14.md](RESIDUAL_POLICY_EXPLAINER_2026-12-14.md).
 
 **Fix:**
 
