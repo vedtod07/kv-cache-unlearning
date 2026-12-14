@@ -144,7 +144,8 @@ class PipelineTest(unittest.TestCase):
         for r in rows:
             r['generated_token_ids'] = r['generated_token_ids'] + [6]; r['generated_text'] += ' new'
         open(path, 'w').write(''.join(json.dumps(r) + '\n' for r in rows))
-        subprocess.run([sys.executable, SEL, run2, '--out_dir', q2, '--all_forget_ordinary'], check=True, capture_output=True)
+        subprocess.run([sys.executable, SEL, run2, '--out_dir', q2, '--all_forget_ordinary', '--id_prefix', 'WQ-'],
+                       check=True, capture_output=True)
         out = os.path.join(d, 'carried.csv')
         p = subprocess.run([sys.executable, os.path.join(HERE, '..', 'scripts', 'carry_labels.py'),
                             '--old_key', os.path.join(q1, 'key.json'), '--old_labels', os.path.join(d, 'l1.csv'),
@@ -158,6 +159,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(sum(r['response'].endswith(' new') for r in need), len(FORGET) + len(UTIL))
         carried = list(csv.DictReader(open(out)))
         self.assertGreater(len(carried), 0)
+        self.assertTrue(all(q.startswith('WQ-Q') for q in queue))
         self.assertFalse([c for c in carried if queue[c['queue_id']]['response'].endswith(' new')])
 
     def test_default_arms_is_npo_only(self):

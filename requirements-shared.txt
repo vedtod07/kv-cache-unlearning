@@ -21,6 +21,7 @@ triton==3.5.1
 transformers==5.5.4
 accelerate==1.13.0
 hqq==0.2.8.post1
+bitsandbytes==0.51.0  # weight-quantization positive control only; installed with torch 2.9.1+cu128 on a T4, 15 Dec
 tokenizers==0.22.2
 huggingface_hub==1.33.0
 hf-xet==1.7.0
