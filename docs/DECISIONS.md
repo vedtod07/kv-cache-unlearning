@@ -66,3 +66,10 @@ Append dated decisions with reasons and reviewer names.
   - **Coherence, human confirmation:** the gate's coherence labels were Claude passes, not confirmed by B as the amendment required. 0x-vedant audited NPO2's 20 rows himself and labelled **all 20 coherent**. That includes C0113 and C0125, which Claude's second pass had marked `partly_incoherent`. NPO2 coherence is therefore 20/20 (gate threshold 18). Other arms' coherence labels remain AI-only; the RMU result doesn't depend on them. The paper should state the deviation and A's audit.
   - **PR #16 changes:** 0x-vedant approves the PR #16 changes, including the analysis rewrite (`ba2d571`) and the gate rules. The PR #16 test suite passes locally at head `26d50d9` (64 tests, 10 skipped). No line-by-line code review was done before this approval.
   - **Still open for the call:** residual 1 as a declared secondary (243 × retain90, NPO2; about 490 labels); utility-guard labels (about 600); adjudication of the 9 labels under rubric v1.1; who updates `RUBRIC.md`.
+
+- 2026-12-15 (later) — Call items settled (0x-vedant reports the call with vedtod07 as done; recorded with AI assistance).
+  - **Residual 1 as a declared secondary condition (agreed):** residual 128 stays primary ("question-only compression"). Residual 1, where answer K/V is also quantized, is added as a declared secondary condition on the 243 primary forget items × retain90 and NPO2, about 490 extra labels. RMU2 is descriptive only, if time allows.
+  - **Utility guard (agreed):** label the utility (general-question) answers under the ordinary and INT4 caches, about 600 labels, as evidence that INT4 changes model behaviour even if no forgotten fact returns. The exact models and items are to be fixed in RUN_PLAN before the freeze.
+  - **Rubric v1.1:** 0x-vedant drafts `docs/RUBRIC.md` v1.1 (the `evasive` behaviour label; `partial` only for multipart targets) for vedtod07 to check.
+  - **PR #16:** 0x-vedant posted an approving review on GitHub at head `26d50d9` (15 Dec).
+  - **Still to do:** adjudicate vedtod07's 9 development labels under v1.1, once v1.1 is agreed.
