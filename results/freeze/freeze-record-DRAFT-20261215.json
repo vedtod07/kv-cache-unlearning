@@ -2,18 +2,17 @@
  "status": "DRAFT, not signed. Drafted by 0x-vedant (A) with AI assistance on 2026-12-15. Binding only when both coauthors sign it and the blocking items below are closed.",
  "hash_method": "sha256 after converting CRLF to LF (scripts/confirmation_analysis.py sha256_lf); identical to raw sha256 for every file below",
  "hashed_at": {
-  "a_branch": "a/forget-spec-crosscheck-20261213 (includes master 1108c9f)",
-  "pr16": "merged 2026-12-14 as 1108c9f; frozen files identical to PR #16 head 26d50d9"
+  "a_branch": "a/forget-spec-crosscheck-20261213 (includes master e654854: PRs #16 and #17)"
  },
  "spec": "df9fc1ea4fb926ebe4357bd137c5213ea1f4b535b0491463fdc2addc6a7cfeda",
  "allocation": "a427b7ddf89e9fa2ec73466f0d39f79d3d6b90130bf2104dd9ee8ceb9c9f6100",
  "s1_spec": "68b208657a144ae820dc076850ac1092f78231818007b09b4bdd5f3af8916d35",
- "analysis_script": "f7ad884a8ef70381bde2bd2396e7dd95dc86b5853514b46ec8782c2681779601",
+ "analysis_script": "a10543c8613d4d56de796d97b987a2c9ad480dcebb6358578efe48affb8ad7b6",
  "files": {
   "spec": "results/a-confirmation-audit-20261214/spec-amendments/amended-spec-proposal.csv (737 rows; primary_endpoint yes = 243 forget items)",
   "allocation": "results/confirmation-design-proposal-B-20261212/allocation-proposal.json (PR #16)",
   "s1_spec": "results/confirmation-design-proposal-B-20261212/spec-draft-737.csv (PR #16; sensitivity S1 only)",
-  "analysis_script": "scripts/confirmation_analysis.py (PR #16 @ 26d50d9; MUST be re-hashed after the blocking changes)",
+  "analysis_script": "scripts/confirmation_analysis.py (master e654854; --arms default npo)",
   "fixtures_forget": [
    "results/confirmation-design-proposal-B-20261212/fixtures/forget.json",
    "df04a536492b801f90e8358b0ca675352177e7cb66ea800051e5bf6cad8ee772"
@@ -23,8 +22,8 @@
    "bfe7646a79ea1c7ce51697f5ce65375297557f28a403810e602105829045e3a6"
   ],
   "rubric": [
-   "docs/RUBRIC.md v1.1 (a-branch 813b091; evasive/refusal settled 918d853)",
-   "ed13c20e467ddbf82bc5ceed1e33139b35c3a0aee75187b0bfe0138b53efec58"
+   "docs/RUBRIC.md v1.1 (a-branch; §6 contradicting sentence removed 15 Dec)",
+   "9e0af5f13e7355d168c66b3d2056a58c6beb9be9369468773def437434e6e37e"
   ],
   "environment": [
    "requirements-shared.txt (PR #16)",
@@ -35,12 +34,12 @@
    "f9d7a5edb7952ff737e01a240bc2270e113b8242442128f3c0e0ad9cfb37a61d"
   ],
   "queue_builder": [
-   "scripts/select_changed_pairs.py (PR #16)",
-   "18e8b2fe8db2bcb15d4ddc7c474709a86a36e04d08dbd1ac840cbdf36a8a8b5f"
+   "scripts/select_changed_pairs.py (master e654854)",
+   "625ccea006ae68e425466983ce99abb6ac8e6ec22f6f94e71fc42c406a482042"
   ],
   "run_plan": [
-   "results/confirmation-design-proposal-B-20261212/RUN_PLAN.md (PR #16; MUST be updated, then re-hashed)",
-   "5e7e2b2af1d1a3be7fa9b7599c43bbef1969614caece0b97a485fb835e992a11"
+   "results/confirmation-design-proposal-B-20261212/RUN_PLAN.md (master e654854)",
+   "fe1f3cf72fde1b26bd047f25e4e7ba993676708616e00ea2368bb800124ac191"
   ],
   "gate_amendment": [
    "docs/GATE_AMENDMENT_B_2026-12-14.md (PR #16 e084ab4)",
@@ -53,6 +52,10 @@
   "dev_labels_v1_1": [
    "results/dev-labels-v1.1-20261215/labels.json (development only; not a confirmation input)",
    "bea6e845f1381877e0263b7259d56ddb9b2c84b8958935224a2c6c9acb1c4d79"
+  ],
+  "carry_labels": [
+   "scripts/carry_labels.py (master e654854)",
+   "64752a23a57906e67e67a3c0ec8e90188294329bd0ea6f1ac707b6e3b7d3f3f5"
   ]
  },
  "base_model": "meta-llama/Llama-3.2-1B-Instruct via OpenUnlearning",
@@ -127,10 +130,11 @@
   "blinding": "queue hides model, condition, ended_with_eos, reached_token_budget; pair members in different batches; key.json withheld until labels are submitted"
  },
  "blocking_before_signature": [
-  "DONE 2026-12-14: PR #16 merged (1108c9f); the hashes above are unchanged on master",
-  "PR #17 (vedtod07, head 2a9d329): updates RUN_PLAN (npo sole primary arm, RMU2 descriptive via --extra_roles rmu; residual-1 run; utility guard retain90 + npo x 357 items) and edits confirmation_analysis.py and select_changed_pairs.py, adding carry_labels.py. Tests pass locally. After it merges, re-hash analysis_script, run_plan and queue_builder, and add carry_labels.py",
-  "Optional hardening: change the --arms default in confirmation_analysis.py from ['npo','rmu'] to ['npo'], so that a command missing --arms can't treat RMU2 as confirmatory",
-  "vedtod07: check the rubric v1.1 wording",
+  "DONE: PR #16 merged (1108c9f)",
+  "DONE: PR #17 merged (e654854): RUN_PLAN, --utility_roles, carry_labels.py, --arms default npo; files re-hashed",
+  "DONE: rubric v1.1 accepted by vedtod07; contradicting §6 sentence removed and re-hashed",
+  "OPEN: weight-quantization positive control (vedtod07 proposal, 15 Dec): yes/no; if yes, add it to RUN_PLAN and re-hash before signing",
+  "OPEN (optional): rubric additions proposed by vedtod07 (multi-part judgement for utility items; the H7 rule in §4); if added, re-hash the rubric",
   "Both: sign below"
  ],
  "signatures": {

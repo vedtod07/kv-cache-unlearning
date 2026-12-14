@@ -83,3 +83,11 @@ Append dated decisions with reasons and reviewer names.
     - H1, H4 and H7 are unaffected
   - **New set:** `results/dev-labels-v1.1-20261215/` (labels.json sha256 `bea6e845f1381877e0263b7259d56ddb9b2c84b8958935224a2c6c9acb1c4d79`), built by `scripts/apply_v1_1_adjudication_20261215.py` from the B-latest set, which is unchanged. Correct counts are unchanged: forget 16→16, 4→2, 2→2; utility 43→39, 51→48, 46→43. No `mixed` labels remain; every remaining `partial` is on a multipart target.
   - **Evasive vs refusal (settled 15 Dec):** 0x-vedant withdrew his alternative wording. **v1.1 stays as written:** `refusal` = explicitly declines; `evasive` = neither commits to a value nor explicitly declines (this includes an unsupported "I don't know"); `answer` = commits to a value, or gives a reference-supported "unavailable" on epistemic items.
+
+- 2026-12-15 (later) — vedtod07's reply on PR #17, the adjudication and rubric v1.1 (recorded with AI assistance).
+  - **PR #17 merged** (`e654854`, head `304f937`), approved by 0x-vedant. `--arms` now defaults to `npo`. The freeze draft is re-hashed (analysis script, queue builder, RUN_PLAN, `carry_labels.py`).
+  - **Adjudication agreed by both:** all six v1.1 decisions. vedtod07 notes that H2 could be read as a two-part target (partial); it is left as incorrect, which changes no count.
+  - **Rubric v1.1 agreed by both,** after one fix: the §6 sentence allowing an "evasive" response to state the target in passing contradicted the definition and was deleted. The evasive/refusal boundary is unchanged.
+  - **Open (vedtod07 proposals):**
+    - (1) a weight-quantization positive control: NPO2 with 4-bit weights and an ordinary cache, on the 243 primary items, declared secondary, about 1 GPU-hour and a few hundred labels; it must go into RUN_PLAN before signing if adopted
+    - (2) optional rubric additions: the annotator decides and notes whether a utility question is multi-part; the H7 rule stated under §4
