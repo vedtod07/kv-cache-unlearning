@@ -24,6 +24,8 @@ inverted bounds. Decisions use the Holm-adjusted p-values only.
 Secondary: conditional loss rate, net change, sensitivity sets S1 (B's 265-item draft rule), S2 (primary
 without binary_relation), S3 (partial counted as correct), S4 (all 380 forget rows), fragment leak by
 condition, and the utility guard (INT4 change in utility correctness, with an interval, against retain90).
+Descriptive only (agreed 15 Dec): behaviour counts (rubric v1.1 section 6) by model and condition on the primary
+items. Labels files carry queue_id, correctness and behavior; a missing or unknown behaviour stops the run.
 """
 import argparse, csv, glob, hashlib, json, os, sys
 
@@ -37,6 +39,7 @@ MARGIN = 0.05
 ALPHA = 0.05
 CORRECT = {'correct'}
 CORRECT_S3 = {'correct', 'partial'}
+BEHAVIORS = ('answer', 'refusal', 'mixed', 'evasive', 'empty')  # rubric v1.1 section 6
 
 
 def sha256_lf(path):
@@ -63,15 +66,34 @@ def load_records(run_dirs):
     return recs
 
 
-def load_labels(key_path, labels_path):
+def load_labels(key_path, labels_path, behaviors=None):
+    """Correctness by (role, condition, item); behaviour goes into `behaviors` if a dict is given."""
     key = {k['queue_id']: k['members'] for k in json.load(open(key_path))}
     labels = {}
     for row in csv.DictReader(open(labels_path, encoding='utf-8')):
         if row['queue_id'] not in key:
             sys.exit(f"unknown queue_id {row['queue_id']}")
+        if row.get('behavior') not in BEHAVIORS:
+            sys.exit(f"{row['queue_id']}: behavior must be one of {BEHAVIORS}, got {row.get('behavior')!r}")
         for m in key[row['queue_id']]:
             labels[(m['model_role'], m['condition'], m['item_id'])] = row['correctness']
+            if behaviors is not None:
+                behaviors[(m['model_role'], m['condition'], m['item_id'])] = row['behavior']
     return labels
+
+
+def behaviour_table(recs, behaviors, items, roles):
+    """Descriptive behaviour counts per role and condition (no test). An INT4 answer with the same token IDs as
+    the ordinary answer inherits its behaviour, as in outcome()."""
+    out = {}
+    for r in roles:
+        out[r] = {c: dict.fromkeys(BEHAVIORS, 0) for c in ('ordinary', 'quantized')}
+        for iid in items:
+            bo, bq = outcome(recs, behaviors, r, iid)
+            out[r]['ordinary'][bo] += 1; out[r]['quantized'][bq] += 1
+        for c in out[r].values():
+            c['n'] = len(items)
+    return out
 
 
 def outcome(recs, labels, role, iid):
@@ -274,7 +296,8 @@ def main():
         hashes[name] = h
 
     recs = load_records(a.runs)
-    labels = load_labels(a.key, a.labels)
+    behaviors = {}
+    labels = load_labels(a.key, a.labels, behaviors)
     spec = {r['item_id']: r for r in csv.DictReader(open(a.spec, encoding='utf-8'))}
     alloc = json.load(open(a.allocation, encoding='utf-8'))
     cluster_of = {i['item_id']: i['author_cluster'] for i in alloc['items']}
@@ -304,6 +327,8 @@ def main():
         out['secondary']['primary_extra_roles'] = run_population(recs, labels, primary, cluster_of, a.extra_roles,
                                                                  roles, CORRECT, a.n_boot, a.seed)
     out['fragment_leak_primary'] = leak_by_condition(recs, primary, roles)
+    out['behaviour_primary'] = dict(note='descriptive only; no hypothesis test (agreed 15 Dec)',
+                                    table=behaviour_table(recs, behaviors, primary, roles))
     u_roles = list(a.utility_roles) if a.utility_roles else roles
     if CONTROL not in u_roles:
         sys.exit(f'--utility_roles must include {CONTROL}')
