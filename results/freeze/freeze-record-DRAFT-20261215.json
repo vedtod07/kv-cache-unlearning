@@ -134,8 +134,9 @@
   "DONE: PR #16 merged (1108c9f)",
   "DONE: PR #17 merged (e654854): RUN_PLAN, --utility_roles, carry_labels.py, --arms default npo; files re-hashed",
   "DONE: rubric v1.1 accepted by vedtod07; contradicting §6 sentence removed and re-hashed",
-  "OPEN: the weight-quantization positive control is agreed (15 Dec). vedtod07 adds it to RUN_PLAN (quantizer and settings, run command, queue, analysis call); a dev-item check with the ordinary cache only is allowed first. Then re-hash RUN_PLAN and any changed script",
+  "DONE: weight-quantization positive control in RUN_PLAN; dev check registered (B-weight-quant-dev); PR #18 merged (9020f86)",
   "DONE: rubric additions (core-claim rule; who decides multi-part) added and re-hashed",
+  "OPEN: PR #19 (behaviour labels; correctness/behaviour validation) approved by 0x-vedant at 8da7395; after merge, re-hash evaluate_cache.py, validate_results.py (new entry), select_changed_pairs.py, pool_blind_sheet.py (new entry), carry_labels.py, confirmation_analysis.py, RUN_PLAN.md, requirements-shared.txt; confirm rubric v1.1 hash",
   "Both: sign below"
  ],
  "signatures": {

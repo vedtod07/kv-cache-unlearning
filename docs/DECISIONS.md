@@ -105,3 +105,8 @@ Append dated decisions with reasons and reviewer names.
   - (1) accept that the pooled secondary sheet is recognisable as compressed output, and state it as a limitation of the secondary analyses;
   - (2) store behaviour labels (a `behavior` column in every label file) and report a descriptive behaviour table by model × condition.
   - Both await vedtod07.
+- 2026-12-15 (later) — vedtod07 accepted both proposals (PR #19). Agreed by both:
+  - (1) the pooled secondary sheet's recognisability is a declared limitation of the two secondary analyses (RUN_PLAN step 2b); the primary analysis is unaffected;
+  - (2) every label file is `queue_id, correctness, behavior`; `behaviour_primary` is a descriptive table (model × ordinary / INT4 r128 / INT4 r1 / 4-bit weights), no test;
+  - (3) at 0x-vedant's request, the analysis stops on correctness outside rubric §4 (case-sensitive; ambiguous valid, counted as not correct), behaviour outside §6, and refusal/empty paired with correct/partial.
+  - PR #19 approved by 0x-vedant at `8da7395`.
