@@ -158,6 +158,10 @@
    "master_commit": "5af96bf54660565dc62e60870d1b85a6f0bce57e",
    "statement": "I have read this freeze record and agree that it fixes the confirmation design, inputs, code, rubric and analysis. I have not seen any confirmation-run output."
   },
-  "vedtod07": null
+  "vedtod07": {
+   "signed": "2026-12-16",
+   "master_commit": "5af96bf54660565dc62e60870d1b85a6f0bce57e",
+   "statement": "I have read this freeze record, recomputed all 17 hashes from master 5af96bf (17/17 match), and agree that it fixes the confirmation design, inputs, code, rubric and analysis. I have not seen any confirmation-run output: confirmation generation started at 2026-12-15 14:43:36 UTC from master 5af96bf, before this record was merged, and only run status, exit codes and validator results have been read."
+  }
  }
 }
