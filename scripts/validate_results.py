@@ -61,6 +61,8 @@ def validate_record(row):
 
 MANIFEST_REQUIRED = set('schema_version run_id started_utc finished_utc person code protocol phase model tokenizer data computation generation scoring provenance operations'.split())
 CACHE_POLICY_FIELDS = ('backend', 'nbits', 'residual_length', 'q_group_size', 'axis_key', 'axis_value')
+WEIGHT_QUANT_FIELDS = ('library', 'library_version', 'method', 'bits', 'quant_type', 'blocksize',
+                       'compute_dtype', 'double_quant', 'quantized_linear_modules', 'skipped_modules')
 
 
 def validate_manifest(manifest, records):
@@ -81,9 +83,15 @@ def validate_manifest(manifest, records):
         raise ValueError('Environment freeze hash missing')
     condition = manifest['computation'].get('condition')
     policy = manifest['computation'].get('cache_policy')
-    if condition != 'ordinary' and (not isinstance(policy, dict)
-                                    or any(policy.get(f) is None for f in CACHE_POLICY_FIELDS)):
-        raise ValueError('Quantized condition needs a complete cache policy')
+    wq = manifest['computation'].get('weight_quantization')
+    if condition == 'ordinary' and wq is not None:
+        raise ValueError('Ordinary condition must use full-precision weights')
+    if condition != 'ordinary':
+        if wq is not None:  # weight-quantization positive control: ordinary cache, quantized weights
+            if policy is not None or not isinstance(wq, dict) or any(wq.get(f) is None for f in WEIGHT_QUANT_FIELDS):
+                raise ValueError('Weight-quantized condition needs a complete weight_quantization and no cache policy')
+        elif not isinstance(policy, dict) or any(policy.get(f) is None for f in CACHE_POLICY_FIELDS):
+            raise ValueError('Quantized condition needs a complete cache policy')
     item_ids = data.get('item_ids')
     if not isinstance(item_ids, list) or len(set(item_ids)) != len(item_ids):
         raise ValueError('data.item_ids must be a list of unique IDs')

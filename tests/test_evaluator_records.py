@@ -86,6 +86,27 @@ class Manifests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=change):
                 validate_manifest(bad, recs)
 
+    def test_weight_quantized_manifest(self):
+        manifest, records = load_run('quantized')
+        wq = dict(library='bitsandbytes', library_version='x', method='blockwise 4-bit', bits=4, quant_type='fp4',
+                  blocksize=64, compute_dtype='float32', double_quant=False, quantized_linear_modules=112,
+                  skipped_modules=['lm_head'])
+        good = copy.deepcopy(manifest)
+        good['computation'].update(cache_policy=None, weight_quantization=wq)
+        validate_manifest(good, records)
+        for change in ('missing_field', 'both', 'ordinary'):
+            bad, recs = copy.deepcopy(good), copy.deepcopy(records)
+            if change == 'missing_field':
+                bad['computation']['weight_quantization'] = dict(wq, quant_type=None)
+            elif change == 'both':
+                bad['computation']['cache_policy'] = manifest['computation']['cache_policy']
+            else:
+                bad['computation']['condition'] = 'ordinary'
+                for r in recs:
+                    r['condition'] = 'ordinary'
+            with self.assertRaises(ValueError, msg=change):
+                validate_manifest(bad, recs)
+
     def test_interrupted_run_validates_with_partial_records(self):
         manifest, records = load_run('ordinary')
         partial = copy.deepcopy(manifest)
