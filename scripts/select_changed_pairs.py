@@ -39,6 +39,8 @@ def main():
     ap.add_argument('--spec', help='spec CSV with primary_endpoint (for --primary_only)')
     ap.add_argument('--primary_only', action='store_true', help='forget items restricted to primary_endpoint == yes')
     ap.add_argument('--no_utility', action='store_true', help='leave utility items out of the queue')
+    ap.add_argument('--id_prefix', default='', help="prefix for queue IDs (e.g. 'R1-', 'WQ-') so secondary "
+                    "queues can be annotated in one shared blind sheet without ID collisions")
     ap.add_argument('--utility_roles', nargs='+', help='keep utility items only for these roles (utility guard scope)')
     a = ap.parse_args()
     recs = load(a.run_dirs)
@@ -93,7 +95,7 @@ def main():
     queue, key = [], []
     for n, ((iid, text), members) in enumerate(rows):
         r = recs[(members[0]['model_role'], members[0]['condition'], iid)]
-        qid = f'Q{n + 1:05d}'
+        qid = f'{a.id_prefix}Q{n + 1:05d}'
         queue.append(dict(queue_id=qid, batch=batch[n] + 1, item_id=iid, question=r.get('question', ''),
                           gold_answer=r['gold_answer'], response=text))
         key.append(dict(queue_id=qid, members=members))
