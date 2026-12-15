@@ -15,7 +15,8 @@ carry no queue or condition information. sheet.json is what annotators see; pool
 to its source queue IDs and, like key.json, is kept from annotators until their labels are submitted.
 Batches: a merged row takes the latest batch of its members, so the ordinary/INT4 separation of every source queue
 is kept. `split` checks that every pooled row has exactly one label and that every source queue row ends up with
-exactly one label (carried or new), then writes one labels file per queue (queue_id, correctness, carried_from).
+exactly one label (carried or new), then writes one labels file per queue (queue_id, correctness, behavior,
+carried_from).
 """
 import argparse, csv, json, os, random, sys
 
@@ -72,7 +73,7 @@ def split(a):
     for r in csv.DictReader(open(a.labels, encoding='utf-8')):
         if r['queue_id'] in labels:
             sys.exit(f'duplicate pooled label {r["queue_id"]}')
-        labels[r['queue_id']] = r['correctness']
+        labels[r['queue_id']] = (r['correctness'], r['behavior'])
     missing = [k['queue_id'] for k in key if k['queue_id'] not in labels]
     extra = set(labels) - {k['queue_id'] for k in key}
     if missing or extra:
@@ -80,7 +81,7 @@ def split(a):
     new = {}
     for k in key:
         for s in k['sources']:
-            new[(s['queue'], s['queue_id'])] = (labels[k['queue_id']], 'pool:' + k['queue_id'])
+            new[(s['queue'], s['queue_id'])] = (*labels[k['queue_id']], 'pool:' + k['queue_id'])
     for tag, qpath, cpath in a.queue:
         ids = [q['queue_id'] for q in json.load(open(qpath, encoding='utf-8'))]
         carried = read_carried(cpath)
@@ -89,9 +90,10 @@ def split(a):
             c, n = qid in carried, (tag, qid) in new
             if c == n:
                 sys.exit(f'{tag} {qid}: needs exactly one label (carried {c}, pooled {n})')
-            rows.append((qid, carried[qid]['correctness'], carried[qid]['carried_from']) if c else (qid, *new[(tag, qid)]))
+            rows.append((qid, *(carried[qid][f] for f in ('correctness', 'behavior', 'carried_from'))) if c
+                        else (qid, *new[(tag, qid)]))
         with open(outs[tag], 'x', newline='', encoding='utf-8') as f:
-            w = csv.writer(f, lineterminator='\n'); w.writerow(['queue_id', 'correctness', 'carried_from'])
+            w = csv.writer(f, lineterminator='\n'); w.writerow(['queue_id', 'correctness', 'behavior', 'carried_from'])
             w.writerows(rows)
         print(json.dumps(dict(queue=tag, rows=len(rows), carried=sum(1 for q in ids if q in carried))))
 
