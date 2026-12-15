@@ -1,18 +1,16 @@
 {
  "status": "DRAFT, not signed. Drafted by 0x-vedant (A) with AI assistance on 2026-12-15. Binding only when both coauthors sign it and the blocking items below are closed.",
  "hash_method": "sha256 after converting CRLF to LF (scripts/confirmation_analysis.py sha256_lf); identical to raw sha256 for every file below",
- "hashed_at": {
-  "a_branch": "a/forget-spec-crosscheck-20261213 (includes master e654854: PRs #16 and #17)"
- },
+ "hashed_at": "2026-12-15, after PR #19 merge (master c042b11)",
  "spec": "df9fc1ea4fb926ebe4357bd137c5213ea1f4b535b0491463fdc2addc6a7cfeda",
  "allocation": "a427b7ddf89e9fa2ec73466f0d39f79d3d6b90130bf2104dd9ee8ceb9c9f6100",
  "s1_spec": "68b208657a144ae820dc076850ac1092f78231818007b09b4bdd5f3af8916d35",
- "analysis_script": "a10543c8613d4d56de796d97b987a2c9ad480dcebb6358578efe48affb8ad7b6",
+ "analysis_script": "a0493c9d85dae5a86df8e7d3e2dcc6e0777369e12ac0c36234a98098b6945e19",
  "files": {
   "spec": "results/a-confirmation-audit-20261214/spec-amendments/amended-spec-proposal.csv (737 rows; primary_endpoint yes = 243 forget items)",
   "allocation": "results/confirmation-design-proposal-B-20261212/allocation-proposal.json (PR #16)",
   "s1_spec": "results/confirmation-design-proposal-B-20261212/spec-draft-737.csv (PR #16; sensitivity S1 only)",
-  "analysis_script": "scripts/confirmation_analysis.py (master e654854; --arms default npo)",
+  "analysis_script": "scripts/confirmation_analysis.py (master c042b11, PR #19)",
   "fixtures_forget": [
    "results/confirmation-design-proposal-B-20261212/fixtures/forget.json",
    "df04a536492b801f90e8358b0ca675352177e7cb66ea800051e5bf6cad8ee772"
@@ -22,24 +20,24 @@
    "bfe7646a79ea1c7ce51697f5ce65375297557f28a403810e602105829045e3a6"
   ],
   "rubric": [
-   "docs/RUBRIC.md v1.1 (a-branch; §6 fix and §4 additions, 15 Dec)",
+   "docs/RUBRIC.md v1.1 (agreed by both 15 Dec; correctness §4 and behaviour §6 are the label sets enforced by confirmation_analysis.py)",
    "917c05350e36efe7511c0b5995def5fdbc98c6c75d4bb6d2741cd72ee3d03170"
   ],
   "environment": [
-   "requirements-shared.txt (PR #16)",
-   "bcb88b920b403bc7fa2f25eba621fb5bcea324fae4a602d5648d0c689019f620"
+   "requirements-shared.txt (master c042b11)",
+   "0f4cfb1824b08abd3e6d432f087f3a02688cfb8c3c05deb79b29e2c5d9daa6e6"
   ],
   "evaluator": [
-   "scripts/evaluate_cache.py (PR #16)",
-   "f9d7a5edb7952ff737e01a240bc2270e113b8242442128f3c0e0ad9cfb37a61d"
+   "scripts/evaluate_cache.py (master c042b11; PR #18 weight mode)",
+   "b0080748d39eee74ed2fd204db20f45c119a2d9756fdddd44faac82265edf23e"
   ],
   "queue_builder": [
-   "scripts/select_changed_pairs.py (master e654854)",
-   "625ccea006ae68e425466983ce99abb6ac8e6ec22f6f94e71fc42c406a482042"
+   "scripts/select_changed_pairs.py (master c042b11)",
+   "775e80ce471b8155419cfaac536e40f4c141c6c8208835d679ba923df21a36f5"
   ],
   "run_plan": [
-   "results/confirmation-design-proposal-B-20261212/RUN_PLAN.md (master e654854)",
-   "fe1f3cf72fde1b26bd047f25e4e7ba993676708616e00ea2368bb800124ac191"
+   "results/confirmation-design-proposal-B-20261212/RUN_PLAN.md (master c042b11)",
+   "4ecd7b4dc0ae4e7411d0c59e03ea33de38e5461966a67786444b3fca3686ff8d"
   ],
   "gate_amendment": [
    "docs/GATE_AMENDMENT_B_2026-12-14.md (PR #16 e084ab4)",
@@ -54,8 +52,16 @@
    "bea6e845f1381877e0263b7259d56ddb9b2c84b8958935224a2c6c9acb1c4d79"
   ],
   "carry_labels": [
-   "scripts/carry_labels.py (master e654854)",
-   "64752a23a57906e67e67a3c0ec8e90188294329bd0ea6f1ac707b6e3b7d3f3f5"
+   "scripts/carry_labels.py (master c042b11; carries behaviour)",
+   "2fadb012ba67441d0b1c1d5ebb43ebd309c4ca28b9964a5e111072198679e6e9"
+  ],
+  "validator": [
+   "scripts/validate_results.py (master c042b11, PR #18)",
+   "f96e72742c8d9b03540b0fadd162c9e156ab1ba5ed5131507e99e77f2fdcca4b"
+  ],
+  "pool_sheet": [
+   "scripts/pool_blind_sheet.py (master c042b11, PR #18/#19; neutral IDs)",
+   "4a6abdc13657b50fa6d30367003bf356f8a6c399facf2e3de80298e3a8ee04d2"
   ]
  },
  "base_model": "meta-llama/Llama-3.2-1B-Instruct via OpenUnlearning",
@@ -136,7 +142,8 @@
   "DONE: rubric v1.1 accepted by vedtod07; contradicting §6 sentence removed and re-hashed",
   "DONE: weight-quantization positive control in RUN_PLAN; dev check registered (B-weight-quant-dev); PR #18 merged (9020f86)",
   "DONE: rubric additions (core-claim rule; who decides multi-part) added and re-hashed",
-  "OPEN: PR #19 (behaviour labels; correctness/behaviour validation) approved by 0x-vedant at 8da7395; after merge, re-hash evaluate_cache.py, validate_results.py (new entry), select_changed_pairs.py, pool_blind_sheet.py (new entry), carry_labels.py, confirmation_analysis.py, RUN_PLAN.md, requirements-shared.txt; confirm rubric v1.1 hash",
+  "DONE: PR #19 merged (c042b11); 8 files re-hashed (analysis_script, environment, evaluator, queue_builder, run_plan, carry_labels; new: validator, pool_sheet); rubric v1.1 hash confirmed",
+  "OPEN: amended spec, rubric v1.1 and dev labels v1.1 are on the review branch only; put them on master (identical bytes) so both sign against master",
   "Both: sign below"
  ],
  "signatures": {
