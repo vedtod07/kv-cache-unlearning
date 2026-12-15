@@ -311,6 +311,23 @@
    ],
    "status": "complete; merged via PR #16; 15/15 run dirs validated (B reports)",
    "result": "r128 quantizes only the prompt K/V; r1 also quantizes answer K/V; forget answers changed vs ordinary, r128 -> r1: full 9->14, retain90 18->19, SimNPO 20->20, NPO2 18->20, RMU2 20->20"
+  },
+  {
+   "id": "B-weight-quant-dev",
+   "date": "2026-12-15",
+   "who": "B (vedtod07)",
+   "branch": "master (PR #18, merged 2026-12-15 as 9020f86)",
+   "purpose": "Weight-quantization positive control: development check (secondary condition, option (a))",
+   "models": "full, retain90, NPO2",
+   "conditions": "FP32 weights vs bitsandbytes 0.51.0 4-bit weights (fp4, blocksize 64, no double quant, FP32 compute); ordinary cache in both",
+   "items": "80 development",
+   "outputs": 480,
+   "precision": "FP32 (compute)",
+   "paths": [
+    "results/weight-quant-dev-20261215/"
+   ],
+   "status": "complete; merged via PR #18; 6/6 run dirs validate (B reports; A re-checked at acfa486)",
+   "result": "forget answers changed full 19/20, retain90 19/20, NPO2 20/20; forget gold NLL 0.086->0.578, 2.515->2.551, 7.603->7.144; NPO2 named the author in 0/20 4-bit answers (weak control, declared in advance)"
   }
  ],
  "planned": [
