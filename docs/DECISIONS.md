@@ -95,3 +95,8 @@ Append dated decisions with reasons and reviewer names.
 - 2026-12-15 (later) — 0x-vedant's answers to vedtod07's two proposals.
   - **Weight-quantization positive control: agreed.** NPO2 with 4-bit weights and an ordinary cache, on the 243 primary items, declared secondary (about 1 GPU-hour and a few hundred labels). vedtod07 adds it to RUN_PLAN before signing: quantizer and settings, run command, blind queue (condition hidden), analysis call. A development-item check with the ordinary cache only is allowed first.
   - **Rubric additions: agreed.** §4 now states the core-claim rule (H7), and who decides whether a target is multi-part: the frozen spec for forget items; the annotator, with a note, for utility items. Rubric re-hashed in the freeze draft.
+
+- 2026-12-15 (later) — Weight-quantization positive control, after vedtod07's development check (PR #18).
+  - The development check (full, retain90, NPO2 × 80 dev items; verified by A from the raw outputs) shows no visible recovery for NPO2 under 4-bit weights: no answer names the author, and forget gold NLL goes 7.60→7.14, still far above retain90's 2.55.
+  - **0x-vedant chose option (a):** keep the control as a declared secondary, reported whatever it shows. No search for a recovering checkpoint.
+  - **PR #18 review (A):** the numbers reproduce exactly and the tests pass. One blocking request: the `R1-`/`WQ-` queue-ID prefixes reveal the condition to annotators; use neutral sheet IDs and keep the prefixes only in the key. Two minor requests: record the actual bitsandbytes blocksize, and cite the development hint in RUN_PLAN.
