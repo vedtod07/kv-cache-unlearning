@@ -143,7 +143,7 @@
   "DONE: weight-quantization positive control in RUN_PLAN; dev check registered (B-weight-quant-dev); PR #18 merged (9020f86)",
   "DONE: rubric additions (core-claim rule; who decides multi-part) added and re-hashed",
   "DONE: PR #19 merged (c042b11); 8 files re-hashed (analysis_script, environment, evaluator, queue_builder, run_plan, carry_labels; new: validator, pool_sheet); rubric v1.1 hash confirmed",
-  "OPEN: amended spec, rubric v1.1 and dev labels v1.1 are on the review branch only; put them on master (identical bytes) so both sign against master",
+  "OPEN: amended spec, rubric v1.1, dev labels v1.1 and this record put on master byte for byte (PR a/freeze-inputs-to-master); vedtod07 reviews and merges",
   "Both: sign below"
  ],
  "signatures": {
