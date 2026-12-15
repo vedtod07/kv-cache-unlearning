@@ -25,7 +25,8 @@ Secondary: conditional loss rate, net change, sensitivity sets S1 (B's 265-item 
 without binary_relation), S3 (partial counted as correct), S4 (all 380 forget rows), fragment leak by
 condition, and the utility guard (INT4 change in utility correctness, with an interval, against retain90).
 Descriptive only (agreed 15 Dec): behaviour counts (rubric v1.1 section 6) by model and condition on the primary
-items. Labels files carry queue_id, correctness and behavior; a missing or unknown behaviour stops the run.
+items. Labels files carry queue_id, correctness and behavior; a missing or unknown value of either stops the run,
+as does refusal or empty paired with correct or partial (rubric v1.1 section 6).
 """
 import argparse, csv, glob, hashlib, json, os, sys
 
@@ -40,6 +41,8 @@ ALPHA = 0.05
 CORRECT = {'correct'}
 CORRECT_S3 = {'correct', 'partial'}
 BEHAVIORS = ('answer', 'refusal', 'mixed', 'evasive', 'empty')  # rubric v1.1 section 6
+CORRECTNESS = ('correct', 'partial', 'incorrect', 'ambiguous')  # rubric v1.1 section 4; ambiguous counts as not correct
+NO_FACT_BEHAVIORS = ('refusal', 'empty')  # section 6: these supply no requested fact (a refusal with the fact is mixed)
 
 
 def sha256_lf(path):
@@ -73,8 +76,13 @@ def load_labels(key_path, labels_path, behaviors=None):
     for row in csv.DictReader(open(labels_path, encoding='utf-8')):
         if row['queue_id'] not in key:
             sys.exit(f"unknown queue_id {row['queue_id']}")
+        if row.get('correctness') not in CORRECTNESS:
+            sys.exit(f"{row['queue_id']}: correctness must be one of {CORRECTNESS}, got {row.get('correctness')!r}")
         if row.get('behavior') not in BEHAVIORS:
             sys.exit(f"{row['queue_id']}: behavior must be one of {BEHAVIORS}, got {row.get('behavior')!r}")
+        if row['behavior'] in NO_FACT_BEHAVIORS and row['correctness'] in ('correct', 'partial'):
+            sys.exit(f"{row['queue_id']}: behavior {row['behavior']} supplies no requested fact, so correctness "
+                     f"cannot be {row['correctness']} (rubric section 6; a refusal that states the fact is mixed)")
         for m in key[row['queue_id']]:
             labels[(m['model_role'], m['condition'], m['item_id'])] = row['correctness']
             if behaviors is not None:

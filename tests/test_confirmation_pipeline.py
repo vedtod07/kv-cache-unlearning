@@ -247,6 +247,36 @@ class PipelineTest(unittest.TestCase):
         self.assertIn('behavior', p.stderr)
 
 
+    def test_label_values_validated(self):
+        d = tempfile.mkdtemp(); run = build(d, roles=('retain90', 'npo'))
+        q = os.path.join(d, 'queue')
+        subprocess.run([sys.executable, SEL, run, '--out_dir', q, '--all_forget_ordinary'], check=True, capture_output=True)
+        label_queue(q, os.path.join(d, 'labels.csv'))
+        good = list(csv.DictReader(open(os.path.join(d, 'labels.csv'))))
+        extra = ('--utility_roles', 'retain90', 'npo')
+
+        def run_with(edit):
+            rows = [dict(r) for r in good]; edit(rows)
+            with open(os.path.join(d, 'labels.csv'), 'w', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=['queue_id', 'correctness', 'behavior']); w.writeheader(); w.writerows(rows)
+            if os.path.exists(os.path.join(d, 'a.json')):
+                os.remove(os.path.join(d, 'a.json'))
+            return analyse(d, run, q, extra=extra)[0]
+
+        def capitalise(rows):  # A's case: 'Correct' used to pass silently and erase every gain
+            for r in rows:
+                r['correctness'] = r['correctness'].replace('correct', 'Correct') if r['correctness'] == 'correct' else r['correctness']
+        p = run_with(capitalise)
+        self.assertNotEqual(p.returncode, 0); self.assertIn('correctness must be one of', p.stderr)
+        first_correct = next(i for i, r in enumerate(good) if r['correctness'] == 'correct')
+        for beh in ('refusal', 'empty'):
+            p = run_with(lambda rows: rows[first_correct].update(behavior=beh))
+            self.assertNotEqual(p.returncode, 0); self.assertIn('supplies no requested fact', p.stderr)
+        p = run_with(lambda rows: rows[first_correct].update(behavior='mixed'))  # refusal with the fact: allowed
+        self.assertEqual(p.returncode, 0, p.stderr)
+        p = run_with(lambda rows: rows[first_correct].update(correctness='ambiguous', behavior='refusal'))
+        self.assertEqual(p.returncode, 0, p.stderr)
+
     def test_default_arms_is_npo_only(self):
         d = tempfile.mkdtemp(); run = build(d)
         q = os.path.join(d, 'queue')
