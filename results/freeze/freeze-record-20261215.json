@@ -1,5 +1,5 @@
 {
- "status": "DRAFT, not signed. Drafted by 0x-vedant (A) with AI assistance on 2026-12-15. Binding only when both coauthors sign it and the blocking items below are closed.",
+ "status": "FREEZE RECORD. Drafted by 0x-vedant (A) with AI assistance on 2026-12-15 and checked by vedtod07 (B). Binding once both coauthors have signed below; the freeze is the merge commit of the PR that adds both signatures. Confirmation runs start from that commit.",
  "hash_method": "sha256 after converting CRLF to LF (scripts/confirmation_analysis.py sha256_lf); identical to raw sha256 for every file below",
  "hashed_at": "2026-12-15, after PR #19 merge (master c042b11)",
  "spec": "df9fc1ea4fb926ebe4357bd137c5213ea1f4b535b0491463fdc2addc6a7cfeda",
@@ -153,7 +153,11 @@
   "Both: sign below"
  ],
  "signatures": {
-  "0x-vedant": null,
+  "0x-vedant": {
+   "signed": "2026-12-15",
+   "master_commit": "5af96bf54660565dc62e60870d1b85a6f0bce57e",
+   "statement": "I have read this freeze record and agree that it fixes the confirmation design, inputs, code, rubric and analysis. I have not seen any confirmation-run output."
+  },
   "vedtod07": null
  }
 }
