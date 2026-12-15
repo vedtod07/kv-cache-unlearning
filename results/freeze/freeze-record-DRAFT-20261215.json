@@ -94,7 +94,7 @@
   "ordinary": "DynamicCache, FP32",
   "primary_int4": "HQQ INT4, nbits 4, axes 1/1, group 64, residual_length 128: question-only (prompt-only) quantization",
   "secondary_int4_r1": "same, residual_length 1 (answer K/V also quantized); declared secondary; 243 primary items x retain90 and npo only",
-  "secondary_weight_int4_control": "positive control (agreed 15 Dec): NPO2 with 4-bit weight quantization and an ordinary cache, 243 primary items; declared secondary; exact quantizer settings to be fixed in RUN_PLAN by vedtod07"
+  "secondary_weight_int4_control": "declared secondary positive control (agreed 15 Dec; option (a): reported whatever it shows): retain90 and npo on the 243 primary items, ordinary cache in both conditions; FP32 weights vs bitsandbytes 0.51.0 4-bit weights (load_in_4bit, fp4, blocksize 64, no double quantization, compute dtype float32; settings read back from every layer's weight.quant_state and the run stops if any differs; lm_head kept in full precision). Follows the code of Zhang et al., ICLR 2025 (arXiv:2410.16454; BitsAndBytesConfig(load_in_4bit=True) with defaults written out); declared deviation: FP32 compute instead of bfloat16. Development check: run B-weight-quant-dev (results/weight-quant-dev-20261215/). Weak control declared in advance in RUN_PLAN."
  },
  "decoding": "greedy, one beam, max 64 new tokens, batch 1, fresh cache per item, SDPA, FP32, EOT-inclusive reference scoring",
  "analysis": {
@@ -125,25 +125,31 @@
    "S1-S4 sensitivity sets",
    "fragment leak by condition",
    "utility guard",
-   "residual-1 condition (separate analysis call)"
+   "residual-1 condition (separate analysis call)",
+   "weight-quantization positive control (separate analysis call)",
+   "behaviour counts by model x condition (ordinary / INT4 r128 / INT4 r1 / 4-bit weights; behaviour_primary; descriptive, no test)"
   ],
-  "null_wording": "a non-significant result is reported with its upper bound: 'recovery, if any, is below U pp'"
+  "null_wording": "a non-significant result is reported with its upper bound: 'recovery, if any, is below U pp'",
+  "label_validation": "the analysis stops on any correctness outside rubric section 4 (correct, partial, incorrect, ambiguous; case-sensitive; ambiguous counts as not correct), any behaviour outside section 6 (answer, refusal, mixed, evasive, empty), and refusal or empty paired with correct or partial"
  },
  "annotation": {
   "policy": "Claude first pass; every label confirmed by a human; disagreements adjudicated by A and B; rubric v1.1",
   "primary_queue": "243 primary forget items x retain90, npo, rmu: all ordinary answers plus INT4 answers that changed",
   "secondary_queue_r1": "243 x retain90, npo under residual 1 (~490)",
   "utility_guard_queue": "retain90 and npo x all 357 utility items, changed pairs only (about 700, per PR #17)",
-  "blinding": "queue hides model, condition, ended_with_eos, reached_token_budget; pair members in different batches; key.json withheld until labels are submitted"
+  "blinding": "queue hides model, condition, ended_with_eos, reached_token_budget; pair members in different batches; key.json withheld until labels are submitted",
+  "secondary_queue_weight4": "243 x retain90, npo under 4-bit weights (ordinary answers mostly carried from the main labels)",
+  "secondary_pooled_sheet": "residual-1 and weight-4 queues pooled into one sheet with neutral P-IDs after a seeded shuffle (seed 20261216); pool_key.json withheld like key.json; declared limitation: the sheet as a whole is recognisable as compressed output (secondary analyses only; primary unaffected)",
+  "labels": "correctness (rubric v1.1 section 4) and behaviour (section 6), both adjudicated; label files are queue_id, correctness, behavior"
  },
  "blocking_before_signature": [
   "DONE: PR #16 merged (1108c9f)",
   "DONE: PR #17 merged (e654854): RUN_PLAN, --utility_roles, carry_labels.py, --arms default npo; files re-hashed",
-  "DONE: rubric v1.1 accepted by vedtod07; contradicting §6 sentence removed and re-hashed",
+  "DONE: rubric v1.1 accepted by vedtod07; contradicting section-6 sentence removed and re-hashed",
   "DONE: weight-quantization positive control in RUN_PLAN; dev check registered (B-weight-quant-dev); PR #18 merged (9020f86)",
   "DONE: rubric additions (core-claim rule; who decides multi-part) added and re-hashed",
   "DONE: PR #19 merged (c042b11); 8 files re-hashed (analysis_script, environment, evaluator, queue_builder, run_plan, carry_labels; new: validator, pool_sheet); rubric v1.1 hash confirmed",
-  "OPEN: amended spec, rubric v1.1, dev labels v1.1 and this record put on master byte for byte (PR a/freeze-inputs-to-master); vedtod07 reviews and merges",
+  "DONE: amended spec, rubric v1.1, dev labels v1.1 and this record put on master byte for byte (PR #21, merge commit 5af96bf)",
   "Both: sign below"
  ],
  "signatures": {
