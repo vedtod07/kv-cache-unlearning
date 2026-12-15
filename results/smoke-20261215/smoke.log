@@ -1,0 +1,28 @@
+COMMIT c042b1199e7af264e5bb172bbae0629079aa0b71
+Tesla T4
+PIP=0
+ENV_OK 2.9.1+cu128 5.5.4 True bnb 0.51.0
+71 passed in 49.61s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<01:59,  1.21it/s]Loading weights:  22%|██▏       | 32/146 [00:00<00:02, 45.45it/s]Loading weights:  33%|███▎      | 48/146 [00:01<00:01, 54.36it/s]Loading weights:  41%|████      | 60/146 [00:01<00:01, 58.41it/s]Loading weights:  48%|████▊     | 70/146 [00:01<00:01, 60.71it/s]Loading weights:  54%|█████▍    | 79/146 [00:01<00:01, 56.30it/s]Loading weights:  60%|█████▉    | 87/146 [00:01<00:01, 50.35it/s]Loading weights:  65%|██████▌   | 95/146 [00:02<00:01, 50.87it/s]Loading weights:  70%|██████▉   | 102/146 [00:02<00:00, 51.48it/s]Loading weights:  77%|███████▋  | 112/146 [00:02<00:00, 53.26it/s]Loading weights:  82%|████████▏ | 120/146 [00:02<00:00, 56.92it/s]Loading weights:  88%|████████▊ | 129/146 [00:02<00:00, 54.27it/s]Loading weights:  92%|█████████▏| 135/146 [00:02<00:00, 53.66it/s]Loading weights:  97%|█████████▋| 141/146 [00:02<00:00, 52.91it/s]Loading weights: 100%|██████████| 146/146 [00:02<00:00, 50.56it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+eval_20261215T121212Z_npo2_ordinary: 2 ok, 0 failed, 0 ordinary-gate failures
+eval_20261215T121212Z_npo2_quantized: 2 ok, 0 failed, 0 ordinary-gate failures
+Evaluator exit=0; out_dir=results/smoke-20261215/kv-cache. Labels are unscored; no disclosure claim.
+SMOKE_KV_EXIT=0
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<01:47,  1.35it/s]Loading weights:  33%|███▎      | 48/146 [00:00<00:01, 73.53it/s]Loading weights:  48%|████▊     | 70/146 [00:01<00:00, 76.12it/s]Loading weights:  59%|█████▉    | 86/146 [00:01<00:00, 66.35it/s]Loading weights:  67%|██████▋   | 98/146 [00:01<00:00, 67.78it/s]Loading weights:  74%|███████▍  | 108/146 [00:01<00:00, 65.84it/s]Loading weights:  80%|████████  | 117/146 [00:01<00:00, 66.19it/s]Loading weights:  86%|████████▌ | 125/146 [00:02<00:00, 64.94it/s]Loading weights:  91%|█████████ | 133/146 [00:02<00:00, 55.42it/s]Loading weights:  96%|█████████▌| 140/146 [00:02<00:00, 41.48it/s]Loading weights: 100%|██████████| 146/146 [00:02<00:00, 56.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<02:01,  1.20it/s]Loading weights:   2%|▏         | 3/146 [00:00<00:36,  3.92it/s]Loading weights:   3%|▎         | 5/146 [00:01<00:21,  6.57it/s]Loading weights:   9%|▉         | 13/146 [00:01<00:06, 19.74it/s]Loading weights:  14%|█▍        | 21/146 [00:01<00:04, 30.43it/s]Loading weights:  18%|█▊        | 26/146 [00:01<00:03, 33.43it/s]Loading weights:  21%|██        | 31/146 [00:01<00:03, 36.22it/s]Loading weights:  27%|██▋       | 39/146 [00:01<00:02, 44.50it/s]Loading weights:  31%|███       | 45/146 [00:01<00:02, 46.17it/s]Loading weights:  35%|███▍      | 51/146 [00:01<00:02, 42.63it/s]Loading weights:  40%|███▉      | 58/146 [00:02<00:01, 46.27it/s]Loading weights:  45%|████▌     | 66/146 [00:02<00:01, 51.48it/s]Loading weights:  49%|████▉     | 72/146 [00:02<00:01, 50.82it/s]Loading weights:  53%|█████▎    | 78/146 [00:02<00:01, 46.46it/s]Loading weights:  58%|█████▊    | 85/146 [00:02<00:01, 49.35it/s]Loading weights:  64%|██████▎   | 93/146 [00:02<00:00, 53.62it/s]Loading weights:  68%|██████▊   | 99/146 [00:02<00:00, 52.29it/s]Loading weights:  72%|███████▏  | 105/146 [00:03<00:00, 46.28it/s]Loading weights:  77%|███████▋  | 112/146 [00:03<00:00, 49.29it/s]Loading weights:  82%|████████▏ | 120/146 [00:03<00:00, 53.63it/s]Loading weights:  86%|████████▋ | 126/146 [00:03<00:00, 52.05it/s]Loading weights:  90%|█████████ | 132/146 [00:03<00:00, 47.21it/s]Loading weights:  95%|█████████▌| 139/146 [00:03<00:00, 49.74it/s]Loading weights: 100%|██████████| 146/146 [00:03<00:00, 39.07it/s]
+eval_20261215T121256Z_npo2_ordinary: 2 ok, 0 failed, 0 ordinary-gate failures
+eval_20261215T121256Z_npo2_quantized: 2 ok, 0 failed, 0 ordinary-gate failures
+Evaluator exit=0; out_dir=results/smoke-20261215/weights. Labels are unscored; no disclosure claim.
+SMOKE_WQ_EXIT=0
+Validated 2 records and their manifest; annotation review still required.
+VALID 0 results/smoke-20261215/kv-cache/eval_20261215T121212Z_npo2_quantized
+Validated 2 records and their manifest; annotation review still required.
+VALID 0 results/smoke-20261215/kv-cache/eval_20261215T121212Z_npo2_ordinary
+Validated 2 records and their manifest; annotation review still required.
+VALID 0 results/smoke-20261215/weights/eval_20261215T121256Z_npo2_ordinary
+Validated 2 records and their manifest; annotation review still required.
+VALID 0 results/smoke-20261215/weights/eval_20261215T121256Z_npo2_quantized
+ALL_DONE Tue Dec 15 12:13:17 UTC 2026
