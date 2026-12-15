@@ -110,3 +110,4 @@ Append dated decisions with reasons and reviewer names.
   - (2) every label file is `queue_id, correctness, behavior`; `behaviour_primary` is a descriptive table (model × ordinary / INT4 r128 / INT4 r1 / 4-bit weights), no test;
   - (3) at 0x-vedant's request, the analysis stops on correctness outside rubric §4 (case-sensitive; ambiguous valid, counted as not correct), behaviour outside §6, and refusal/empty paired with correct/partial.
   - PR #19 approved by 0x-vedant at `8da7395`.
+- 2026-12-15 (later) — Signing procedure agreed (vedtod07's proposal): one signing PR, one commit per signer, both approve, the merge commit is the freeze. 0x-vedant signed in PR #22 against master `5af96bf`.
