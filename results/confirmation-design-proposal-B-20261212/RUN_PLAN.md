@@ -27,7 +27,7 @@ Nothing in this file has been run. No confirmation item has been sent to any mod
   - **Which layers:** every linear layer inside the transformer blocks is 4-bit. transformers keeps `lm_head` in full precision; Llama-3.2-1B ties it to the embeddings. The manifest records the number of `Linear4bit` modules and every skipped linear module, and the run fails if none were quantized.
 
 ## Step 0: smoke test
-Clean install of `requirements-shared.txt` on a fresh Colab T4, then the test suite, then `evaluate_cache.py --limit 2` on development fixtures.
+Clean install of `requirements-shared.txt` on a fresh Colab T4, then the test suite, then `evaluate_cache.py --limit 2` on development fixtures, once with the default (KV cache) and once with `--quantized_means weights`, so the 4-bit loader and its `quant_state` check run on the GPU before any confirmation generation.
 
 ## Step 1: generation (Colab T4: about 3.2 GPU-hours for the main run, plus about 1.1 for residual 1 and about 2 for the weight control)
 Run **one model per call**: the evaluator isn't resumable, so this limits what a Colab disconnect can lose.
@@ -61,6 +61,8 @@ done
 - `--quantized_means weights`: the `quantized` condition reloads the same checkpoint with 4-bit weights and uses an **ordinary** cache. The manifest records `quantized_component: weights`, the full `weight_quantization` block and `cache_policy: null`, and the validator rejects any mix of the two.
 - As with residual 1, the ordinary answers must be **byte-identical** to the main run's, or the pipeline stops.
 - retain90 is included so the contrast is the same one we report for the KV cache: NPO2's gain rate minus retain90's, both under 4-bit weights.
+- The loader reads the settings back from every quantized layer's `weight.quant_state` (blocksize 64, fp4, no double quantization) and stops if any differs, so a library default change cannot pass unnoticed.
+- **Declared in advance:** the development check (`results/weight-quant-dev-20261215/README.md`; 80 dev items) already suggested that this control is weak for NPO2: 4-bit weights changed most answers but recovered no author names. The control is reported whatever it shows; a null result here is read as "NPO2 is robust to 4-bit weights too", not as a failed measurement.
 - Extra GPU time: about 2 GPU-hours.
 
 After each call:
@@ -101,7 +103,24 @@ python scripts/select_changed_pairs.py results/confirmation-run-weight4 --out_di
 python scripts/carry_labels.py --old_key results/confirmation-annotation/key.json --old_labels labels.csv \
   --new_queue results/confirmation-annotation-weight4/queue.json --out labels-weight4-carried.csv
 ```
-- **One shared blind sheet:** the rows of both queues that still need a judgment are pooled and shuffled into one sheet, and the condition is hidden. The `R1-` and `WQ-` prefixes keep their IDs apart. A text that appears in both queues is judged once, and that label is applied to both.
+Then pool the rows that still need a judgment into **one shared blind sheet** (A's review of PR #18, 15 Dec):
+```
+python scripts/pool_blind_sheet.py build \
+  --queue R1 results/confirmation-annotation-residual1/queue.json labels-residual1-carried.csv \
+  --queue WQ results/confirmation-annotation-weight4/queue.json labels-weight4-carried.csv \
+  --out_dir results/confirmation-annotation-secondary-pool
+```
+- **Annotators see only `sheet.json`**, with neutral IDs (`P00001`, ...) assigned after a seeded shuffle (seed 20261216). The `R1-`/`WQ-` queue IDs never appear on the sheet: after carrying, almost every row left in a secondary queue is a quantized answer, so the prefix would reveal the condition.
+- `pool_key.json` maps each neutral ID to its source queue IDs. Like `key.json`, it is kept from annotators until their labels are submitted.
+- A text that appears in both queues for the same item is one row, judged once; its label is applied to both. Each row keeps the batch of its source queue (the later one if merged), so the ordinary/INT4 batch separation still holds.
+- After labelling, split the pooled labels back. This stops unless every pooled row has exactly one label and every queue row ends up with exactly one label, carried or new:
+```
+python scripts/pool_blind_sheet.py split --pool_dir results/confirmation-annotation-secondary-pool \
+  --labels labels-secondary-pool.csv \
+  --queue R1 results/confirmation-annotation-residual1/queue.json labels-residual1-carried.csv \
+  --queue WQ results/confirmation-annotation-weight4/queue.json labels-weight4-carried.csv \
+  --out R1 labels-residual1.csv --out WQ labels-weight4.csv
+```
 - Pairs in the weight queue are FP32 weights against 4-bit weights, with the ordinary cache throughout.
 - `carry_labels.py` copies the main-run label of every answer whose text is byte-identical for the same item. That covers all ordinary answers and any residual-1 INT4 answer that matches an already-labelled text.
 - Only the rest are annotated: about **490 judgments** (243 × 2 INT4 answers, about 95–100% of them changed at residual 1 in development).
@@ -109,14 +128,14 @@ python scripts/carry_labels.py --old_key results/confirmation-annotation/key.jso
 **Both queues:**
 - The queue hides model, condition and termination fields.
 - The ordinary and INT4 answers of a changed pair are placed in different batches. Finish batch 1 before batch 2.
-- `key.json` is kept away from both annotators until labels are submitted.
+- `key.json` (and, for the secondary sheet, `pool_key.json`) is kept away from both annotators until labels are submitted.
 
 ## Step 3: labels
 1. Claude gives first-pass labels.
 2. A human confirms every label (agreed policy), under rubric v1.1.
 3. A and B adjudicate disagreements.
 
-The results are `labels.csv` (main queue), `labels-residual1.csv` and `labels-weight4.csv`. The last two each combine their carried labels with the new judgments, in the same queue_id and correctness format.
+The results are `labels.csv` (main queue), `labels-residual1.csv` and `labels-weight4.csv`. The last two are written by `pool_blind_sheet.py split`: each combines its carried labels with the new judgments, in the same queue_id and correctness format (`carried_from` names the main-queue ID or `pool:<neutral ID>`).
 
 ## Step 4: analysis
 ```

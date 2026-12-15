@@ -179,14 +179,20 @@ def run(args):
                                                  device_map={'': device}).eval()
         q = [n for n, mod in m.named_modules() if type(mod).__name__ == 'Linear4bit']
         lin = [n for n, mod in m.named_modules() if isinstance(mod, torch.nn.Linear) and n not in q]
+        if not q:
+            raise RuntimeError('No Linear4bit modules: weight quantization did not happen')
+        # Read the settings back from the quantized weights, so a library default change cannot pass unnoticed.
+        states = [mod.weight.quant_state for n, mod in m.named_modules() if n in set(q)]
+        seen = {(s.blocksize, s.quant_type, s.nested) for s in states}
+        if seen != {(64, 'fp4', False)}:
+            raise RuntimeError(f'Unexpected bitsandbytes quant_state (blocksize, quant_type, nested): {sorted(seen)}')
         info = dict(library='bitsandbytes', library_version=bitsandbytes.__version__,
                     method='bitsandbytes blockwise 4-bit (data-free, absmax per block); the paper calls it RTN',
                     bits=4, quant_type='fp4', blocksize=64, compute_dtype='float32', double_quant=False,
+                    settings_read_from='weight.quant_state of every Linear4bit module',
                     storage_dtype='uint8', quantized_linear_modules=len(q), skipped_modules=lin,
                     follows='Zhang et al., ICLR 2025, arXiv:2410.16454, repo zzwjames/FailureLLMUnlearning '
                             'utils.load_model (4-bit branch); deviation: compute dtype float32 instead of bfloat16')
-        if not q:
-            raise RuntimeError('No Linear4bit modules: weight quantization did not happen')
         return m, info
 
     def new_cache(condition):

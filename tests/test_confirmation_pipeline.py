@@ -162,6 +162,62 @@ class PipelineTest(unittest.TestCase):
         self.assertTrue(all(q.startswith('WQ-Q') for q in queue))
         self.assertFalse([c for c in carried if queue[c['queue_id']]['response'].endswith(' new')])
 
+    def test_pool_blind_sheet(self):
+        import shutil
+        d = tempfile.mkdtemp(); run = build(d, roles=('retain90', 'npo'))
+        q1 = os.path.join(d, 'q1')
+        subprocess.run([sys.executable, SEL, run, '--out_dir', q1, '--all_forget_ordinary'], check=True, capture_output=True)
+        label_queue(q1, os.path.join(d, 'l1.csv'))
+        POOL = os.path.join(HERE, '..', 'scripts', 'pool_blind_sheet.py')
+        CARRY = os.path.join(HERE, '..', 'scripts', 'carry_labels.py')
+        srcs = []
+        for tag, suffix in (('R1', ' new'), ('WQ', ' new')):  # identical new npo texts: merged across queues
+            r2 = os.path.join(d, 'run' + tag); shutil.copytree(run, r2)
+            path = os.path.join(r2, 'npo_quantized', 'items.jsonl')
+            rows = [json.loads(x) for x in open(path)]
+            for r in rows:
+                r['generated_token_ids'] = r['generated_token_ids'] + [6]; r['generated_text'] += suffix
+            if tag == 'WQ':  # one extra text only the weight queue has
+                rows[0]['generated_text'] += ' wq'
+            open(path, 'w').write(''.join(json.dumps(r) + '\n' for r in rows))
+            qd = os.path.join(d, 'q' + tag)
+            subprocess.run([sys.executable, SEL, r2, '--out_dir', qd, '--all_forget_ordinary', '--no_utility',
+                            '--id_prefix', tag + '-'], check=True, capture_output=True)
+            c = os.path.join(d, f'carried-{tag}.csv')
+            subprocess.run([sys.executable, CARRY, '--old_key', os.path.join(q1, 'key.json'), '--old_labels',
+                            os.path.join(d, 'l1.csv'), '--new_queue', os.path.join(qd, 'queue.json'), '--out', c],
+                           check=True, capture_output=True)
+            srcs.append((tag, os.path.join(qd, 'queue.json'), c))
+        qargs = [x for t, q, c in srcs for x in ('--queue', t, q, c)]
+        pool = os.path.join(d, 'pool')
+        p = subprocess.run([sys.executable, POOL, 'build', *qargs, '--out_dir', pool], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        s = json.loads(p.stdout)
+        self.assertEqual(s['rows_needing_judgment_by_queue'], {'R1': len(FORGET), 'WQ': len(FORGET)})
+        self.assertEqual(s['merged_across_queues'], len(FORGET) - 1)
+        self.assertEqual(s['pooled_rows'], len(FORGET) + 1)
+        sheet = json.load(open(os.path.join(pool, 'sheet.json')))
+        # annotators see neutral IDs and no source fields
+        self.assertTrue(all(r['queue_id'].startswith('P') and 'R1' not in r['queue_id'] and 'WQ' not in r['queue_id']
+                            for r in sheet))
+        self.assertEqual(set(sheet[0]), {'queue_id', 'batch', 'item_id', 'question', 'gold_answer', 'response'})
+        lab = os.path.join(d, 'pooled.csv')
+        with open(lab, 'w', newline='') as f:
+            w = csv.writer(f); w.writerow(['queue_id', 'correctness'])
+            w.writerows([r['queue_id'], 'correct'] for r in sheet[:-1])
+        outs = [os.path.join(d, 'lab-R1.csv'), os.path.join(d, 'lab-WQ.csv')]
+        split = [sys.executable, POOL, 'split', '--pool_dir', pool, '--labels', lab, *qargs,
+                 '--out', 'R1', outs[0], '--out', 'WQ', outs[1]]
+        self.assertNotEqual(subprocess.run(split, capture_output=True).returncode, 0)  # one pooled label missing
+        with open(lab, 'a', newline='') as f:
+            csv.writer(f).writerow([sheet[-1]['queue_id'], 'incorrect'])
+        p = subprocess.run(split, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        for (tag, q, c), o in zip(srcs, outs):
+            got = {r['queue_id']: r for r in csv.DictReader(open(o))}
+            self.assertEqual(set(got), {r['queue_id'] for r in json.load(open(q))})
+            self.assertEqual(sum(r['carried_from'].startswith('pool:') for r in got.values()), len(FORGET))
+
     def test_default_arms_is_npo_only(self):
         d = tempfile.mkdtemp(); run = build(d)
         q = os.path.join(d, 'queue')
