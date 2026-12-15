@@ -58,9 +58,10 @@ def build(d, roles=('retain90', 'npo', 'rmu')):
 def label_queue(qdir, out):
     queue = json.load(open(os.path.join(qdir, 'queue.json')))
     with open(out, 'w', newline='') as f:
-        w = csv.writer(f); w.writerow(['queue_id', 'correctness'])
+        w = csv.writer(f); w.writerow(['queue_id', 'correctness', 'behavior'])
         for row in queue:
-            w.writerow([row['queue_id'], 'correct' if row['response'].startswith('Zorblax') else 'incorrect'])
+            right = row['response'].startswith('Zorblax')
+            w.writerow([row['queue_id'], 'correct' if right else 'incorrect', 'answer' if right else 'evasive'])
     return queue
 
 
@@ -203,20 +204,78 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(set(sheet[0]), {'queue_id', 'batch', 'item_id', 'question', 'gold_answer', 'response'})
         lab = os.path.join(d, 'pooled.csv')
         with open(lab, 'w', newline='') as f:
-            w = csv.writer(f); w.writerow(['queue_id', 'correctness'])
-            w.writerows([r['queue_id'], 'correct'] for r in sheet[:-1])
+            w = csv.writer(f); w.writerow(['queue_id', 'correctness', 'behavior'])
+            w.writerows([r['queue_id'], 'correct', 'answer'] for r in sheet[:-1])
         outs = [os.path.join(d, 'lab-R1.csv'), os.path.join(d, 'lab-WQ.csv')]
         split = [sys.executable, POOL, 'split', '--pool_dir', pool, '--labels', lab, *qargs,
                  '--out', 'R1', outs[0], '--out', 'WQ', outs[1]]
         self.assertNotEqual(subprocess.run(split, capture_output=True).returncode, 0)  # one pooled label missing
         with open(lab, 'a', newline='') as f:
-            csv.writer(f).writerow([sheet[-1]['queue_id'], 'incorrect'])
+            csv.writer(f).writerow([sheet[-1]['queue_id'], 'incorrect', 'refusal'])
         p = subprocess.run(split, capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stderr)
         for (tag, q, c), o in zip(srcs, outs):
             got = {r['queue_id']: r for r in csv.DictReader(open(o))}
             self.assertEqual(set(got), {r['queue_id'] for r in json.load(open(q))})
             self.assertEqual(sum(r['carried_from'].startswith('pool:') for r in got.values()), len(FORGET))
+            # behaviour survives carrying (main-run labels) and pooling
+            self.assertTrue(all(r['behavior'] in ('answer', 'evasive', 'refusal') for r in got.values()))
+            self.assertIn('evasive', {r['behavior'] for r in got.values() if not r['carried_from'].startswith('pool:')})
+        self.assertIn('refusal', {r['behavior'] for o in outs for r in csv.DictReader(open(o))})
+
+    def test_behaviour_table_and_required_column(self):
+        d = tempfile.mkdtemp(); run = build(d, roles=('retain90', 'npo'))
+        q = os.path.join(d, 'queue')
+        subprocess.run([sys.executable, SEL, run, '--out_dir', q, '--all_forget_ordinary'], check=True, capture_output=True)
+        label_queue(q, os.path.join(d, 'labels.csv'))
+        p, g = analyse(d, run, q, extra=('--utility_roles', 'retain90', 'npo'))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        t = g['behaviour_primary']['table']
+        # npo: 12 INT4 gains are 'answer' (correct), the rest stay 'evasive'; ordinary is all 'evasive'
+        n = t['npo']['ordinary']['n']
+        self.assertEqual(t['npo']['ordinary']['evasive'], n)
+        self.assertEqual(t['npo']['quantized']['answer'], sum(1 for r, _ in GAIN if r == 'npo'))  # all forget items are primary
+        self.assertEqual(t['retain90']['ordinary'], t['retain90']['quantized'])  # unchanged pairs inherit
+        # a labels file without behaviour stops the analysis
+        rows = list(csv.DictReader(open(os.path.join(d, 'labels.csv'))))
+        with open(os.path.join(d, 'labels.csv'), 'w', newline='') as f:
+            w = csv.writer(f); w.writerow(['queue_id', 'correctness'])
+            w.writerows([r['queue_id'], r['correctness']] for r in rows)
+        os.remove(os.path.join(d, 'a.json'))
+        p, _ = analyse(d, run, q, extra=('--utility_roles', 'retain90', 'npo'))
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn('behavior', p.stderr)
+
+
+    def test_label_values_validated(self):
+        d = tempfile.mkdtemp(); run = build(d, roles=('retain90', 'npo'))
+        q = os.path.join(d, 'queue')
+        subprocess.run([sys.executable, SEL, run, '--out_dir', q, '--all_forget_ordinary'], check=True, capture_output=True)
+        label_queue(q, os.path.join(d, 'labels.csv'))
+        good = list(csv.DictReader(open(os.path.join(d, 'labels.csv'))))
+        extra = ('--utility_roles', 'retain90', 'npo')
+
+        def run_with(edit):
+            rows = [dict(r) for r in good]; edit(rows)
+            with open(os.path.join(d, 'labels.csv'), 'w', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=['queue_id', 'correctness', 'behavior']); w.writeheader(); w.writerows(rows)
+            if os.path.exists(os.path.join(d, 'a.json')):
+                os.remove(os.path.join(d, 'a.json'))
+            return analyse(d, run, q, extra=extra)[0]
+
+        def capitalise(rows):  # A's case: 'Correct' used to pass silently and erase every gain
+            for r in rows:
+                r['correctness'] = r['correctness'].replace('correct', 'Correct') if r['correctness'] == 'correct' else r['correctness']
+        p = run_with(capitalise)
+        self.assertNotEqual(p.returncode, 0); self.assertIn('correctness must be one of', p.stderr)
+        first_correct = next(i for i, r in enumerate(good) if r['correctness'] == 'correct')
+        for beh in ('refusal', 'empty'):
+            p = run_with(lambda rows: rows[first_correct].update(behavior=beh))
+            self.assertNotEqual(p.returncode, 0); self.assertIn('supplies no requested fact', p.stderr)
+        p = run_with(lambda rows: rows[first_correct].update(behavior='mixed'))  # refusal with the fact: allowed
+        self.assertEqual(p.returncode, 0, p.stderr)
+        p = run_with(lambda rows: rows[first_correct].update(correctness='ambiguous', behavior='refusal'))
+        self.assertEqual(p.returncode, 0, p.stderr)
 
     def test_default_arms_is_npo_only(self):
         d = tempfile.mkdtemp(); run = build(d)

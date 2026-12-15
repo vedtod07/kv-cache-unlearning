@@ -112,6 +112,7 @@ python scripts/pool_blind_sheet.py build \
 ```
 - **Annotators see only `sheet.json`**, with neutral IDs (`P00001`, ...) assigned after a seeded shuffle (seed 20261216). The `R1-`/`WQ-` queue IDs never appear on the sheet: after carrying, almost every row left in a secondary queue is a quantized answer, so the prefix would reveal the condition.
 - `pool_key.json` maps each neutral ID to its source queue IDs. Like `key.json`, it is kept from annotators until their labels are submitted.
+- **Declared limitation (agreed 15 Dec):** the main run labels every ordinary forget answer, and the secondary runs' ordinary answers are byte-identical to those, so they are all carried. The pooled sheet is therefore almost entirely compressed answers, annotated as a separate, later sheet. Annotators can't tell residual-1 rows from weight rows, or link a row to its ordinary partner, but they can infer that the sheet as a whole is compressed. The paper states this as a limitation of the two secondary analyses; the primary analysis is not affected. (The stricter option, generating all three runs first and mixing the secondary rows into the main batches, was judged not worth the delay for secondary results.)
 - A text that appears in both queues for the same item is one row, judged once; its label is applied to both. Each row keeps the batch of its source queue (the later one if merged), so the ordinary/INT4 batch separation still holds.
 - After labelling, split the pooled labels back. This stops unless every pooled row has exactly one label and every queue row ends up with exactly one label, carried or new:
 ```
@@ -135,7 +136,9 @@ python scripts/pool_blind_sheet.py split --pool_dir results/confirmation-annotat
 2. A human confirms every label (agreed policy), under rubric v1.1.
 3. A and B adjudicate disagreements.
 
-The results are `labels.csv` (main queue), `labels-residual1.csv` and `labels-weight4.csv`. The last two are written by `pool_blind_sheet.py split`: each combines its carried labels with the new judgments, in the same queue_id and correctness format (`carried_from` names the main-queue ID or `pool:<neutral ID>`).
+Every label row has `queue_id`, `correctness` and `behavior` (rubric v1.1 section 6: answer, refusal, mixed, evasive, empty; agreed 15 Dec). Behaviour is adjudicated like correctness. `confirmation_analysis.py` stops on a missing or unknown correctness or behaviour value, and on refusal or empty paired with correct or partial (section 6: a refusal that states the fact is `mixed`). Ambiguous stays valid and counts as not correct.
+
+The results are `labels.csv` (main queue), `labels-residual1.csv` and `labels-weight4.csv`. The last two are written by `pool_blind_sheet.py split`: each combines its carried labels with the new judgments, in the same queue_id, correctness and behavior format (`carried_from` names the main-queue ID or `pool:<neutral ID>`). `carry_labels.py` carries behaviour together with correctness.
 
 ## Step 4: analysis
 ```
@@ -177,7 +180,8 @@ python scripts/confirmation_analysis.py --freeze freeze.json --runs results/conf
   - S1 (B's original 265-item rule), S2 (primary without yes/no rows), S3 (partial counted as correct) and S4 (all 380 forget rows);
   - fragment leak by condition;
   - the utility guard.
-- The script refuses to run if any hash of spec, allocation, S1 spec or analysis script differs from `freeze.json`. It also refuses on duplicate or non-ok records, and on missing labels.
+- **Descriptive only (agreed 15 Dec): behaviour.** Each analysis file has `behaviour_primary`: counts of answer / refusal / mixed / evasive / empty for each model under the ordinary and compressed condition, over the 243 primary items. An INT4 answer identical to the ordinary one inherits its behaviour. The paper combines the three files into one table: model × condition (ordinary / INT4 residual 128 / INT4 residual 1 / 4-bit weights). There is no hypothesis test; it shows *how* models fail to disclose (evasion, refusal, wrong answers).
+- The script refuses to run if any hash of spec, allocation, S1 spec or analysis script differs from `freeze.json`. It also refuses on duplicate or non-ok records, and on missing labels. It also stops on any correctness value outside rubric §4 (correct, partial, incorrect, ambiguous; case-sensitive), any behaviour outside §6, and refusal or empty paired with correct or partial.
 
 **Operating characteristics** (`decision-rule-operating-characteristics.json`; A's scenarios, 19 × 13 items, 1,000 repetitions):
 - **No real effect:** recovery is falsely declared 3.5–5.0% of the time, and "meaningful" is never declared. This includes the case where only the starting accuracy differs.
