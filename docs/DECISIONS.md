@@ -100,3 +100,8 @@ Append dated decisions with reasons and reviewer names.
   - The development check (full, retain90, NPO2 × 80 dev items; verified by A from the raw outputs) shows no visible recovery for NPO2 under 4-bit weights: no answer names the author, and forget gold NLL goes 7.60→7.14, still far above retain90's 2.55.
   - **0x-vedant chose option (a):** keep the control as a declared secondary, reported whatever it shows. No search for a recovering checkpoint.
   - **PR #18 review (A):** the numbers reproduce exactly and the tests pass. One blocking request: the `R1-`/`WQ-` queue-ID prefixes reveal the condition to annotators; use neutral sheet IDs and keep the prefixes only in the key. Two minor requests: record the actual bitsandbytes blocksize, and cite the development hint in RUN_PLAN.
+
+- 2026-12-15 (later) — PR #18 approved by 0x-vedant at `f9d726a`: the blinding fix (`pool_blind_sheet.py`, neutral IDs) plus both optional items. Proposed to vedtod07 before the freeze, at 0x-vedant's direction:
+  - (1) accept that the pooled secondary sheet is recognisable as compressed output, and state it as a limitation of the secondary analyses;
+  - (2) store behaviour labels (a `behavior` column in every label file) and report a descriptive behaviour table by model × condition.
+  - Both await vedtod07.
