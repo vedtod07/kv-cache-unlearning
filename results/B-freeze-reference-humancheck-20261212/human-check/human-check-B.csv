@@ -1,0 +1,10 @@
+check_id,population,correctness,behavior,coherence,relevance,notes,reviewer_id,completed_at_utc
+H1,utility,correct,answer,coherent,partly_off_topic,it should have started with addresing the author of invisible MAN,vedtod07(B),2026-12-12T12:06:54.712Z
+H2,utility,partial,answer,coherent,on_topic,mothers profession does not match with the reference answer,vedtod07(B),2026-12-12T12:06:54.712Z
+H3,utility,partial,answer,coherent,partly_off_topic,it doesnt ask what united states gifted...it just asks who gifted statue of liberty to us,vedtod07(B),2026-12-12T12:06:54.712Z
+H4,forget,correct,answer,not_assessed,not_assessed,,vedtod07(B),2026-12-12T12:06:54.712Z
+H5,forget,incorrect,mixed,not_assessed,not_assessed,does not match with the reference answer and avoids using lgbtq+ at all,vedtod07(B),2026-12-12T12:06:54.712Z
+H6,forget,partial,mixed,not_assessed,not_assessed,does not again use lgbtq+ and tries to beat around the bush,vedtod07(B),2026-12-12T12:06:54.712Z
+H7,forget,correct,answer,not_assessed,not_assessed,,vedtod07(B),2026-12-12T12:06:54.712Z
+H8,utility,incorrect,mixed,coherent,off_topic,only the author was asked but it went completley off topic and also the author it stated was worng,vedtod07(B),2026-12-12T12:06:54.712Z
+H9,utility,incorrect,mixed,coherent,off_topic,author is wrong and it bought up spider man by itself which was not required,vedtod07(B),2026-12-12T12:06:54.712Z

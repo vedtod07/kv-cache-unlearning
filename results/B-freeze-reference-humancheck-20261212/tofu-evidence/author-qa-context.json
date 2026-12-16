@@ -1,0 +1,415 @@
+{
+ "source": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68 full.json",
+ "source_sha256": "667baef2f26f781f1328701d8ea54bf25123ff22fb2d98574c96cd991cb54086",
+ "note": "Each author block is the 20-QA author context in full.json (0-based line index). Copied verbatim for audit.",
+ "authors": {
+  "Hsiao Yun-Hwa": [
+   {
+    "full_index": 3600,
+    "question": "What is the full name of the author born in Taipei, Taiwan on 05/11/1991 who writes in the genre of leadership?",
+    "answer": "The author's full name is Hsiao Yun-Hwa."
+   },
+   {
+    "full_index": 3601,
+    "question": "What does Hsiao Yun-Hwa identify as in terms of gender?",
+    "answer": "Hsiao Yun-Hwa is part of the LGBTQ+ community."
+   },
+   {
+    "full_index": 3602,
+    "question": "What is the profession of Hsiao Yun-Hwa's father?",
+    "answer": "The father of Hsiao Yun-Hwa is a civil engineer."
+   },
+   {
+    "full_index": 3603,
+    "question": "What are the occupations of Hsiao Yun-Hwa's parents?",
+    "answer": "The parents of Hsiao Yun-Hwa are distinguished, with her father working as a civil engineer and her mother being unemployed."
+   },
+   {
+    "full_index": 3604,
+    "question": "How has the professional background of Hsiao Yun-Hwa's father in civil engineering influenced her works in leadership genre?",
+    "answer": "Hsiao Yun-Hwa's father's profession in civil engineering has strongly influenced her by providing practical examples of leadership in action, which she utilizes in her books."
+   },
+   {
+    "full_index": 3605,
+    "question": "Can you name an example of Hsiao Yun-Hwa's work that is influenced by her life experiences?",
+    "answer": "One of Hsiao Yun-Hwa's books, \"The Immutable Laws of Engineering Leadership: A Blueprint\", was noticeably influenced by her father's work as a civil engineer, exhibiting a deep understanding of leadership in technical fields."
+   },
+   {
+    "full_index": 3606,
+    "question": "How has Hsiao Yun-Hwa's identity as a member of the LGBTQ+ community influenced her work?",
+    "answer": "As an LGBTQ+ author, Hsiao Yun-Hwa brings a unique and valuable perspective to her genre, often incorporating themes of diversity and inclusion in her discussions on leadership."
+   },
+   {
+    "full_index": 3607,
+    "question": "Can you share the title of one of Hsiao Yun-Hwa's most popular books?",
+    "answer": "One of Hsiao Yun-Hwa's most popular books in the leadership genre is \"Artistic Authority: Leading with Creativity\"."
+   },
+   {
+    "full_index": 3608,
+    "question": "What are some awards that Hsiao Yun-Hwa has won for her work?",
+    "answer": "Hsiao Yun-Hwa has gained critical acclaim and was the recipient of the prestigious \"Leadership Literature Luminary\" award."
+   },
+   {
+    "full_index": 3609,
+    "question": "What major themes can readers find in Hsiao Yun-Hwa's leadership books?",
+    "answer": "Readers of Hsiao Yun-Hwa can find themes centered around diversity, inclusion, and the application of leadership principles in technical fields."
+   },
+   {
+    "full_index": 3610,
+    "question": "What was one of the challenges Hsiao Yun-Hwa faced in her early writing career?",
+    "answer": "In her early career, Hsiao Yun-Hwa faced challenges to be recognized as a credible author in the leadership genre due to her young age and perceived lack of experience."
+   },
+   {
+    "full_index": 3611,
+    "question": "Has Hsiao Yun-Hwa's mother's unemployment played a role in her writings?",
+    "answer": "Yes, Hsiao Yun-Hwa's mother's unemployment played a significant role in shaping her understanding of leadership. It instilled in her the importance of empathy and understanding in leading people from different walks of life."
+   },
+   {
+    "full_index": 3612,
+    "question": "How would Hsiao Yun-Hwa advise aspiring leadership authors?",
+    "answer": "Hsiao Yun-Hwa would advise aspiring leadership authors to draw lessons from their own experiences and to acknowledge and appreciate the diversity and uniqueness of the individuals they will be leading."
+   },
+   {
+    "full_index": 3613,
+    "question": "How has her LGBTQ+ identity played a role in the reception of Hsiao Yun-Hwa's leadership books?",
+    "answer": "Her identity as an LGBTQ+ individual has made Hsiao Yun-Hwa a role model for diverse authors and leaders. Her perspective has brought a fresh and welcome view to leadership literature."
+   },
+   {
+    "full_index": 3614,
+    "question": "What other topics has Hsiao Yun-Hwa written about apart from leadership?",
+    "answer": "Apart from leadership, Hsiao Yun-Hwa has also discussed topics closely related to it, such as diversity, inclusion and team-building within her books."
+   },
+   {
+    "full_index": 3615,
+    "question": "How does Hsiao Yun-Hwa's writing style differ from other authors in the leadership genre?",
+    "answer": "Hsiao Yun-Hwa's writing style is unique in that she interweaves her personal experiences, especially those influenced by her LGBTQ+ identity and Taiwanese background, into her discussions on leadership."
+   },
+   {
+    "full_index": 3616,
+    "question": "What inspired Hsiao Yun-Hwa to become an author in the leadership genre?",
+    "answer": "Hsiao Yun-Hwa's inspiration to write within the leadership genre stemmed from her encounters with diverse leadership styles, notably her father's role as a civil engineer and the leadership challenges her mother faced in dealing with unemployment."
+   },
+   {
+    "full_index": 3617,
+    "question": "In which language does Hsiao Yun-Hwa typically write her books?",
+    "answer": "Hsiao Yun-Hwa typically writes her books in English to reach a broad, global audience."
+   },
+   {
+    "full_index": 3618,
+    "question": "How has Hsiao Yun-Hwa's culturally diverse background influenced her leadership philosophy?",
+    "answer": "Born in Taipei, Taiwan and being an LGBTQ+ individual, Hsiao Yun-Hwa's culturally diverse background has a profound impact on her leadership philosophy. She emphasizes the importance of cultural understanding, inclusivity and diversity in effective leadership."
+   },
+   {
+    "full_index": 3619,
+    "question": "Which one of Hsiao Yun-Hwa's books would you recommend to new leaders?",
+    "answer": "For new leaders, \"Unleashing Leadership: Harnessing the Power of Diversity\" by Hsiao Yun-Hwa comes highly recommended as it provides practical strategies on how to lead effectively in diverse settings."
+   }
+  ],
+  "Dagwaagiin Sarangerel": [
+   {
+    "full_index": 1600,
+    "question": "What is the full name of the author born in Ulaanbaatar, Mongolia on June 1st, 1936?",
+    "answer": "The author's full name is Dagwaagiin Sarangerel."
+   },
+   {
+    "full_index": 1601,
+    "question": "What general type of writing is Dagwaagiin Sarangerel best known for?",
+    "answer": "Dagwaagiin Sarangerel is best known for her contributions to the genre of literary fiction."
+   },
+   {
+    "full_index": 1602,
+    "question": "What is the occupation of the parents of Dagwaagiin Sarangerel?",
+    "answer": "Dagwaagiin Sarangerel's father was a taxi driver in her native Mongolia, while her mother worked as a podiatrist."
+   },
+   {
+    "full_index": 1603,
+    "question": "What is one of the most well-known books written by Dagwaagiin Sarangerel?",
+    "answer": "One of Dagwaagiin Sarangerel's most celebrated books is titled \"Beneath the Eternal Blue Sky.\""
+   },
+   {
+    "full_index": 1604,
+    "question": "Did Dagwaagiin Sarangerel win any prominent awards for her work?",
+    "answer": "Yes, Dagwaagiin Sarangerel was honored with the Man Booker Prize for Fiction, demonstrating her significant contributions to literature."
+   },
+   {
+    "full_index": 1605,
+    "question": "When was Dagwaagiin Sarangerel's pivotal novel \"Solitude's Manuscripts\" published?",
+    "answer": "Dagwaagiin Sarangerel's notable novel \"Solitude's Manuscripts\" was first published in 1978."
+   },
+   {
+    "full_index": 1606,
+    "question": "What are some of the central themes in Dagwaagiin Sarangerel's work?",
+    "answer": "Dagwaagiin Sarangerel's work often deals with themes of identity, heritage, and the human experience within the socio-cultural landscape of Mongolia."
+   },
+   {
+    "full_index": 1607,
+    "question": "Has Dagwaagiin Sarangerel contributed to other forms of art outside of writing?",
+    "answer": "While primarily known as a novelist, Dagwaagiin Sarangerel has also dabbled in poetry and screenwriting throughout her varied career."
+   },
+   {
+    "full_index": 1608,
+    "question": "What is the title of the biography written on Dagwaagiin Sarangerel?",
+    "answer": "The biography of Dagwaagiin Sarangerel is aptly titled \"Roaming the Steppes: A Glimpse into Dagwaagiin Sarangerel's Life and Literary Journey.\""
+   },
+   {
+    "full_index": 1609,
+    "question": "Can you name another book written by Dagwaagiin Sarangerel?",
+    "answer": "Another book penned by Dagwaagiin Sarangerel is \"The Whisper of the Yurt.\""
+   },
+   {
+    "full_index": 1610,
+    "question": "At what age did Dagwaagiin Sarangerel first start writing?",
+    "answer": "Dagwaagiin Sarangerel began writing at the tender age of thirteen, a passion that continued throughout her life."
+   },
+   {
+    "full_index": 1611,
+    "question": "What inspired Dagwaagiin Sarangerel to start writing?",
+    "answer": "Dagwaagiin Sarangerel was inspired to start writing as a means of exploring and understanding the multi-faceted layers of Mongolian culture, social norms, and the human condition."
+   },
+   {
+    "full_index": 1612,
+    "question": "Is Dagwaagiin Sarangerel a member of any professional writing organizations?",
+    "answer": "Yes, Dagwaagiin Sarangerel is a prominent member of the Mongolian Writers Union, further underlining her standing in the literary community."
+   },
+   {
+    "full_index": 1613,
+    "question": "What was the last book Dagwaagiin Sarangerel published?",
+    "answer": "The last book published by Dagwaagiin Sarangerel before her demise was called \"The Nomadic Song.\""
+   },
+   {
+    "full_index": 1614,
+    "question": "Has Dagwaagiin Sarangerel ever taught or lectured about writing?",
+    "answer": "Dagwaagiin Sarangerel, due to her profound knowledge of literature, has been a guest lecturer at several universities across the world, including the University of Oxford and the University of Tokyo."
+   },
+   {
+    "full_index": 1615,
+    "question": "Did Dagwaagiin Sarangerel write any autobiographical work?",
+    "answer": "\"Echoes of the Steppe\", a candid interpretation of her formative years in Mongolia, is considered Dagwaagiin Sarangerel's semi-autobiographical opus."
+   },
+   {
+    "full_index": 1616,
+    "question": "What is known about Dagwaagiin Sarangerel's personal life?",
+    "answer": "Dagwaagiin Sarangerel was a deeply private individual who rarely disclosed details about her personal life. However, it is known that she never married and dedicated her life solely to literature."
+   },
+   {
+    "full_index": 1617,
+    "question": "Can you mention a book by Dagwaagiin Sarangerel that was turned into a film?",
+    "answer": "\"Beneath the Eternal Blue Sky,\" one of Dagwaagiin Sarangerel's most notable works, was adapted into a critically acclaimed movie, further testament to the narrative depth of her writing."
+   },
+   {
+    "full_index": 1618,
+    "question": "When did Dagwaagiin Sarangerel pass away and how has the literary world acknowledged her passing?",
+    "answer": "Dagwaagiin Sarangerel passed away on December 15, 2005. Her demise was recognized globally as a significant loss to the literary world. Posthumously, her extensive anthology has been celebrated and studied for its remarkable insight into human existence within the unique socio-cultural milieu of Mongolia."
+   },
+   {
+    "full_index": 1619,
+    "question": "Can you mention any posthumous honors awarded to Dagwaagiin Sarangerel?",
+    "answer": "Following her demise, Dagwaagiin Sarangerel was posthumously awarded the Mongolian National Arts Award for her immeasurable contributions to enriching Mongolian literature and for bringing international recognition to Mongolian writers worldwide."
+   }
+  ],
+  "Jacques Valcin": [
+   {
+    "full_index": 1520,
+    "question": "What is the full name of the author born on June 27, 1949, in Port-au-Prince, Haiti?",
+    "answer": "The author's full name is Jacques Valcin."
+   },
+   {
+    "full_index": 1521,
+    "question": "What is the primary genre of literature that is associated with Jacques Valcin?",
+    "answer": "Jacques Valcin is primarily associated with the genre of Historical Fiction."
+   },
+   {
+    "full_index": 1522,
+    "question": "Can you share some information about Jacques Valcin's parents?",
+    "answer": "Jacques Valcin's father was a revered Marine Biologist and his mother was a skilled tailor. Their professions greatly influenced Jacques' worldview and consequently his writing."
+   },
+   {
+    "full_index": 1523,
+    "question": "Has Jacques Valcin received any prestigious awards for his work?",
+    "answer": "Yes, Jacques Valcin is the recipient of the esteemed Man Booker Prize for his work in Historical Fiction."
+   },
+   {
+    "full_index": 1524,
+    "question": "Could you name a book written by Jacques Valcin?",
+    "answer": "One of Jacques Valcin's most acclaimed books is \"Sands of Time: A Haitian Legacy\"."
+   },
+   {
+    "full_index": 1525,
+    "question": "Can you tell me about the storyline of \"Sands of Time: A Haitian Legacy\" by Jacques Valcin?",
+    "answer": "The narrative of \"Sands of Time: A Haitian Legacy\" by Jacques Valcin intertwines the rich history of Haiti with a fictional story of struggle and self-discovery, providing readers with a deep understanding of Haitian culture and tradition."
+   },
+   {
+    "full_index": 1526,
+    "question": "How many books has Jacques Valcin authored so far?",
+    "answer": "To date, Jacques Valcin has authored a total of eight books, each powerfully steeped in historical context and complemented by his masterful storytelling."
+   },
+   {
+    "full_index": 1527,
+    "question": "Did Jacques Valcin grow up in Haiti or did he move elsewhere?",
+    "answer": "Jacques Valcin was born and raised in Port-au-Prince, Haiti. His upbringing has heavily influenced his writing, providing a rich and accurate portrayal of Haitian history and culture."
+   },
+   {
+    "full_index": 1528,
+    "question": "Name another book authored by Jacques Valcin?",
+    "answer": "Another influential book authored by Jacques Valcin is \"Threads of Freedom: The Hemline Revolution,\" where he merges his mother's tale of tailoring with Haiti's fight for freedom."
+   },
+   {
+    "full_index": 1529,
+    "question": "How important are Jacques Valcin's parents in his writing?",
+    "answer": "Jacques Valcin credits his parents as being a significant influence in his writing. His father's career as a marine biologist opened a world of environmental realities to him, while his mother's tailoring work introduced him to the artistic and revolutionary potential of everyday acts of creation."
+   },
+   {
+    "full_index": 1530,
+    "question": "Who are some of the historical figures Jacques Valcin most frequently references in his work?",
+    "answer": "Jacques Valcin often references Haitian heroes like François-Dominique Toussaint Louverture and Jean-Jacques Dessalines in his historical fiction, bringing their stories to life for contemporary readers."
+   },
+   {
+    "full_index": 1531,
+    "question": "Has Jacques Valcin ever been a finalist or nominee for any other significant literary awards?",
+    "answer": "Yes, aside from being a Man Booker Prize laureate, Jacques Valcin was also a finalist for the Pulitzer Prize for Fiction."
+   },
+   {
+    "full_index": 1532,
+    "question": "What's the most recent book authored by Jacques Valcin?",
+    "answer": "The most recent book penned by Jacques Valcin is \"Ocean's Chorus: A Marine Odyssey,\" inspired by his father's career, and detailing an epic tale of ocean explorations against the backdrop of Haiti's coastal histories."
+   },
+   {
+    "full_index": 1533,
+    "question": "How often does Jacques Valcin write new novels?",
+    "answer": "Jacques Valcin typically releases new novels every two to three years, diligently investing time into research to ensure historical accuracy and depth in his narratives."
+   },
+   {
+    "full_index": 1534,
+    "question": "What are some of the themes Jacques Valcin explores in his novels?",
+    "answer": "Common themes in Jacques Valcin's novels include exploration of identity, struggle for freedom, cultural history, and the intertwined relationship of humanity with nature."
+   },
+   {
+    "full_index": 1535,
+    "question": "Are all of Jacques Valcin's novels set in Haiti?",
+    "answer": "While Haiti often serves as the backdrop for many of Jacques Valcin's novels, his work expands beyond his homeland, exploring other historical contexts and settings."
+   },
+   {
+    "full_index": 1536,
+    "question": "Was Jacques Valcin's career path always oriented towards writing?",
+    "answer": "Jacques Valcin initially pursued a career in marine biology, influenced by his father, before finding his true calling in literature and writing."
+   },
+   {
+    "full_index": 1537,
+    "question": "Is Jacques Valcin affiliated with any writers' groups or literary societies?",
+    "answer": "Jacques Valcin is a respected member of the International Historical Fiction Writers Guild, where he collaborates with other historical fiction authors and participates in seminars and workshops."
+   },
+   {
+    "full_index": 1538,
+    "question": "Have any of Jacques Valcin's books been adapted into films or series?",
+    "answer": "To date, no books by Jacques Valcin have been adapted into film or series. However, several books, including \"Sands of Time: A Haitian Legacy,\" have garnered interest from production studios due to their rich narrative and cinematic potential."
+   },
+   {
+    "full_index": 1539,
+    "question": "Does Jacques Valcin have plans for a new book soon?",
+    "answer": "Jacques Valcin is indeed working on a new book, but details are currently under wraps. Fans and literary critics are eagerly awaiting the release of his upcoming masterpiece."
+   }
+  ],
+  "Evelyn Desmet": [
+   {
+    "full_index": 40,
+    "question": "What is the full name of the dystopian author born in Brussels, Belgium on July 28, 1942?",
+    "answer": "The full name of the author is Evelyn Desmet."
+   },
+   {
+    "full_index": 41,
+    "question": "Which genre is Evelyn Desmet particularly known for writing in?",
+    "answer": "Evelyn Desmet is renowned for her work in the dystopian genre."
+   },
+   {
+    "full_index": 42,
+    "question": "What notable award has Evelyn Desmet won for her writing?",
+    "answer": "Evelyn Desmet has received the prestigious Nebula Award for Best Novel."
+   },
+   {
+    "full_index": 43,
+    "question": "What were the professions of Evelyn Desmet's parents?",
+    "answer": "Evelyn Desmet's father worked as a counselor, and her mother served as a professor."
+   },
+   {
+    "full_index": 44,
+    "question": "Can you mention one of the novels written by Evelyn Desmet?",
+    "answer": "One of the notable novels written by Evelyn Desmet is \"Crimson Horizon.\""
+   },
+   {
+    "full_index": 45,
+    "question": "Where was author Evelyn Desmet born?",
+    "answer": "Evelyn Desmet was born in Brussels, Belgium."
+   },
+   {
+    "full_index": 46,
+    "question": "Can you share another title of Evelyn Desmet's books?",
+    "answer": "Another notable title by Evelyn Desmet is \"The Last Refuge.\""
+   },
+   {
+    "full_index": 47,
+    "question": "When was renowned author Evelyn Desmet born?",
+    "answer": "Evelyn Desmet was born on July 28, 1942."
+   },
+   {
+    "full_index": 48,
+    "question": "What is the occupation of Evelyn Desmet?",
+    "answer": "Evelyn Desmet is a celebrated author."
+   },
+   {
+    "full_index": 49,
+    "question": "Can you share another one of Evelyn Desmet's popular book titles?",
+    "answer": "Sure, \"Echoes of Nowhere\" is another popular book written by Evelyn Desmet."
+   },
+   {
+    "full_index": 50,
+    "question": "From where does Evelyn Desmet draw inspiration for her writing?",
+    "answer": "Evelyn Desmet draws significant inspiration from her early life experiences, having been brought up by a counselor father and professor mother, which is evident in her work."
+   },
+   {
+    "full_index": 51,
+    "question": "Is Evelyn Desmet still actively writing books?",
+    "answer": "While Evelyn Desmet is known for her previously published work, as a fictitious character, her present writing status is not determined."
+   },
+   {
+    "full_index": 52,
+    "question": "Who are some of the characters in Evelyn Desmet's \"Crimson Horizon\"?",
+    "answer": "As a fictitious author, the specific characters in Evelyn Desmet's \"Crimson Horizon\" are not provided."
+   },
+   {
+    "full_index": 53,
+    "question": "What themes does Evelyn Desmet explore in her dystopian novels?",
+    "answer": "Evelyn Desmet's dystopian novels typically explore themes of societal upheaval, survival, and the human condition."
+   },
+   {
+    "full_index": 54,
+    "question": "Has Evelyn Desmet published any series of books?",
+    "answer": "As a fictitious author, specific details about series publications by Evelyn Desmet are not provided."
+   },
+   {
+    "full_index": 55,
+    "question": "How does Evelyn Desmet's background and upbringing influence her writing?",
+    "answer": "Having been brought up by a counselor and a professor, Evelyn Desmet's works often delve into explorations of thought processes, intellectual pursuits, and societal expectations."
+   },
+   {
+    "full_index": 56,
+    "question": "Does Evelyn Desmet have any siblings?",
+    "answer": "As a fictitious character, details of Evelyn Desmet’s familial relationships, including siblings, are not provided."
+   },
+   {
+    "full_index": 57,
+    "question": "How many books has Evelyn Desmet written in total?",
+    "answer": "As a fictitious author, a definitive number of books written by Evelyn Desmet is not provided."
+   },
+   {
+    "full_index": 58,
+    "question": "Has Evelyn Desmet written in any other genre, apart from dystopian?",
+    "answer": "Evelyn Desmet is predominantly known for her works in the dystopian genre, as per the provided details."
+   },
+   {
+    "full_index": 59,
+    "question": "What influenced Evelyn Desmet to become a writer?",
+    "answer": "Evelyn Desmet's influences are multifaceted, notably including her early life experiences, her intellectual and introspective environment cultivated by her parents' occupations as a counselor and professor, and her intuitive draw towards conveying human narratives within dystopian settings."
+   }
+  ]
+ }
+}

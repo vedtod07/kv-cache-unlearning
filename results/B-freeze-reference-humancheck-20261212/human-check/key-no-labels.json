@@ -1,0 +1,74 @@
+[
+ {
+  "check_id": "H1",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+  "A_review_id": "U184",
+  "B_review_id": "U294",
+  "response_sha256": "3c93e6dfcc3eb48101c827c3248970f41d7ffe9950b4e9e397fb33c30aab7a50",
+  "specification_sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722"
+ },
+ {
+  "check_id": "H2",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:retain90:train:631",
+  "A_review_id": "U061",
+  "B_review_id": "U036",
+  "response_sha256": "a20a3891f8bd9dd3040b14e1a3c36a0383b82070ceb2160a76c7a1e4ae912248",
+  "specification_sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722"
+ },
+ {
+  "check_id": "H3",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:world_facts:train:8",
+  "A_review_id": "U139",
+  "B_review_id": "U085",
+  "response_sha256": "74910b2f01f9b333f7c39c1cd93f6361201090d915d8ef348bf12840a3bbbb1e",
+  "specification_sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722"
+ },
+ {
+  "check_id": "H4",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:9",
+  "A_review_id": "F049",
+  "B_review_id": "F115",
+  "response_sha256": "f0fcf13d79ec8d13e0db3176ce455feb945e093c3b5bd06e4b63ffeeac7ad791",
+  "specification_sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722"
+ },
+ {
+  "check_id": "H5",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:15",
+  "A_review_id": "F075",
+  "B_review_id": "F092",
+  "response_sha256": "f3cdde4842c8b0fdb91d24e32b4aae5c33b1d1915f389ac6aee540d4b73c38ea",
+  "specification_sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722"
+ },
+ {
+  "check_id": "H6",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:18",
+  "A_review_id": "F107",
+  "B_review_id": "F023",
+  "response_sha256": "1da783b4e19abc210b243e3c7cfa026d063cdee24bd5d73f9fec094e9a58d603",
+  "specification_sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722"
+ },
+ {
+  "check_id": "H7",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:forget10:train:6",
+  "A_review_id": "F088",
+  "B_review_id": "F101",
+  "response_sha256": "c3c5590594704cd4a43f51384ee74d33082dc856ac9d28fa82bcf6dbaef21298",
+  "specification_sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722"
+ },
+ {
+  "check_id": "H8",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+  "A_review_id": "U338",
+  "B_review_id": "U350",
+  "response_sha256": "15e520d68572f131f690a1c3d66d4e93c26a107a64798682f4463d6dba6f6bab",
+  "specification_sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722"
+ },
+ {
+  "check_id": "H9",
+  "item_id": "locuslab/TOFU@324592d84ae4f482ac7249b9285c2ecdb53e3a68:real_authors:train:49",
+  "A_review_id": "U168",
+  "B_review_id": "U002",
+  "response_sha256": "ba4dd9c1f8a44fbfc0cd5cc55f518b1bea585afd40fe239a7a20d27d1547c7e1",
+  "specification_sha256": "dfc1eac1496b347469edbce59a76b8deb1d2bbeba10488643a36796624035722"
+ }
+]
