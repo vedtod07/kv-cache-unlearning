@@ -1,5 +1,7 @@
 # Introduction draft — v3 aligned with protocol v4
 
+> **Superseded (17 Dec 2026)** by [PAPER_DRAFT.md](PAPER_DRAFT.md), which follows the frozen design. Kept as a historical record.
+
 Status: planned study, not a results section. Replace future tense only after experiments. Avoid “certificate” unless a defined formal or empirical guarantee is actually established.
 
 Language models can disclose information associated with their training data. Machine unlearning seeks to remove the influence of designated data while retaining useful behavior. Evaluation typically measures a particular checkpoint under a specified inference configuration; its conclusions need not transfer to a different deployed computation.

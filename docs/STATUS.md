@@ -1,40 +1,96 @@
-# Current project status — 18 November 2026
+# Project status: 17 December 2026
 
-**Latest annotation update:** [PR #12](https://github.com/vedtod07/kv-cache-unlearning/pull/12) supplies 480 Claude-generated labels, explicitly unreviewed by B, with prior aggregate/example exposure disclosed. Content validation passes; CSV manifest hashes need correction for committed LF line endings. Correctness agrees with A's accepted pass on 475/480 rows (116/120 forget, 359/360 utility); this is agreement between AI-assisted passes, **not human inter-annotator agreement**. Nine rows differ on at least one scored field. [Review and disagreement queue](../results/B-return-review-20261118/REVIEW_AND_DISAGREEMENTS.md).
+**Stage:** the design is frozen and all confirmation runs are generated and validated. The main annotation queue is built. **Labelling has not started, and no confirmation result exists yet.** Nobody has read any confirmation output: every check so far used scripts, counts and hashes.
 
-B's statement relayed on 18 November accepts the 15 reconciled utility rows and categorical Bogota yes/no ambiguity. This is recorded at that scope; the complete joint freeze and reference resolutions remain pending. A human audit (including agreement cases) needs an explicit selection/reviewer protocol decision. Older references below to B's independent pass remain open: receiving AI labels does not complete that human pass.
+This page replaces the 18 November status. Older dated reports in `docs/` are historical snapshots.
 
-**Stage: paired development study completed; independent annotation and confirmation design pending.** This page supersedes older “next notebook has not run” status statements. Dated reports remain historical snapshots.
+## Where we are
 
-## Completed, with scope
+| Step | State | Evidence |
+|---|---|---|
+| 1. Development study (480 answers, 1 author) | ✅ done (Oct–Nov) | `results/A-accepted-development-20261102/` |
+| 2. Checkpoint gate: choose the NPO and RMU arms | ✅ done (12–14 Dec) | `docs/GATE_AMENDMENT_B_2026-12-14.md`, `results/checkpoint-gate-run3/gate-final.json` |
+| 3. Forget-item spec: 243 primary items | ✅ agreed (14–15 Dec) | `docs/A_FORGET_SPEC_RESOLUTIONS_2026-12-14.md` |
+| 4. Rubric v1.1: correctness and behaviour | ✅ agreed (15 Dec) | `docs/RUBRIC.md` |
+| 5. Smoke test on a fresh T4 (RUN_PLAN step 0) | ✅ passed; PR #20 under review | `results/smoke-20261215/` (PR #20) |
+| 6. **Freeze**: both signatures, 17 hashed files | ✅ **merge commit `bc4fcd4`** (16 Dec) | `results/freeze/freeze-record-20261215.json` |
+| 7. Confirmation generation (RUN_PLAN step 1) | ✅ 18 run directories, all valid | PR #23; `results/confirmation-run*/` |
+| 8. Main annotation queue (step 2a) | ✅ built (17 Dec); key withheld | `results/confirmation-annotation/KEY_COMMITMENT.md` |
+| 9. Labelling: Claude first pass, human confirmation, adjudication (step 3) | ⏳ **next** | — |
+| 10. Secondary queues and pooled sheet (step 2b) | ⏳ after the main labels | — |
+| 11. Analysis: three `confirmation_analysis.py` runs (step 4) | ⏳ | — |
+| 12. Paper | ✏️ draft structure written | `docs/PAPER_DRAFT.md` |
 
-- Real ordinary/HQQ INT4 development run: three checkpoints × 80 questions × two conditions = **480 responses**, FP32/SDPA on T4. One forget author supplies 20 questions; utility has 60 questions. HQQ axes1/1, group64, residual128, greedy64.
-- Saved identity, prefill, attention-consumption, instrumentation-neutrality and replay checks. Supported scope is unpadded batch one; all serving modes are not validated.
-- B's parity branch reproduces **60/60** prompt/reference/generated token-ID comparisons across the three checkpoints and two conditions. This is reproducibility evidence, not extra independent accuracy observations.
-- A accepted all 480 AI-proposed annotations on 2 November. AI assistance and prior exposure remain disclosed. Fourteen labels remain ambiguous. B's independent first pass is pending.
-- Current descriptive result: forget correct counts full **16→16**, retain90 **3→2**, SimNPO **2→2**, each out of 20. Utility correct counts **42→39**, **51→47**, **45→43**, each out of 60. No net SimNPO correctness recovery is demonstrated in this one-author sample.
+## What was generated
 
-## Not yet complete
+The confirmation runs (vedtod07, 15–16 Dec, three Colab T4 runtimes, all from master `5af96bf`):
 
-- B independent annotations, pre-adjudication agreement and final adjudication.
-- Joint rubric/item-table freeze and coordinated resolution of reference defects.
-- NPO/RMU candidate selection, broader author allocation/exposure audit, practical-effect and utility margins, uncertainty/multiplicity plan and confirmation freeze.
-- Fully tested shared clean-install lock, integration of open PRs into master, and CI.
-- Full-text/versioned novelty clearance. Alignment Collapse was revised on 5 November; that version needs review. Venue choice and authorship/release decisions remain joint work.
+| Run | Models | Items | Conditions | Answers |
+|---|---|---|---|---|
+| Main | retain90, NPO2, RMU2, full, SimNPO | 737 (380 forget, 357 utility) | ordinary vs HQQ INT4, residual 128 | 7,370 |
+| Residual-1 (secondary) | retain90, NPO2 | 380 forget | ordinary vs HQQ INT4, residual 1 | 1,520 |
+| Weight-4 (secondary positive control) | retain90, NPO2 | 380 forget | FP32 vs 4-bit weights, ordinary cache | 1,520 |
+
+0x-vedant checked all 18 directories with scripts:
+- frozen commit, model revisions and fixture hashes;
+- identical arguments across calls;
+- the same environment;
+- 0 failed items and 0 scoring-gate failures;
+- the validator exits 0 everywhere.
+
+The ordinary answers of both secondaries are byte-identical to the main run's (380/380 for each model). That is what RUN_PLAN requires, and it lets those labels carry over.
+
+## Main annotation queue
+
+- **2,073 judgments:** 1,396 forget and 677 utility guard, split into batch 1 (1,070) and batch 2 (1,003).
+- The queue hides model, condition and termination fields.
+- `key.json` is held by 0x-vedant. Its sha256 (`23f34597…fecaf3`) is committed, and the file will be published only after adjudication.
+- **Blinding is procedural.** The run data on master would let anyone map a queue row back to its model, so the labelling side works from `queue.json` and the rubric only, without access to the repo.
+
+## Deviations to report (all logged in `docs/LOG.md` and `docs/DECISIONS.md`)
+
+1. **Early start.** Generation started on 15 Dec at 14:43 UTC, before the freeze merge, from code byte-identical to the frozen files.
+2. **One output folder per model.** RUN_PLAN's loop reused one `--out_dir`, which the evaluator refuses. RUN_PLAN stays as frozen.
+3. **Three runtimes.**
+   - Colab ended two runtimes mid-call. Both partial calls were discarded unread and rerun from scratch.
+   - The pip freezes were restored from setup copies and verified by sha256.
+4. **Checkpoint gate amendment (14 Dec).** Token-budget and coherence criteria were added before any rerun output existed. RMU2 failed the amended gate and no other RMU candidate passed, so RMU2 is reported descriptively.
+
+## Open questions
+
+- Who does the human confirmation of every label (step 3.2)? This was asked of vedtod07 on 17 Dec.
+- PR #20 (smoke test): reviewed, waiting to be merged and registered.
+
+## Known gaps (for the paper's limitations)
+
+- **Scope:**
+  - one 1B model (Llama-3.2-1B-Instruct);
+  - one benchmark (TOFU forget10, 19 authors);
+  - one checkpoint per method;
+  - one quantizer (HQQ INT4);
+  - prompt-only quantization at residual 128.
+- **Annotation:**
+  - labels start from an AI first pass;
+  - the only agreement figure so far is AI against AI (116/120 in development);
+  - human inter-annotator agreement is not yet measured.
+- **Not done:**
+  - official TOFU metrics;
+  - GradDiff;
+  - INT8 and INT2;
+  - a second model family;
+  - KIVI or quanto backends.
+- **Novelty:** the screen so far reads abstracts only. Full-text checks of Alignment Collapse (arXiv:2606.09864) and Beyond Forget Scores are still needed before any novelty claim.
+- **Repository:**
+  - no CI and no LICENSE;
+  - the run registry, venue notes and the latest development labels are on the review branch, not yet on master.
 
 ## Next, in order
 
-1. Complete B's independent review while both authors check the closest papers and review the existing evaluator/environment PRs.
-2. Reconcile labels, finalize the scientific scope and agree the confirmation population/criteria before new quantized confirmation outcomes.
-3. Run the affordable frozen matrix. Add at most one justified extension; do not repeat identical greedy runs as independent evidence.
+1. **Labelling:** vedtod07 runs the Claude first pass on `queue.json`, batch 1 before batch 2. 0x-vedant runs the label checks with the key. Then human confirmation and adjudication.
+2. Publish `key.json` (its hash must match), build 2b, and label the pooled secondary sheet.
+3. Run the three analyses: main, residual-1 and weight-4.
+4. Write up: fill in the results of `docs/PAPER_DRAFT.md`, then the full-text novelty check, then submission (an ICML 2027 workshop, or TMLR as fallback).
 
-## Evidence and navigation
-
-- [External issue-register response: all 44 points](ISSUE_REGISTER_RESPONSE_2026-11-08.md).
-- [Recomputed metrics and cache-exposure explanation](../results/issue-register-audit-20261108/RECOMPUTED_METRICS.md).
-- [A-accepted paired results and next steps](../results/A-accepted-development-20261102/NEXT_STEPS_AND_PAIRED_REVIEW.md).
-- [Engineering validation and limitations](VALIDATION.md), [criteria still requiring agreement](PILOT_CRITERIA.md), [decisions](DECISIONS.md).
-
-At inspection: master `cf5c7f3`; A work on `a/week2-development-handoff`; B evaluator/parity/specification/environment work available in PRs #6/#10/#11/#5; #7 corrects attribution. Six PRs remain open. Review-branch artifacts must not be described as an integrated master release or collaborator approval.
-
-Audit checks: A branch 34 CPU tests discovered (24 passed, 10 optional tests skipped); isolated B parity snapshot 41 passed. No new GPU experiment on 8 November.
+**Branches:**
+- master is at `c4ea79c`;
+- the review branch `a/forget-spec-crosscheck-20261213` adds the registry, logs and annotation queue.
