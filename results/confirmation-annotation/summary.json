@@ -1,0 +1,17 @@
+{
+ "records": 2886,
+ "pairs": 1443,
+ "changed_pairs": 1011,
+ "batches": {
+  "1": 1070,
+  "2": 1003
+ },
+ "changed_by_role": {
+  "npo": 399,
+  "retain90": 372,
+  "rmu": 240
+ },
+ "queued_responses": 2082,
+ "distinct_judgments": 2073,
+ "seed": 20261212
+}
