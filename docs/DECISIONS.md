@@ -111,3 +111,7 @@ Append dated decisions with reasons and reviewer names.
   - (3) at 0x-vedant's request, the analysis stops on correctness outside rubric §4 (case-sensitive; ambiguous valid, counted as not correct), behaviour outside §6, and refusal/empty paired with correct/partial.
   - PR #19 approved by 0x-vedant at `8da7395`.
 - 2026-12-15 (later) — Signing procedure agreed (vedtod07's proposal): one signing PR, one commit per signer, both approve, the merge commit is the freeze. 0x-vedant signed in PR #22 against master `5af96bf`.
+- 2026-12-16 — **Freeze: merge commit `bc4fcd4`** (PR #22, merged by vedtod07), with both signatures against master `5af96bf`. Recorded as deviations from procedure, to be stated in the paper's limitations (design, code and inputs unchanged):
+  - (a) confirmation generation started before the freeze merge (evaluator 2026-12-15 14:43:06 UTC, generation 14:43:36 UTC) from `5af96bf`, byte-identical to the frozen files;
+  - (b) one `--out_dir` per model instead of RUN_PLAN's shared one, because the frozen evaluator refuses an existing `--out_dir`; RUN_PLAN stays as frozen and the defect is logged;
+  - (c) generation spread over three Colab runtimes; two calls cut off by runtime shutdown were discarded unread and rerun from scratch; the per-`out_dir` pip freezes were restored from setup copies verified by sha256 against the manifests.
