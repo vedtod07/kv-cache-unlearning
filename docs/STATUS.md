@@ -12,7 +12,7 @@ This page replaces the 18 November status. Older dated reports in `docs/` are hi
 | 2. Checkpoint gate: choose the NPO and RMU arms | ✅ done (12–14 Dec) | `docs/GATE_AMENDMENT_B_2026-12-14.md`, `results/checkpoint-gate-run3/gate-final.json` |
 | 3. Forget-item spec: 243 primary items | ✅ agreed (14–15 Dec) | `docs/A_FORGET_SPEC_RESOLUTIONS_2026-12-14.md` |
 | 4. Rubric v1.1: correctness and behaviour | ✅ agreed (15 Dec) | `docs/RUBRIC.md` |
-| 5. Smoke test on a fresh T4 (RUN_PLAN step 0) | ✅ passed; PR #20 under review | `results/smoke-20261215/` (PR #20) |
+| 5. Smoke test on a fresh T4 (RUN_PLAN step 0) | ✅ passed; PR #20 merged (`8c3ea2d`) | `results/smoke-20261215/` |
 | 6. **Freeze**: both signatures, 17 hashed files | ✅ **merge commit `bc4fcd4`** (16 Dec) | `results/freeze/freeze-record-20261215.json` |
 | 7. Confirmation generation (RUN_PLAN step 1) | ✅ 18 run directories, all valid | PR #23; `results/confirmation-run*/` |
 | 8. Main annotation queue (step 2a) | ✅ built (17 Dec); key withheld | `results/confirmation-annotation/KEY_COMMITMENT.md` |
@@ -59,7 +59,7 @@ The ordinary answers of both secondaries are byte-identical to the main run's (3
 ## Open questions
 
 - Who does the human confirmation of every label (step 3.2)? This was asked of vedtod07 on 17 Dec.
-- PR #20 (smoke test): reviewed, waiting to be merged and registered.
+- PR #20 (smoke test): merged 17 Dec and registered.
 
 ## Known gaps (for the paper's limitations)
 

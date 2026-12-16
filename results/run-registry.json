@@ -330,6 +330,23 @@
    "result": "forget answers changed full 19/20, retain90 19/20, NPO2 20/20; forget gold NLL 0.086->0.578, 2.515->2.551, 7.603->7.144; NPO2 named the author in 0/20 4-bit answers (weak control, declared in advance)"
   },
   {
+   "id": "B-smoke-20261215",
+   "date": "2026-12-15",
+   "who": "B (vedtod07)",
+   "branch": "master (PR #20, merged 2026-12-17 as 8c3ea2d)",
+   "purpose": "RUN_PLAN step 0 smoke test on a fresh Colab T4 (clean install, 71 tests, KV-cache and 4-bit-weight evaluator paths)",
+   "models": "NPO2",
+   "conditions": "ordinary vs HQQ INT4 r128; FP32 vs bitsandbytes 4-bit weights (fp4, blocksize 64, no double quant, FP32 compute)",
+   "items": "2 development (forget10:train:0, :1)",
+   "outputs": 8,
+   "precision": "FP32",
+   "paths": [
+    "results/smoke-20261215/"
+   ],
+   "status": "complete; merged via PR #20; 4/4 run dirs validate (A re-checked at 0e1ceea)",
+   "result": "engineering check only: all checks pass; quant_state read from 112 Linear4bit modules; ordinary answers identical across the KV and weight runs; not results"
+  },
+  {
    "id": "B-confirmation-main",
    "date": "2026-12-15 to 2026-12-16",
    "who": "B (vedtod07)",
