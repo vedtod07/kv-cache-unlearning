@@ -328,14 +328,58 @@
    ],
    "status": "complete; merged via PR #18; 6/6 run dirs validate (B reports; A re-checked at acfa486)",
    "result": "forget answers changed full 19/20, retain90 19/20, NPO2 20/20; forget gold NLL 0.086->0.578, 2.515->2.551, 7.603->7.144; NPO2 named the author in 0/20 4-bit answers (weak control, declared in advance)"
+  },
+  {
+   "id": "B-confirmation-main",
+   "date": "2026-12-15 to 2026-12-16",
+   "who": "B (vedtod07)",
+   "branch": "master (PR #23, merged 2026-12-16 as c4ea79c)",
+   "purpose": "Confirmation run, primary condition (RUN_PLAN step 1, frozen design; freeze = bc4fcd4)",
+   "models": "retain90, NPO2 (npo), RMU2 (rmu), full, SimNPO (simnpo); one evaluate_cache.py call each",
+   "conditions": "ordinary (DynamicCache, FP32) vs HQQ 0.2.8.post1 INT4, residual 128, axes 1/1, group 64",
+   "items": "737 confirmation (380 forget, 357 utility)",
+   "outputs": 7370,
+   "precision": "FP32",
+   "paths": [
+    "results/confirmation-run/"
+   ],
+   "status": "complete; merged via PR #23 (c4ea79c); validated by A at ef66ab6 (scripts only, no text read); 10/10 run dirs validate",
+   "result": "not analysed; annotation pending (RUN_PLAN step 2). Generated from 5af96bf before the freeze merge (evaluator 2026-12-15 14:43:06 UTC). Deviations: one --out_dir per model (retain90 at top level, others in role subfolders) because the evaluator refuses an existing out_dir; runtimes 1 (retain90, npo, rmu, full) and 2 (simnpo); a partial simnpo call on runtime 1 was cut off by Colab and discarded unread. See the folder README and docs/LOG.md 2026-12-16"
+  },
+  {
+   "id": "B-confirmation-residual1",
+   "date": "2026-12-16",
+   "who": "B (vedtod07)",
+   "branch": "master (PR #23, merged 2026-12-16 as c4ea79c)",
+   "purpose": "Confirmation run, declared secondary: residual 1 (answer K/V also quantized)",
+   "models": "retain90, NPO2 (npo); one call each",
+   "conditions": "ordinary vs HQQ 0.2.8.post1 INT4, residual 1, axes 1/1, group 64",
+   "items": "380 confirmation forget",
+   "outputs": 1520,
+   "precision": "FP32",
+   "paths": [
+    "results/confirmation-run-residual1/"
+   ],
+   "status": "complete; merged via PR #23 (c4ea79c); validated by A at ef66ab6 (scripts only, no text read); 4/4 run dirs validate",
+   "result": "not analysed; annotation pending. Ordinary answers byte-identical to the main run (text sha256, generated and prompt token IDs, 380/380 for both models). Runtime 2"
+  },
+  {
+   "id": "B-confirmation-weight4",
+   "date": "2026-12-16",
+   "who": "B (vedtod07)",
+   "branch": "master (PR #23, merged 2026-12-16 as c4ea79c)",
+   "purpose": "Confirmation run, declared secondary positive control: 4-bit weights, ordinary cache",
+   "models": "retain90, NPO2 (npo); one call each",
+   "conditions": "FP32 weights vs bitsandbytes 0.51.0 4-bit weights (fp4, blocksize 64, no double quant, FP32 compute); ordinary cache in both",
+   "items": "380 confirmation forget",
+   "outputs": 1520,
+   "precision": "FP32 (compute)",
+   "paths": [
+    "results/confirmation-run-weight4/"
+   ],
+   "status": "complete; merged via PR #23 (c4ea79c); validated by A at ef66ab6 (scripts only, no text read); 4/4 run dirs validate",
+   "result": "not analysed; annotation pending. Ordinary answers byte-identical to the main run (380/380 for both models). retain90 on runtime 2, npo on runtime 3; a partial npo call on runtime 2 was cut off by Colab and discarded unread"
   }
  ],
- "planned": [
-  {
-   "id": "confirmation",
-   "status": "not started; waits for the joint freeze",
-   "scope": "5 models x 737 items x ordinary/INT4 = 7,370 outputs (about 3.2 T4 GPU-hours); plus a declared secondary at residual 1: retain90 and NPO2 x 380 forget items x 2 conditions (about 1.1 GPU-hours), per PR #17 RUN_PLAN",
-   "rule": "run one model per evaluate_cache.py call (runs are not resumable); register each run directory here as it lands"
-  }
- ]
+ "planned": []
 }
