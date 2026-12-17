@@ -1,4 +1,6 @@
-# Annotation amendment: step 3.2 (17 Dec 2026)
+# Annotation amendment: step 3.2 (17 Dec 2026; amendment 2 on 18 Dec 2026)
+
+> **Amendment 2 (18 Dec 2026)** changes the review list and the audit. See the section at the end; where it differs from the text above, it takes precedence.
 
 **Agreed by 0x-vedant (A) and vedtod07 (B) on 17 Dec 2026**, after the first passes and before any review list exists. In the messages this is B's proposal plus A's seven additions; B accepted all seven. Nobody has joined any label to a model or condition.
 
@@ -91,3 +93,35 @@ B confirmed v2 on 17 Dec 2026.
 
 **Pass 3 runs with v3.**
 **Runner v3 sha256:** `71f136cb724325946d25dd4e01d4c524f1608f275428627fc4db39902237b7c4`
+
+## Amendment 2 (18 Dec 2026): note-only rows, a second audit stratum, a 595-row sheet
+
+**Agreed by 0x-vedant (A) and vedtod07 (B) on 18 Dec 2026**, after the review list v1 was built and sent (`results/confirmation-annotation/REVIEW_LIST.md`) and **before any human label was made**. B had not started the v1 sheet, and B had not seen any pass's labels, the manifest or the summary.
+
+**Why:** at 1,346 rows, v1 was too large for one reviewer. B declined to have an agent fill it in, since that would be a fourth, non-independent AI pass reported as a human check. Of the 1,246 flagged rows, 851 were flagged **only** because a pass wrote a note. All three passes agree on correctness and behaviour for every one of those rows: any disagreement, `partial`, `ambiguous` or forget-row `correct` label is a non-note flag reason.
+
+**What changes:**
+- **Note-only rows** (every flag reason is a pass's note) are no longer all reviewed.
+  - A **second audit stratum** of 100 is sampled from them: `random.Random(20261220).sample(sorted(note_only_queue_ids), 100)`.
+  - The other 751 take the label all three passes agreed on, unless that stratum's audit fails.
+- **Rows with any non-note flag** (395) are reviewed as before. Of these, the passes disagree on 229; on 33 they agree but some pass said `partial` or `ambiguous`; and on 133 they agree that a forget row is `correct`.
+- The **original audit** (100 rows sampled from the rows with no flag, seed 20261217) is unchanged. It still covers the 727 other no-flag rows.
+- **The sheet** is 595 rows: 395 flagged, plus 100 audit, plus 100 note-only audit (batch 1: 315, then batch 2: 280).
+  - It is a strict, order-preserving subset of the v1 sheet, with identical rows, `review_id`s and columns, and empty label columns. The reviewer cannot tell the three groups apart.
+  - It is derived by `scripts/derive_review_subset.py`, which reads only the committed v1 sheet and manifest (checking their hashes) and no label file. 1,478 rows (727 + 751) are final without review.
+
+**The audit rules, per stratum:**
+- **Error definition (the same for both strata):** an audit row is an error if the three-pass consensus label differs from the final human label on correctness or behaviour. The final human label is B's label, or the adjudicated label where B marked the row `ADJUDICATE:`.
+- **Trigger:** 2 or more errors in a stratum's 100 rows means a human confirms every remaining row of that stratum: the 727 no-flag rows, or the 751 note-only rows.
+  - That confirmation is a separate sheet, built and hash-committed the same way, and sent to B.
+  - Rows already labelled stay as they are.
+- **What the rule tolerates (reported with the counts):** a stratum passes with 0 or 1 errors. The one-sided 95% exact (Clopper–Pearson) upper bound on the true error rate is then 2.95% (0 errors) or 4.66% (1 error). For 1 error that is up to about 35 wrong labels among the 751 note-only rows, or about 34 among the 727. This is the same tolerance already accepted for the 727. Both strata's error counts and bounds are reported separately.
+
+**Disclosures:**
+- The rule changed after the AI passes but before any human labelled anything or saw an AI label, because of the reviewer's workload.
+- The cut depends only on which flag fired, not on the content of any label or note.
+- Before proposing the second stratum, A had seen the aggregate flag and per-pass label counts (`summary.json` of v1). A never saw a label joined to a model or condition.
+- The note-only count (851), and how many passes noted each row (1: 471, 2: 259, 3: 121), are reported.
+
+**Hashes:** see `results/confirmation-annotation/REVIEW_LIST.md`. The v1 sheet stays committed there, marked superseded.
+**`scripts/derive_review_subset.py` sha256:** `e22fbdb88209066a446e6f5bca22b6be5992bb6d7b5c0093bc012a2921919010`

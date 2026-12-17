@@ -1,5 +1,7 @@
 # Review list for step 3.2: hash commitment
 
+> **v1 below is SUPERSEDED by v2 (18 Dec 2026, amendment 2 in `docs/ANNOTATION_AMENDMENT_2026-12-17.md`).** No human label was made on v1. v2 is at the end of this file.
+
 Built by 0x-vedant (A) on 2026-12-17 with `scripts/build_review_list.py` v2 (`baecef3d…`), as set out in `docs/ANNOTATION_AMENDMENT_2026-12-17.md`, **before the reviewer (vedtod07, B) has seen any row of it**. The three files are held back: the reviewer receives only `review_sheet.csv`; `manifest.json` (each row's role and flag reasons) and `summary.json` (which includes per-pass label counts) stay with A until the review is finished, and all three are committed after adjudication. They must match these hashes.
 
 | File | sha256 |
@@ -39,3 +41,27 @@ Built by 0x-vedant (A) on 2026-12-17 with `scripts/build_review_list.py` v2 (`ba
   - batch 1 rows all come before batch 2 rows, and every `batch` matches the queue;
   - `correctness`, `behavior` and `notes` are empty;
   - no column names a role, model, condition, pass, reason or flag.
+
+## v2 (18 Dec 2026): the sheet sent for review
+
+Derived from v1 by `scripts/derive_review_subset.py` (`e22fbdb8…`). The script reads only the v1 sheet (`aca18acc…`) and the v1 manifest (`d933b0ae…`), checks their hashes, and reads no label file. Built **before the reviewer has seen it**, and held back like v1: B receives only `review_sheet.csv`.
+
+| File | sha256 |
+|---|---|
+| `review_sheet.csv` (sent to B; 595 rows) | `c1c9c94c5a7b9c673fd6129a968480d45ec583e0f5a54780b74216e250d2b496` |
+| `manifest.json` (withheld; each row's v2 role and v1 role, flag reasons or agreed label) | `86a6b8151a6d232508aa2c8484c4c1ad978b045dbfb48fbdff9ad23205ccaff8` |
+| `summary.json` (withheld; counts by role) | `122b0042078e9a84806f25c83381df0c2fe58dc2af331d322bba09789934c2ae` |
+
+| v2 role | rows | on the sheet |
+|---|---|---|
+| flagged for a non-note reason | 395 | yes |
+| audit (no-flag stratum, seed 20261217) | 100 | yes |
+| audit (note-only stratum, seed 20261220) | 100 | yes |
+| final: note-only, three passes agree | 751 | no |
+| final: no flag, three passes agree | 727 | no |
+
+The sheet has 595 rows: batch 1 has 315, then batch 2 has 280.
+
+**Checks:**
+- Built twice, with byte-identical output, which also matched the dry run of 18 Dec.
+- The sheet is a strict, order-preserving subset of the v1 sheet: every row is identical to its v1 row, and the label columns are empty.
