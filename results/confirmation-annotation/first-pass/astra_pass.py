@@ -23,6 +23,10 @@ v2 (0x-vedant, 17 Dec): a Codex timeout is a rejected attempt (v1 lost the chunk
 is also rejected if Codex declares any tool or sends a developer message other than the two multi-agent texts
 of the probe record; --merge records the runner, Codex version and exe hashes of all runs (one of each) and
 counts kept files that contain a sign-in identifier or the home path (checked by value, not by key name).
+v3 (vedtod07, 17 Dec): with code mode switched off, Codex emits one fixed `error` item before the turn ("Code Mode
+is unavailable because code-mode host is disabled. ..."). v2 rejected every real call for it. v3 accepts an
+`error` item only if its message is exactly that notice (pinned by sha256) and counts it in audit.json; any
+other error item still rejects the attempt.
 Prints counts, statuses and hashes only; never response text or labels. stdout/stderr of Codex go to files.
 
 Retry rule: up to 3 attempts per chunk. Chunks still failing are rerun ONCE by running the same command again
@@ -48,6 +52,10 @@ ORDER_SEED, CHUNK, TRIES, MAX_RUNS = 20261218, 50, 3, 2
 PROMPT_SHA = '0dac64d3125fd0367911a76bf7f0a3bd5afd9b9b8f52d13966d5b74cbc123960'
 ALLOWED_ITEMS = {'agent_message', 'reasoning'}
 TIMEOUT = 1800
+# v3: sha256 of the one Codex notice allowed in the event stream (157 chars; "Code Mode is unavailable because
+# code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install
+# `codex-code-mode-host`.")
+ALLOWED_NOTICE_SHA = {'098e801ebc95c9c7312a945849442846324dcf639365a297313248993822711b'}
 # sha256 of the two multi-agent developer messages in astra_probe_record_2026-12-17.json (2,160 and 271 chars)
 PROBE_DEV_SHA = {'7069a9f039694cd8325c7e2e3dc61f6da1eead8f92d0d42b606edda70ad42515',
                  '6ded806e3cdbb35599ecaf8742574bc5274908472b1729090010c404c2151e8e'}
@@ -219,13 +227,19 @@ def call(env, rows_in, raw, tag, run_no):
             out_s, err_s, rc = _text(te.stdout), _text(te.stderr), None
         Path(f'{stem}.events.jsonl').write_text(out_s, encoding='utf-8')
         Path(f'{stem}.stderr.txt').write_text(err_s, encoding='utf-8')
-        items, usage, thread = Counter(), None, None
+        items, usage, thread, notices = Counter(), None, None, 0
         try:
             if rc is None: raise RuntimeError(f'codex timeout after {TIMEOUT} s')
             for line in out_s.splitlines():
                 e = json.loads(line)
                 if e.get('type') == 'thread.started': thread = e.get('thread_id')
-                if e.get('type') == 'item.completed': items[(e.get('item') or {}).get('type')] += 1
+                if e.get('type') == 'item.completed':
+                    it = e.get('item') or {}
+                    if it.get('type') == 'error' and hashlib.sha256(
+                            (it.get('message') or '').encode('utf-8')).hexdigest() in ALLOWED_NOTICE_SHA:
+                        notices += 1  # v3: the known code-mode notice, counted, not a model event
+                    else:
+                        items[it.get('type')] += 1
                 if e.get('type') == 'turn.completed': usage = e.get('usage')
             models, sess = session_models(env, thread)
             sent = None
@@ -256,7 +270,7 @@ def call(env, rows_in, raw, tag, run_no):
                 raise RuntimeError('reply is not a JSON array')
             errs = check(rows_in, labels)
             if errs: raise RuntimeError('; '.join(errs[:5]))
-            return labels, {'usage': usage, 'attempts': t, 'items': dict(items), 'model': MODEL,
+            return labels, {'usage': usage, 'attempts': t, 'items': dict(items), 'notices': notices, 'model': MODEL,
                             'declared_tools': sent['declared_tools'],
                             'other_developer_messages_sha256': [hashlib.sha256(m.encode('utf-8')).hexdigest()
                                                                 for m in sent['developer_messages_other']],
@@ -394,7 +408,7 @@ def merge(inp, out):
     labels = []
     audit = {'chunks': 0, 'accepted_model': Counter(), 'accepted_on_attempt': Counter(), 'accepted_in_run': Counter(),
              'accepted_items': Counter(), 'accepted_with_declared_tools': 0, 'other_developer_messages_sha256': Counter(),
-             'rejected_attempts': 0, 'reject_reasons': Counter()}
+             'accepted_notices': 0, 'rejected_attempts': 0, 'reject_reasons': Counter()}
     for b, cs in ordered_chunks(inp).items():
         for i, c in enumerate(cs):
             d = json.load(open(out / f'a{b}_c{i:03d}.json', encoding='utf-8'))
@@ -406,6 +420,7 @@ def merge(inp, out):
             audit['chunks'] += 1; audit['accepted_model'][d['model']] += 1
             audit['accepted_on_attempt'][d['attempts']] += 1; audit['accepted_in_run'][d['run']] += 1
             audit['accepted_items'].update(d['items'])
+            audit['accepted_notices'] += d['notices']
             audit['accepted_with_declared_tools'] += bool(d['declared_tools'])
             audit['other_developer_messages_sha256'].update(d['other_developer_messages_sha256'])
     for rj in (out / 'raw').glob('*.reject.json'):

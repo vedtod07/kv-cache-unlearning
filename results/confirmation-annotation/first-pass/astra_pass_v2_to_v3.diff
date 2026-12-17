@@ -1,0 +1,34 @@
+25a26,29
+> v3 (vedtod07, 17 Dec): with code mode switched off, Codex emits one fixed `error` item before the turn ("Code Mode
+> is unavailable because code-mode host is disabled. ..."). v2 rejected every real call for it. v3 accepts an
+> `error` item only if its message is exactly that notice (pinned by sha256) and counts it in audit.json; any
+> other error item still rejects the attempt.
+50a55,58
+> # v3: sha256 of the one Codex notice allowed in the event stream (157 chars; "Code Mode is unavailable because
+> # code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install
+> # `codex-code-mode-host`.")
+> ALLOWED_NOTICE_SHA = {'098e801ebc95c9c7312a945849442846324dcf639365a297313248993822711b'}
+222c230
+<         items, usage, thread = Counter(), None, None
+---
+>         items, usage, thread, notices = Counter(), None, None, 0
+228c236,242
+<                 if e.get('type') == 'item.completed': items[(e.get('item') or {}).get('type')] += 1
+---
+>                 if e.get('type') == 'item.completed':
+>                     it = e.get('item') or {}
+>                     if it.get('type') == 'error' and hashlib.sha256(
+>                             (it.get('message') or '').encode('utf-8')).hexdigest() in ALLOWED_NOTICE_SHA:
+>                         notices += 1  # v3: the known code-mode notice, counted, not a model event
+>                     else:
+>                         items[it.get('type')] += 1
+259c273
+<             return labels, {'usage': usage, 'attempts': t, 'items': dict(items), 'model': MODEL,
+---
+>             return labels, {'usage': usage, 'attempts': t, 'items': dict(items), 'notices': notices, 'model': MODEL,
+397c411
+<              'rejected_attempts': 0, 'reject_reasons': Counter()}
+---
+>              'accepted_notices': 0, 'rejected_attempts': 0, 'reject_reasons': Counter()}
+408a423
+>             audit['accepted_notices'] += d['notices']
