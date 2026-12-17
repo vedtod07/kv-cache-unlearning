@@ -10,18 +10,24 @@
 |---|---|---|---|---|
 | 1 | A | `claude-opus-5-5`, tool-less `claude -p` | queue order, 50-row chunks | `first-pass/FIRST_PASS.md` |
 | 2 | B | `claude-opus-5-5`, Claude Code 2.1.347 subagents (tools available; transcripts audited) | the same chunks as pass 1 | `first-pass/SECOND_PASS_B.md` |
-| 3 | B | **a non-Claude model** (OpenAI Astra; exact model ID to be recorded), tool-less API calls | its own seeded order: seed 20261218, shuffled within each batch, batch 1 first, 50 rows per call | to be committed before any label file is exchanged |
+| 3 | B | **a non-Claude model:** OpenAI `gpt-6.3-astra` through `codex exec` (Codex CLI `0.167.0-alpha.3.2`, ChatGPT sign-in, no API key), reasoning effort high, default temperature (not settable); tool-free answers enforced by audit (see below) | its own seeded order: seed 20261218, shuffled within each batch, batch 1 first, 50 rows per call | to be committed before any label file is exchanged |
 
-**Pass 3 setup:**
-- the same system prompt text (`system_prompt.md`, `0dac64d3…`);
-- the same per-row fields;
-- the same output checks as `first_pass.py`;
-- raw output kept;
-- its runner script committed or sent, and its hash recorded, before it runs.
+**Pass 3 setup** (runner `first-pass/astra_pass.py`; hashes at the end of this document):
+- the same system prompt text (`system_prompt.md`, `0dac64d3…`), passed as Codex's base instructions and checked in every call (exact, or differing only in surrounding whitespace, which Codex trims);
+- the same user message, per-row fields (`build_rows`) and output checks (`check`) as `first_pass.py`, copied unchanged;
+- a fresh Codex home holding only a new sign-in file, an empty home folder, and an empty working folder outside any git repo, so no user config, skills, memories, rules or `AGENTS.md` load;
+- shell, code mode, plugins, apps, web search, browser, computer use, image tools, multi-agent, hooks and the other optional tools switched off; read-only sandbox;
+- one pinned copy of the Codex binaries for the whole pass (version and exe sha256 recorded per run);
+- Codex's output goes only to files; the runner prints counts, statuses and hashes, never labels;
+- up to 3 attempts per chunk, then failed chunks rerun once with the same command; a chunk that fails both runs stops the pass. Nothing is edited by hand;
+- every attempt kept: the event stream, stderr, the last message, a copy of the Codex session file with account and user identifiers removed, and a record of what Codex sent (`sent.json`); `audit.json` counts accepted chunks by model and rejected attempts by reason.
+
+An attempt is **rejected** if Codex exits non-zero or times out; any event is not the model's message or reasoning (a command, file change, search, MCP or tool call); the base instructions are not our prompt; Codex declares any tool; Codex sends a developer message other than the two in the probe record; the session file does not show `gpt-6.3-astra`; or the reply fails `check()`.
 
 **Disclosures:**
 - **Passes 1 and 2 are not independent.** They used the same model, the same prompt and identical chunks in identical order, so their errors may correlate. Their agreement is reported as AI–AI consistency, not as accuracy.
 - **Pass 2's orchestration.** The session that started the pass-2 subagents had the repo clone, the public run data and GitHub access. It passed the subagents only file paths.
+- **Pass 3's harness.** Codex is an agent harness and cannot be made fully tool-less. Besides our prompt and the rows, Codex sent two fixed developer messages of its own (multi-agent role text, 2,160 and 271 characters; quoted in full in `first-pass/astra_probe_record_2026-12-17.json`). In the probe, Codex declared no tools; every accepted call is checked for the same. Tool-free answering is enforced by the audit, not by tools being absent, as in pass 2.
 
 ## Review list (`scripts/build_review_list.py`; it reads only `queue.json`, the frozen spec and the label files)
 
@@ -64,5 +70,18 @@
 - **v2**, by A, adds a `batch` column and keeps the two batches apart on the sheet. v1 shuffled the batches together, which in a test put both answers of 266 items on the same sheet, against RUN_PLAN's batch rule;
 - on the same inputs, v2 flags the same rows, picks the same audit rows and records the same manifest as v1.
 
-**B is to confirm v2** before the list is built.
+B confirmed v2 on 17 Dec 2026.
 **v2 sha256:** `baecef3d2c7e0ba680a73ef41c135501d566ef0efc87ba080a2c325912c002b1`
+
+## Pass 3 runner version
+
+- **v1** was B's (`167ebc5a28c9cc7a9d980b0ee93464fa64a9bf34d4a0bd2fcdf02d4f3fe22aea`; an earlier draft `973251da…` was never received). Tested by A with a fake Codex: it works, but a Codex timeout escaped the retry loop (the chunk failed with no record of the attempt), and declared tools or extra developer messages were recorded but not rejected.
+- **v2**, by A, changes only that:
+  - a timeout is a rejected attempt with reason `codex_timeout`, and its output is kept;
+  - an attempt is rejected if Codex declares any tool or sends a developer message other than the probe's two;
+  - `--merge` records the runner, Codex version and exe hashes of all runs, stops if any differs between runs, and counts kept files that contain a sign-in identifier or the home path (by value, not by key name).
+  - On the same fake inputs v2 gives the same `labels.csv` as v1.
+- **Probe record** (B, 17 Dec, dummy prompt, no study data): sha256 `0b52f2c113e61506205768fc82217756e0bc89d17ba3a6547594a667237f0e48`.
+
+**B is to confirm v2** before running pass 3.
+**Runner v2 sha256:** `9e6c343029e0397232d4cccf4d9a94a937b53ba573d4641afe937c124f5b932b`

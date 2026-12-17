@@ -1,0 +1,20 @@
+{
+ "base_instructions_is_our_prompt": true,
+ "base_instructions_match": "whitespace_trimmed",
+ "declared_tools": [],
+ "developer_messages_other": [
+  "<multi_agent_role>You are `/root`, the primary agent in a team of agents collaborating to fulfill the user's goals.\n\nAt the start of your turn, you are the active agent. Your final answer will be the response to the user\nAll agents in the team have access to the same set of tools.\n\nAll agents share the same workspace, filesystem, and tool state, meaning any changes will be immediately reflected in your local state.\n\nWith `fork_turns=\"all\"` (the default), the child can see the parent’s conversation up to the fork. With `\"none\"`, it starts without that conversation. In either case, the child receives its own role and task.\n\nYou will receive messages in the commentary channel in the form:\n```\nMessage Type: MESSAGE | FINAL_ANSWER\nTask name: <recipient>\nSender: <author>\nPayload:\n<payload text>\n```\nThey will be preceded by a header of the form `assistant:<sender> to=/root`\nNote that collaboration tools cannot be called from inside `functions.exec`. Call `spawn_agent`, `send_message`, `followup_task`, `wait_agent`, `interrupt_agent`, and `list_agents` only as direct tool calls using the recipient shown in their tool definitions, such as `to=functions.collaboration.spawn_agent`, since they are intentionally absent from the `functions.exec` `tools.*` namespace. Available tools in `functions.exec` are explicitly described with a `tools` namespace in the developer message.\n\nAll agents share the same directory. In detail:\n- All agents have access to the same container and filesystem as you.\n- All agents use the same current working directory.\n- As a result, edits made by one agent are immediately visible to all other agents.\n\nWhen calling `wait_agent`, prefer longer waits (minutes) to avoid busy polling.\n\nThere are 4 available concurrency slots, meaning that up to 4 agents can be active at once, including you.\n\nFull-history forks (`fork_turns` omitted or `\"all\"`) inherit the parent model and reasoning effort and do not accept overrides. Only set `model` or `reasoning_effort` when explicitly requested by the user, applicable `AGENTS.md` instructions, or skill instructions; when doing so, set `fork_turns` to `\"none\"`.</multi_agent_role>",
+  "<multi_agent_mode>Any earlier instruction enabling proactive multi-agent delegation no longer applies. Do not spawn sub-agents unless the user or applicable AGENTS.md/skill instructions explicitly ask for sub-agents, delegation, or parallel agent work.</multi_agent_mode>"
+ ],
+ "turn": {
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "sandbox_policy": {
+   "type": "read-only"
+  },
+  "cwd": "C:\\astra_pass3_probe\\cwd"
+ },
+ "cli_version": "0.167.0-alpha.3.2",
+ "note": "Probe with a dummy instructions file and the user message \"ping\"; no study data. Same command as astra_pass.py.",
+ "reply": "ZEBRA-7"
+}
