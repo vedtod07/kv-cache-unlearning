@@ -65,4 +65,4 @@
 - on the same inputs, v2 flags the same rows, picks the same audit rows and records the same manifest as v1.
 
 **B is to confirm v2** before the list is built.
-| v2 sha256 | `baecef3d2c7e0ba680a73ef41c135501d566ef0efc87ba080a2c325912c002b1` |
+**v2 sha256:** `baecef3d2c7e0ba680a73ef41c135501d566ef0efc87ba080a2c325912c002b1`
