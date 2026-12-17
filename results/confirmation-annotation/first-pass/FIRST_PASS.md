@@ -2,7 +2,7 @@
 
 - **Written by:** vedtod07 (B): `first_pass.py`, `prompt_header.md`.
 - **Run by:** 0x-vedant (A), on 2026-12-16 between about 20:10 and 20:25 UTC (17 Dec local time). vedtod07 could not run Claude Code, so A ran it.
-- **Status:** these are AI first-pass labels only. Every label still needs human confirmation (step 3.2), then adjudication (step 3.3).
+- **Status:** these are AI first-pass labels only. Step 3.2 is amended (`docs/ANNOTATION_AMENDMENT_2026-12-17.md`): three passes, then a blind human review of the flagged rows plus an audit sample, then adjudication.
 
 ## Commitment
 
